@@ -70,18 +70,3 @@ scripts/
 ```
 
 Iedere dag krijgt zijn eigen map `dag-XX`. Daarin staat altijd de uitgepakte skill (zodat je kunt lezen en aanpassen wat hij doet) én het `.skill`-bestand om direct te uploaden.
-
-## Zelf een skill toevoegen of aanpassen
-
-1. Maak een map `dag-XX/<naam-van-de-skill>/` met daarin een `SKILL.md`.
-2. Pak hem in met:
-
-```bash
-scripts/package-skill.sh dag-XX/<naam-van-de-skill>
-```
-
-3. Zet de skill in de kalender hierboven en schrijf een korte `README.md` in de dagmap.
-
-## Huisstijl
-
-Skills die iets zichtbaars opleveren volgen het ICTRecht Huisstijlhandboek: okergeel (#DDA455) als hoofdkleur, petrol (#217A7D) als subkleur, Montserrat voor tekst en Pridi voor accenten.
