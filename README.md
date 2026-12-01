@@ -2,7 +2,7 @@
 
 Elke dag een deurtje open, elke dag een nieuwe ICTRecht-skill.
 
-Van 1 tot en met 24 december verschijnt hier iedere dag een skill voor Claude: een klein pakketje instructies dat Claude leert hoe hij een specifieke taak op de ICTRecht-manier doet. Download het `.skill`-bestand van de dag, voeg het toe aan Claude en je kunt meteen aan de slag.
+Van 1 tot en met 24 december verschijnt hier iedere dag een skill voor Claude en ChatGPT: een klein pakketje instructies dat je AI-assistent leert hoe hij een specifieke taak op de ICTRecht-manier doet. Download het `.skill`-bestand van de dag, voeg het toe aan Claude of ChatGPT en je kunt meteen aan de slag.
 
 ## De kalender
 
@@ -35,12 +35,23 @@ Van 1 tot en met 24 december verschijnt hier iedere dag een skill voor Claude: e
 
 ## Een skill installeren
 
+Elke skill werkt in Claude én in ChatGPT. Het is hetzelfde `.skill`-bestand, je uploadt het alleen op een andere plek.
+
 **In Claude (claude.ai of de Claude-app)**
 
 1. Open de map van de dag, bijvoorbeeld [`dag-01`](dag-01/), en download het `.skill`-bestand.
 2. Ga in Claude naar *Settings* › *Capabilities* › *Skills*.
 3. Kies *Upload skill* en selecteer het gedownloade bestand.
 4. Begin een nieuw gesprek. Claude herkent vanzelf wanneer de skill van pas komt, maar je kunt hem ook gewoon bij naam vragen.
+
+**In ChatGPT**
+
+1. Open de map van de dag, bijvoorbeeld [`dag-01`](dag-01/), en download het `.skill`-bestand.
+2. Ga in ChatGPT naar *Skills* en kies *Add* › *Upload from your computer*.
+3. Selecteer het gedownloade bestand. ChatGPT controleert het bestand even voordat de skill beschikbaar is.
+4. Begin een nieuw gesprek en vraag om de skill, bijvoorbeeld *"Maak mijn AI Wrapped"*.
+
+Skills uploaden in ChatGPT kan op dit moment met een Business-, Enterprise- of Edu-account. Heb je een persoonlijk account, maak dan een Project aan, voeg de `SKILL.md` uit de skill-map toe als projectbestand en plak de tekst ervan in de instructies van het project.
 
 **In Claude Code**
 
@@ -59,7 +70,7 @@ Een skill is gewoon een map met een `SKILL.md` en eventueel een `assets`-map. El
 ```
 dag-01/
   README.md                      uitleg van de skill van die dag
-  ICTRecht-ai-wrapped.skill      kant-en-klaar uploadbestand
+  ICTRecht-ai-wrapped.skill      kant-en-klaar uploadbestand voor Claude en ChatGPT
   ai-wrapped/
     SKILL.md                     de instructies
     assets/                      templates en andere bestanden die de skill gebruikt
