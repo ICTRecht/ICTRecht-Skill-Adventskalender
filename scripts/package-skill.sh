@@ -16,5 +16,5 @@ parent_dir="$(dirname "$skill_dir")"
 out="$parent_dir/ICTRecht-$skill_name.skill"
 
 rm -f "$out"
-( cd "$parent_dir" && zip -r -X "$(basename "$out")" "$skill_name" -x '*.DS_Store' )
+( cd "$parent_dir" && zip -r -X "$(basename "$out")" "$skill_name" -x '*.DS_Store' -x '*__pycache__*' )
 echo "Klaar: $out"

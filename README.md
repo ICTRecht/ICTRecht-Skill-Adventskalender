@@ -10,7 +10,7 @@ Van 1 tot en met 24 december verschijnt hier iedere dag een skill voor Claude en
 |---:|---|---|
 | 1 | [AI Wrapped](dag-01/) | Jouw jaaroverzicht met AI, als swipebare Wrapped in ICTRecht-huisstijl |
 | 2 | [Jouw glazen bol voor 2027](dag-02/) | Een persoonlijk visiedocument (Word) met toetsbare verwachtingen voor volgend jaar, op basis van je eigen AI-gesprekken |
-| 3 | *nog dicht* | |
+| 3 | [Termijnen rond de feestdagen](dag-03/) | Rekent juridische termijnen exact uit, inclusief kerst, oud en nieuw en brugdagen |
 | 4 | *nog dicht* | |
 | 5 | *nog dicht* | |
 | 6 | *nog dicht* | |
