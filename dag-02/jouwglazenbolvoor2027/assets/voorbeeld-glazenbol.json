@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "jaar": 2027,
+    "basisjaar": 2026,
+    "naam": "Robin Voorbeeld",
+    "functie": "Adviseur informatiebeheer en digitale dienstverlening",
+    "organisatie": "Advieskantoor Voorbeeld",
+    "vakgebied": "Informatiebeheer, openbaarheid en AI bij de overheid",
+    "basis": "Mijn werk van 1 januari t/m 26 november 2026",
+    "datum": "26 november 2026",
+    "status": "Voorbeeld met fictieve inhoud"
+  },
+  "kerncijfers": [
+    { "waarde": "3", "label": "thema's uitgewerkt" },
+    { "waarde": "8", "label": "verwachtingen voor 2027" },
+    { "waarde": "6", "label": "momenten op de agenda" },
+    { "waarde": "±190", "label": "werkgesprekken teruggezien" }
+  ],
+  "stelling": "In 2027 verschuift de vraag van 'mogen we AI gebruiken' naar 'kunnen we laten zien wat het met ons werk heeft gedaan'.",
+  "visie": [
+    "Het afgelopen jaar ging het bij vrijwel al mijn opdrachtgevers over volume. Meer verzoeken, meer bezwaren, meer documenten, en teams die niet meegroeiden. In 2027 verwacht ik dat het gesprek verschuift van volume naar aantoonbaarheid: wie kan uitleggen hoe een besluit tot stand kwam, houdt ruimte om te automatiseren. Wie dat niet kan, wordt teruggefloten.",
+    "Dat raakt drie dingen waar ik dit jaar veel mee bezig was. De stroom verzoeken die met AI is geschreven groeit door en dwingt tot een andere manier van behandelen. Opdrachtgevers besteden de uitvoering vaker uit in plaats van alleen advies te vragen. En de staat van de informatiehuishouding bepaalt steeds vaker of een AI-toepassing mag worden ingezet.",
+    "Mijn eigen werk schuift daarin mee van adviseren over regels naar inrichten van werkwijzen. [KEUZE: wil ik dat als kern van mijn profiel voor 2027, of blijft inhoudelijk advies de basis?]"
+  ],
+  "terugblik": {
+    "tekst": [
+      "Deze glazen bol is afgeleid van de onderwerpen waar ik in 2026 met het AI-systeem aan werkte. Het zwaartepunt lag bij trajecten rond verzoeken en bezwaren. In de tweede helft van het jaar kwam daar de uitvoering voor opdrachtgevers bij.",
+      "De verdeling hieronder laat zien waar de meeste gesprekken over gingen. Ze zegt iets over waar mijn aandacht lag, niet over hoe belangrijk een thema voor het vakgebied is."
+    ],
+    "grafiek": {
+      "titel": "Waar mijn jaar over ging",
+      "toelichting": "Aantal teruggeziene gesprekken per thema. Gesprekken die bij twee thema's passen zijn bij het zwaarste geteld.",
+      "eenheid": "gesprekken",
+      "items": [
+        { "label": "AI-geschreven verzoeken", "waarde": 62 },
+        { "label": "Uitvoering uitbesteden", "waarde": 48 },
+        { "label": "Informatiehuishouding", "waarde": 37 },
+        { "label": "Overig (radar)", "waarde": 21 }
+      ]
+    }
+  },
+  "themas": [
+    {
+      "titel": "Verzoeken en bezwaren die met AI zijn geschreven",
+      "kort": "AI-geschreven verzoeken",
+      "basis": "Drie trajecten bij gemeenten, een tweedaagse training en een handreiking voor behandelaars.",
+      "stelling": "Het probleem is straks niet het aantal verzoeken, maar dat aan een verzoek niet meer te zien is hoeveel moeite erin zit.",
+      "gezien": [
+        "Bij drie opdrachtgevers groeide het aantal verzoeken in een half jaar sterk, terwijl de teams even groot bleven. [AANVULLEN: groeicijfer als dat gedeeld mag worden]",
+        "Behandelaars besteedden meer tijd aan de vraag of een verzoek 'echt' was dan aan de inhoud. Dat onderscheid bleek in de praktijk niet te maken en juridisch niet relevant.",
+        "Waar een team een vaste werkwijze had voor lange, herhalende stukken, daalde de behandeltijd. Waar elk stuk als maatwerk werd behandeld, liep de achterstand op."
+      ],
+      "vaststaand": [
+        { "wanneer": "1 juli 2027", "tekst": "De Regeling behandeltermijnen treedt in werking. De wettelijke termijn voor omvangrijke verzoeken gaat van zes naar acht weken.", "bron": "regeling-termijnen" },
+        { "wanneer": "Voorjaar 2027", "tekst": "De toezichthouder heeft een leidraad aangekondigd over het buiten behandeling laten van kennelijk onredelijke verzoeken. [CHECK: is de consultatieversie al verschenen?]", "bron": "werkprogramma-toezicht" }
+      ],
+      "verwachtingen": [
+        {
+          "tekst": "Voor het einde van 2027 heeft de meerderheid van de middelgrote gemeenten een vaste werkwijze voor AI-geschreven verzoeken.",
+          "omdat": "De druk is bij alle drie de opdrachtgevers tegelijk ontstaan en de leidraad van de toezichthouder geeft bestuurders de dekking die ze nu missen.",
+          "zekerheid": "middel",
+          "termijn": "eind 2027",
+          "kern": true,
+          "bron": "werkprogramma-toezicht"
+        },
+        {
+          "tekst": "Het aantal verzoeken blijft in 2027 stijgen, ook na de langere termijn.",
+          "omdat": "De langere termijn geeft lucht aan de behandelkant, maar verandert niets aan het gemak waarmee een verzoek wordt opgesteld.",
+          "zekerheid": "hoog",
+          "termijn": "heel 2027",
+          "kern": true
+        },
+        {
+          "tekst": "Minstens één rechter oordeelt in 2027 expliciet over de vraag of een overheid zelf AI mocht gebruiken bij het behandelen van een verzoek.",
+          "omdat": "Organisaties gaan uit nood automatiseren en verzoekers gaan dat aanvechten. Het is een kwestie van tijd, de vraag is of het binnen het jaar gebeurt.",
+          "zekerheid": "laag",
+          "termijn": "tweede helft"
+        }
+      ],
+      "betekenis": [
+        { "titel": "Voor opdrachtgevers", "tekst": "De winst zit in triage en standaardisatie, niet in het herkennen van AI-tekst. Wie nu investeert in detectie, investeert in het verkeerde probleem." },
+        { "titel": "Voor mijn werk", "tekst": "De vraag verschuift van losse adviezen naar het inrichten en trainen van een werkwijze. De training uit 2026 is daarvoor een basis." }
+      ],
+      "signalen": [
+        "De leidraad verschijnt en noemt AI-geschreven verzoeken bij naam.",
+        "Opdrachtgevers vragen om een werkinstructie in plaats van een juridisch memo.",
+        "De eerste uitspraak waarin een rechter iets zegt over de inzet van AI aan de behandelkant."
+      ]
+    },
+    {
+      "titel": "Van advies naar uitvoering",
+      "kort": "Uitvoering uitbesteden",
+      "basis": "De opbouw van een uitbestedingsdienst, één lopende uitvoeringsopdracht en twee offertetrajecten.",
+      "stelling": "Opdrachtgevers kopen in 2027 liever een afgehandeld dossier dan een advies over hoe het moet.",
+      "gezien": [
+        "Twee opdrachtgevers die eerst om advies vroegen, vroegen binnen het jaar om capaciteit voor de uitvoering.",
+        "De eerste uitvoeringsopdracht werd na een rustige periode weer opgeschaald. De vraag bleek structureel en niet tijdelijk.",
+        "In offertes werd vaker gevraagd naar een prijs per dossier in plaats van een uurtarief."
+      ],
+      "vaststaand": [
+        { "wanneer": "1 januari 2027", "tekst": "Het nieuwe inkoopkader voor juridische dienstverlening van de samenwerkende gemeenten gaat in. Het kent voor het eerst een perceel voor uitvoering naast advies.", "bron": "inkoopkader" }
+      ],
+      "verwachtingen": [
+        {
+          "tekst": "In 2027 komt meer dan de helft van mijn nieuwe opdrachten voort uit een vraag om uitvoering.",
+          "omdat": "De verschuiving was in 2026 al zichtbaar in de aanvragen, en het nieuwe inkoopkader maakt uitvoering een eigen inkoopcategorie.",
+          "zekerheid": "middel",
+          "termijn": "heel 2027",
+          "kern": true,
+          "bron": "inkoopkader"
+        },
+        {
+          "tekst": "Prijs per dossier wordt bij uitvoeringsopdrachten de norm.",
+          "omdat": "Inkopers willen voorspelbaarheid en de eerste opdracht liet zien dat dossiers goed te normeren zijn.",
+          "zekerheid": "hoog",
+          "termijn": "eerste helft"
+        },
+        {
+          "tekst": "Minstens één groot kantoor of softwarebedrijf komt met een concurrerend aanbod dat grotendeels geautomatiseerd is.",
+          "omdat": "De marge zit in standaardwerk en dat is precies het werk dat zich laat automatiseren.",
+          "zekerheid": "middel",
+          "termijn": "tweede helft"
+        }
+      ],
+      "betekenis": [
+        "Kwaliteitsbewaking wordt het onderscheidende punt: wie kan laten zien hoe een dossier is gecontroleerd, wint van wie alleen goedkoper is.",
+        "Het team moet kunnen op- en afschalen zonder dat de kwaliteit meebeweegt. Dat vraagt vaste werkinstructies en een ander soort planning."
+      ],
+      "signalen": [
+        "Het aandeel aanvragen waarin om capaciteit wordt gevraagd.",
+        "Aanbestedingen die het perceel uitvoering apart uitvragen.",
+        "Een concurrent die een prijs per dossier publiceert."
+      ]
+    },
+    {
+      "titel": "Informatiehuishouding als voorwaarde voor AI",
+      "kort": "Informatiehuishouding",
+      "basis": "Een onderzoeksrapport, een selectietraject voor een documentsysteem en vragen uit trainingen.",
+      "stelling": "Niet de techniek bepaalt in 2027 of een overheid AI kan inzetten, maar de staat van haar archief.",
+      "gezien": [
+        "In het onderzoek kwam steeds terug dat organisaties niet weten welke informatie ze hebben en waar die staat.",
+        "Een AI-toepassing werd uitgesteld omdat niet vast te stellen was welke documenten in het systeem definitief waren.",
+        "In trainingen ging de helft van de vragen niet over AI, maar over mappenstructuren en bewaartermijnen."
+      ],
+      "vaststaand": [
+        { "wanneer": "Najaar 2027", "tekst": "Het meerjarenplan informatiehuishouding loopt af. Een vervolg is aangekondigd maar nog niet gefinancierd.", "bron": "meerjarenplan" },
+        { "wanneer": "1 oktober 2027", "tekst": "De herziene Selectielijst gemeenten wordt van kracht.", "bron": "selectielijst" }
+      ],
+      "verwachtingen": [
+        {
+          "tekst": "Minstens één grote AI-toepassing bij een overheid wordt in 2027 stilgelegd vanwege de kwaliteit van de onderliggende informatie.",
+          "omdat": "Het uitstel dat ik zag was geen incident. De oorzaak speelt breed en de toepassingen worden groter.",
+          "zekerheid": "middel",
+          "termijn": "heel 2027",
+          "kern": true
+        },
+        {
+          "tekst": "Het vervolg op het meerjarenplan komt er, maar met minder geld en een smallere opdracht.",
+          "omdat": "De aankondiging ligt er, de financiering niet. Dat patroon eindigt zelden in een volwaardig vervolg.",
+          "zekerheid": "laag",
+          "termijn": "najaar",
+          "bron": "meerjarenplan"
+        }
+      ],
+      "betekenis": [
+        "Een AI-traject begint met een inventarisatie van de informatie, niet met een leverancier. Dat is een lastige boodschap, maar wel de eerlijke.",
+        "Voor mij ligt hier een verbinding tussen twee soorten werk die nu los van elkaar lopen: advies over AI en advies over archivering."
+      ],
+      "signalen": [
+        "Een rekenkamer of toezichthouder die een AI-toepassing koppelt aan de staat van het archief.",
+        "Leveranciers die een informatiescan als voorwaarde stellen voor implementatie."
+      ],
+      "aanvullen": ["voorbeeld uit de eigen praktijk dat gedeeld mag worden"]
+    }
+  ],
+  "radar": [
+    { "titel": "Open standaarden voor documentuitwisseling", "verwachting": "Blijft in 2027 een onderwerp voor pilots. Geen opdrachtgever maakt het verplicht.", "zekerheid": "middel" },
+    { "titel": "AI-geletterdheid van behandelaars", "verwachting": "Verschuift van losse cursussen naar een vast onderdeel van het inwerken.", "zekerheid": "hoog", "termijn": "eerste helft" },
+    { "titel": "Spraak naar verslag bij hoorzittingen", "verwachting": "Eerste organisaties gaan het structureel gebruiken, met discussie over de status van het verslag.", "zekerheid": "laag" }
+  ],
+  "bewegingen": [
+    {
+      "titel": "Van regels naar werkwijzen",
+      "tekst": "In alle drie de thema's verschuift de vraag van 'wat mag' naar 'hoe richten we het in'. De regels zijn in grote lijnen bekend. De schaarste zit in mensen die er een werkend proces van maken."
+    },
+    {
+      "titel": "Aantoonbaarheid als nieuwe schaarste",
+      "tekst": "Wie kan laten zien hoe een besluit, een dossier of een antwoord tot stand kwam, krijgt ruimte om te automatiseren en uit te besteden. Dat geldt voor overheden tegenover de rechter en voor dienstverleners tegenover hun opdrachtgevers."
+    }
+  ],
+  "wildcards": [
+    {
+      "titel": "Een uitspraak die geautomatiseerde behandeling in één keer beperkt",
+      "tekst": "Als een hoogste rechter oordeelt dat een verzoek altijd door een mens moet zijn gelezen, vervalt een groot deel van de verwachte efficiëntiewinst en groeit de vraag naar uitvoeringscapaciteit sneller dan hier geschetst."
+    },
+    {
+      "titel": "Bezuinigingen bij gemeenten",
+      "tekst": "Een harde bezuinigingsronde kan twee kanten op werken: minder budget voor inhuur, of juist meer uitbesteding omdat eigen formatie verdwijnt. Ik weet niet welke kant het opgaat. [CHECK: wat zeggen de begrotingen van de huidige opdrachtgevers?]"
+    }
+  ],
+  "agenda": [
+    { "maand": 1, "wanneer": "1 januari", "wat": "Nieuw inkoopkader juridische dienstverlening gaat in.", "thema": "Uitvoering uitbesteden", "status": "vast", "bron": "inkoopkader" },
+    { "kwartaal": 2, "wanneer": "voorjaar", "wat": "Consultatie leidraad kennelijk onredelijke verzoeken.", "thema": "AI-geschreven verzoeken", "status": "verwacht", "bron": "werkprogramma-toezicht" },
+    { "maand": 7, "wanneer": "1 juli", "wat": "Regeling behandeltermijnen treedt in werking.", "thema": "AI-geschreven verzoeken", "status": "vast", "bron": "regeling-termijnen" },
+    { "maand": 10, "wanneer": "1 oktober", "wat": "Herziene Selectielijst gemeenten van kracht.", "thema": "Informatiehuishouding", "status": "vast", "bron": "selectielijst" },
+    { "kwartaal": 4, "wanneer": "najaar", "wat": "Besluit over het vervolg op het meerjarenplan informatiehuishouding.", "thema": "Informatiehuishouding", "status": "onzeker", "bron": "meerjarenplan" },
+    { "wat": "Eerste rechterlijke uitspraak over AI aan de behandelkant.", "thema": "AI-geschreven verzoeken", "status": "onzeker" }
+  ],
+  "koers": {
+    "inleiding": "Wat ik met deze verwachtingen doe. De eerste punten volgen uit de thema's, de rest is aan mij.",
+    "inzetten": [
+      { "titel": "Werkwijzen in plaats van memo's", "tekst": "De training en de handreiking uit 2026 uitbouwen tot een vaste aanpak die ik bij opdrachtgevers kan inrichten." },
+      { "titel": "Kwaliteitsbewaking bij uitvoering", "tekst": "Vastleggen hoe een dossier wordt gecontroleerd, zodat het aanbod te verdedigen is tegenover geautomatiseerde concurrentie." },
+      "[AANVULLEN: waar wil ik zelf in 2027 naam mee maken?]"
+    ],
+    "loslaten": [
+      "Losse adviesvragen over de vraag of een tekst door AI is geschreven. [KEUZE: doorverwijzen of actief afbouwen?]"
+    ],
+    "leren": [
+      "Hoe prijs per dossier zich verhoudt tot de werkelijke behandeltijd. Dat vraagt cijfers die ik nu niet bijhoud.",
+      "[AANVULLEN: eigen leerpunten]"
+    ],
+    "vragen": [
+      "Blijft de vraag naar uitvoering bestaan als opdrachtgevers hun eigen werkwijze op orde hebben?",
+      "Wie is bij een uitbesteed dossier aanspreekbaar als een geautomatiseerde stap een fout maakt?"
+    ]
+  },
+  "bronnen": [
+    { "id": "regeling-termijnen", "titel": "Regeling behandeltermijnen omvangrijke verzoeken", "uitgever": "Fictieve Staatscourant", "datum": "12 september 2026", "url": "https://voorbeeld.example/regeling-behandeltermijnen", "geraadpleegd": "26 november 2026" },
+    { "id": "werkprogramma-toezicht", "titel": "Werkprogramma 2027", "uitgever": "Fictieve toezichthouder", "datum": "november 2026", "url": "https://voorbeeld.example/werkprogramma-2027", "geraadpleegd": "26 november 2026" },
+    { "id": "inkoopkader", "titel": "Inkoopkader juridische dienstverlening 2027-2030", "uitgever": "Fictief samenwerkingsverband van gemeenten", "datum": "juni 2026", "url": "https://voorbeeld.example/inkoopkader", "geraadpleegd": "25 november 2026" },
+    { "id": "meerjarenplan", "titel": "Voortgangsbrief meerjarenplan informatiehuishouding", "uitgever": "Fictief ministerie", "datum": "oktober 2026", "url": "https://voorbeeld.example/voortgangsbrief", "geraadpleegd": "25 november 2026" },
+    { "id": "selectielijst", "titel": "Selectielijst gemeenten, herziene versie", "uitgever": "Fictieve archiefdienst", "datum": "maart 2026", "url": "https://voorbeeld.example/selectielijst", "geraadpleegd": "25 november 2026" }
+  ],
+  "verantwoording": {
+    "methode": "De thema's zijn afgeleid van de onderwerpen waar ik in 2026 met het AI-systeem aan werkte, en daarna door mij gekozen uit een lijst. Per thema is nagegaan wat ik in mijn eigen werk zag en wat er voor 2027 al vaststaat. De verwachtingen zijn daarop gebaseerd en door het AI-systeem als voorstel geformuleerd.",
+    "basis": [
+      "Memory en profiel van het AI-systeem",
+      "Titels, data en fragmenten van gesprekken uit 2026",
+      "Openbare bronnen over 2027, geraadpleegd op 25 en 26 november 2026 (zie de bronnenlijst)"
+    ],
+    "dekking": "Circa 190 gesprekken teruggezien, de vroegste van 8 januari 2026. Het eerste kwartaal is dunner vertegenwoordigd dan de rest van het jaar. Gesprekken binnen afzonderlijke projectmappen zijn niet ingezien.",
+    "beperkingen": [
+      "Dit is een verwachting, geen voorspelling met garantie. De zekerheid per verwachting is een inschatting.",
+      "Het beeld is gebaseerd op het werk dat via het AI-systeem liep. Ontwikkelingen die ik alleen uit gesprekken met collega's of opdrachtgevers ken, ontbreken tenzij ik ze heb aangevuld.",
+      "Data van inwerkingtreding kunnen verschuiven. Ze zijn gecontroleerd op de datum van raadplegen."
+    ],
+    "niet_opgenomen": [
+      "Twee thema's die ik in de keuzelijst heb uitgevinkt",
+      "Privéonderwerpen en interne personele aangelegenheden"
+    ]
+  }
+}

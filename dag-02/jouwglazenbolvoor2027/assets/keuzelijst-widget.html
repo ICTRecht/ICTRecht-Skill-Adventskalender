@@ -1,0 +1,106 @@
+<h2 class="sr-only">Keuzelijst voor jouw glazen bol: vink de thema's aan waarover je een verwachting wilt, kies voor wie het document is en verstuur je keuze.</h2>
+<div id="gb" style="padding:0.5rem 0"></div>
+<script>
+const JAAR = 2027;
+const GROEPEN = [
+  { naam: "Vakinhoud en regelgeving", items: [
+    { t: "Verzoeken en bezwaren die met AI zijn geschreven", b: "Drie trajecten bij gemeenten, een training", n: 62 },
+    { t: "Informatiehuishouding als voorwaarde voor AI", b: "Onderzoeksrapport, selectie documentsysteem", n: 37 }
+  ] },
+  { naam: "Markt en dienstverlening", items: [
+    { t: "Van advies naar uitvoering", b: "Uitbestedingsdienst, twee offertetrajecten", n: 48, let: "Bevat bedrijfsstrategie" }
+  ] },
+  { naam: "Twijfelgevallen", items: [
+    { t: "Lokaal bestuur en digitalisering", b: "Nevenfunctie", n: 6, let: "Mogelijk niet voor dit document" }
+  ] }
+];
+
+(function () {
+  const root = document.getElementById("gb");
+  const el = (tag, style, text) => { const e = document.createElement(tag); if (style) e.style.cssText = style; if (text != null) e.textContent = text; return e; };
+  const vakjes = [];
+  const totaal = GROEPEN.reduce((a, g) => a + g.items.length, 0);
+
+  const balk = el("div", "display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px");
+  const teller = el("span", "font-size:13px;color:var(--text-secondary)");
+  const allesKnop = el("button", "font-size:13px", "Alles selecteren");
+  allesKnop.type = "button";
+  balk.append(teller, allesKnop);
+  root.append(balk);
+
+  GROEPEN.forEach((g) => {
+    const kop = el("div", "display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:1.25rem 0 4px");
+    kop.append(el("h3", "margin:0;font-size:15px;font-weight:500", g.naam));
+    const groepKnop = el("button", "font-size:12px;padding:2px 10px", "Hele groep");
+    groepKnop.type = "button";
+    kop.append(groepKnop);
+    root.append(kop);
+    const eigen = [];
+    g.items.forEach((it) => {
+      const rij = el("label", "display:flex;align-items:flex-start;gap:12px;padding:10px 4px;border-bottom:0.5px solid var(--border);cursor:pointer");
+      const cb = el("input", "margin-top:3px;flex:none");
+      cb.type = "checkbox"; cb.checked = !!it.aan; cb.dataset.titel = it.t;
+      const tekst = el("span", "display:block;min-width:0;flex:1");
+      tekst.append(el("span", "display:block;font-size:14px;line-height:1.45;color:var(--text-primary)", it.t));
+      const sub = [it.b, it.n ? it.n + (it.n === 1 ? " gesprek" : " gesprekken") : ""].filter(Boolean).join(" \u00b7 ");
+      if (sub) tekst.append(el("span", "display:block;font-size:12px;color:var(--text-muted)", sub));
+      rij.append(cb, tekst);
+      if (it.let) rij.append(el("span", "flex:none;font-size:11px;padding:2px 8px;border-radius:var(--radius);background:var(--bg-warning);color:var(--text-warning)", it.let));
+      root.append(rij);
+      vakjes.push(cb); eigen.push(cb);
+      cb.addEventListener("change", bijwerken);
+    });
+    groepKnop.addEventListener("click", () => { const aan = !eigen.every((c) => c.checked); eigen.forEach((c) => { c.checked = aan; }); bijwerken(); });
+  });
+
+  const wieLabel = el("label", "display:block;margin:1.5rem 0 6px;font-size:13px;color:var(--text-secondary)", "Voor wie is het document?");
+  const wie = el("select", "width:100%;box-sizing:border-box");
+  [["alleen voor mezelf", "Alleen voor mezelf"], ["intern delen", "Intern delen: collega's of leidinggevende"], ["extern delen", "Extern delen: klanten of netwerk"]].forEach(([waarde, tekst], i) => {
+    const o = el("option", "", tekst); o.value = waarde; if (i === 1) o.selected = true; wie.append(o);
+  });
+  wieLabel.htmlFor = wie.id = "gb-wie";
+
+  const extraLabel = el("label", "display:block;margin:1rem 0 6px;font-size:13px;color:var(--text-secondary)", "Mis je een thema, of wil je iets meegeven?");
+  const extra = el("input", "width:100%;box-sizing:border-box");
+  extra.type = "text"; extra.placeholder = "Ook de nieuwe aanbestedingsregels meenemen";
+  extraLabel.htmlFor = extra.id = "gb-extra";
+  const fout = el("p", "margin:8px 0 0;font-size:13px;color:var(--text-danger);min-height:1.2em", "");
+  const voet = el("div", "display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:8px");
+  const status = el("span", "font-size:13px;color:var(--text-secondary)", "");
+  const verstuur = el("button", "font-weight:500", "Maak mijn glazen bol \u2197");
+  verstuur.type = "button";
+  voet.append(status, verstuur);
+  const kopie = el("textarea", "display:none;width:100%;box-sizing:border-box;margin-top:12px;font-size:13px");
+  kopie.rows = 7; kopie.readOnly = true;
+  root.append(wieLabel, wie, extraLabel, extra, fout, voet, kopie);
+
+  function bijwerken() {
+    const n = vakjes.filter((c) => c.checked).length;
+    teller.textContent = n + " van " + totaal + " gekozen" + (n > 8 ? ". Boven de acht wordt elk thema korter" : (n === 0 ? ". Vijf tot acht geeft het scherpste document" : ""));
+    allesKnop.textContent = n === totaal ? "Niets selecteren" : "Alles selecteren";
+    if (n) fout.textContent = "";
+  }
+  allesKnop.addEventListener("click", () => { const aan = vakjes.some((c) => !c.checked); vakjes.forEach((c) => { c.checked = aan; }); bijwerken(); });
+  extra.addEventListener("input", () => { fout.textContent = ""; });
+
+  let verstuurd = false;
+  verstuur.addEventListener("click", () => {
+    if (verstuurd) return;
+    const gekozen = vakjes.filter((c) => c.checked).map((c) => c.dataset.titel);
+    const opm = extra.value.trim();
+    if (!gekozen.length && !opm) { fout.textContent = "Vink eerst minstens \u00e9\u00e9n thema aan."; return; }
+    let bericht = "Maak mijn glazen bol voor " + JAAR + (gekozen.length === 1 ? " met dit thema:\n" : " met deze " + gekozen.length + " thema's:\n") + gekozen.map((t) => "- " + t).join("\n");
+    bericht += "\n\nVoor wie: " + wie.value;
+    if (opm) bericht += "\nExtra: " + opm;
+    if (typeof sendPrompt === "function") {
+      verstuurd = true;
+      sendPrompt(bericht);
+      status.textContent = "Verstuurd";
+    } else {
+      kopie.style.display = "block"; kopie.value = bericht; kopie.select();
+      status.textContent = "Kopieer deze tekst naar de chat";
+    }
+  });
+  bijwerken();
+})();
+</script>
