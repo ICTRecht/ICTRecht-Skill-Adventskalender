@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Termijnen rond de feestdagen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Pridi:wght@600;700&display=swap">
+<style>
+/* ICTRecht-huisstijl (Huisstijlhandboek v4): okergeel leidend, petrol als subkleur, Montserrat + Pridi, rustige vlakken zonder decoratie */
+:root{
+  --oker:#DDA455; --oker80:#E4B678; --oker60:#EBC99B; --oker40:#F2DBBD; --oker20:#F9EDDE; --oker10:#FCF6EF;
+  --petrol:#217A7D; --ink:#1A1A21; --ink60:#5C5C66; --ink20:#D9D9DE; --paper:#FFFFFF;
+  --sans:"Montserrat",Verdana,sans-serif; --serif:"Pridi",Georgia,serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:var(--ink);font-family:var(--sans);display:flex;align-items:center;justify-content:center;overflow:hidden;-webkit-font-smoothing:antialiased}
+#stage{position:relative;width:min(100vw,440px);height:min(100%,800px);overflow:hidden;background:var(--bg);color:var(--fg);transition:background .35s ease,color .35s ease;user-select:none;-webkit-user-select:none}
+@media (min-width:480px){#stage{border-radius:20px}}
+
+.t-wit{--bg:var(--paper);--fg:var(--ink);--muted:var(--ink60);--acc:var(--oker);--kick:var(--petrol);--line:var(--ink20)}
+.t-zacht{--bg:var(--oker10);--fg:var(--ink);--muted:var(--ink60);--acc:var(--oker);--kick:var(--petrol);--line:var(--oker40)}
+.t-oker{--bg:var(--oker);--fg:var(--ink);--muted:var(--ink);--acc:var(--ink);--kick:var(--ink);--line:var(--ink)}
+.t-petrol{--bg:var(--petrol);--fg:var(--paper);--muted:var(--paper);--acc:var(--oker);--kick:var(--oker);--line:rgba(255,255,255,.35)}
+
+#bars{position:absolute;top:14px;left:16px;right:16px;display:flex;gap:4px;z-index:5}
+#bars i{flex:1;height:3px;border-radius:2px;background:var(--fg);opacity:.2;transition:opacity .2s}
+#bars i.on{opacity:.9}
+
+/* Een kaart scrolt als de inhoud niet past; .in centreert als het wel past */
+.slide{position:absolute;inset:0;padding:48px 28px 96px;display:none;flex-direction:column;overflow-y:auto;z-index:2;-webkit-overflow-scrolling:touch}
+.slide.on{display:flex}
+.in{margin-block:auto;display:flex;flex-direction:column;gap:16px;padding-top:8px}
+.slide.on .in > *{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.slide.on .in > *:nth-child(2){animation-delay:.08s}
+.slide.on .in > *:nth-child(3){animation-delay:.16s}
+.slide.on .in > *:nth-child(4){animation-delay:.24s}
+.slide.on .in > *:nth-child(n+5){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.logo{width:150px;margin-bottom:8px}
+.logo svg{display:block;width:100%;height:auto}
+
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.5;margin:0;color:var(--kick);max-width:32ch}
+h1,h2,h3{margin:0;font-weight:300;letter-spacing:-.01em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.5rem,12vw,3.3rem)}
+h2{font-size:clamp(1.9rem,9vw,2.4rem)}
+h3{font-size:1rem;font-weight:700;letter-spacing:0;line-height:1.3}
+/* Pridi oogt kleiner dan Montserrat en staat daarom iets groter */
+.acc{font-family:var(--serif);font-weight:700;color:var(--acc);font-size:1.12em;letter-spacing:0}
+p{margin:0;font-size:1rem;line-height:1.5;max-width:32ch;color:var(--muted)}
+.klein{font-size:.84rem;line-height:1.45}
+
+.badge{align-self:flex-start;background:var(--fg);color:var(--bg);font-family:var(--serif);font-weight:700;font-size:1.2rem;line-height:1;padding:.45em .8em;border-radius:999px}
+
+/* Deadline */
+.wd{font-size:1.25rem;font-weight:600;text-transform:capitalize}
+.big{font-family:var(--serif);font-weight:700;line-height:.9;color:var(--acc);font-size:clamp(4.6rem,25vw,7rem);margin:0;white-space:nowrap}
+.jaar{font-size:1.5rem;font-weight:300;line-height:1.1}
+.pill{align-self:flex-start;background:var(--fg);color:var(--bg);border-radius:999px;padding:.5em 1em;font-weight:600;font-size:.95rem;line-height:1.2}
+.pill b{font-family:var(--serif);font-size:1.25em}
+.veilig{border-left:3px solid var(--acc);padding-left:12px;font-size:.95rem;line-height:1.45}
+.veilig b{display:block}
+.meta{font-size:.82rem;color:var(--muted);line-height:1.5}
+
+.rows{display:flex;flex-direction:column;gap:14px}
+.row{border-left:3px solid var(--acc);padding-left:14px;display:flex;flex-direction:column;gap:4px}
+.row b{font-size:1.05rem;line-height:1.25}
+.row .dt{font-family:var(--serif);font-weight:700;font-size:1.35rem;line-height:1.15;color:var(--fg)}
+.row .pill{font-size:.8rem;padding:.35em .8em;margin-top:2px}
+
+/* Uitleg */
+ol.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:1.9rem 1fr;gap:4px;font-size:.92rem;line-height:1.45;counter-increment:s}
+ol.steps li::before{content:counter(s);font-family:var(--serif);font-weight:700;font-size:1.35rem;color:var(--acc);line-height:1.05}
+.groep{display:flex;flex-direction:column;gap:8px}
+
+/* Kalender */
+.cal{display:flex;flex-direction:column;gap:10px;user-select:none}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.calhead h2{text-transform:capitalize;font-size:clamp(1.5rem,7vw,1.9rem)}
+.calnav{display:flex;gap:6px}
+.calnav button,#nav button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--fg);background:var(--bg);color:var(--fg);font:inherit;font-size:1.15rem;font-weight:700;cursor:pointer;line-height:1}
+.calnav button:disabled,#nav button:disabled{opacity:.3;cursor:default}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.grid7 .wdh{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:center;padding-bottom:2px}
+.dag{position:relative;aspect-ratio:1;border:0;border-radius:8px;background:transparent;color:var(--fg);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.dag.leeg{cursor:default}
+.dag.weekend{color:var(--ink60);background:var(--oker10)}
+.dag.feest{background:var(--oker40)}
+.dag.let::after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--oker)}
+.dag.loopt{box-shadow:inset 0 -3px 0 var(--oker)}
+.dag.start{box-shadow:inset 0 0 0 2px var(--fg)}
+.dag.kaal{box-shadow:inset 0 0 0 2px var(--oker);background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgba(221,164,85,.25) 5px 7px)}
+.dag.herinnering{box-shadow:inset 0 0 0 2px var(--petrol)}
+.dag.veilig{background:var(--oker);color:var(--ink)}
+.dag.deadline{background:var(--petrol);color:var(--paper);font-family:var(--serif);font-size:1.05rem}
+.dag.sel{outline:3px solid var(--ink);outline-offset:2px;z-index:1}
+.info{min-height:4.6em;background:var(--oker10);border-radius:10px;padding:10px 12px;font-size:.86rem;line-height:1.45}
+.info b{display:block;margin-bottom:2px}
+.info b::first-letter{text-transform:uppercase}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.74rem;color:var(--muted)}
+.legenda span{display:inline-flex;align-items:center;gap:5px}
+.legenda i{display:inline-block;width:13px;height:13px;border-radius:4px}
+
+/* Let op */
+.items{display:flex;flex-direction:column;gap:14px}
+.items div{border-left:3px solid var(--acc);padding-left:14px;font-size:.95rem;line-height:1.45}
+
+/* Afsluiter */
+blockquote{margin:0;font-size:clamp(1.25rem,6vw,1.55rem);font-weight:300;line-height:1.3;text-wrap:balance}
+blockquote::before{content:"\201C";display:block;font-family:var(--serif);font-weight:700;color:var(--acc);font-size:4rem;line-height:.6;margin-bottom:.05em}
+.knoppen{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.btn{display:block;text-align:center;text-decoration:none;font:inherit;font-weight:700;font-size:1rem;padding:.95em 1.2em;border-radius:999px;border:2px solid var(--fg);cursor:pointer}
+.btn.vol{background:var(--fg);color:var(--bg)}
+.btn.rand{background:transparent;color:var(--fg);font-weight:600;font-size:.92rem;padding:.75em 1em}
+.linkrij{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.veel .btn.rand{padding:.55em .8em;font-size:.84rem}
+.ltitel{font-size:.78rem;font-weight:700;margin:4px 0 -4px}
+.btn:focus-visible,.dag:focus-visible,button:focus-visible{outline:3px solid var(--kick);outline-offset:3px}
+.disclaimer{font-size:.76rem;line-height:1.45;max-width:36ch}
+
+#foot{position:absolute;left:0;right:0;bottom:0;padding:12px 28px 20px;background:var(--bg);transition:background .35s ease;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:6;font-size:.78rem;font-weight:600}
+#nav{display:flex;gap:8px;flex:none}
+#nav button{width:44px;height:44px;font-size:1.2rem}
+
+@media (prefers-reduced-motion:reduce){.slide.on .in > *{animation:none}#stage{transition:none}}
+</style>
+</head>
+<body>
+<main id="stage" class="t-oker" aria-live="polite">
+  <div id="bars"></div>
+  <div id="slides"></div>
+  <div id="foot"><span id="sig"></span><div id="nav"><button id="prev" aria-label="Vorige">&#8249;</button><button id="next" aria-label="Volgende">&#8250;</button></div></div>
+</main>
+
+<!-- Logo's uit het huisstijlhandboek. Niet wijzigen. -->
+<template id="logo-diapositief"><svg xmlns="http://www.w3.org/2000/svg" viewBox="90 46 668 458" class="ict-logo">
+<g class="tree" fill="#000000">
+<path class="leaf-top" d="M 416.191406 82.933594 C 427.261719 95.636719 433.214844 109.8125 433.214844 123.96875 C 433.214844 138.125 427.261719 152.300781 416.191406 165.003906 C 405.121094 152.300781 399.167969 138.125 399.167969 123.96875 C 399.167969 109.8125 405.121094 95.636719 416.191406 82.933594 M 416.191406 191.96875 C 464.925781 152.429688 464.925781 95.507812 416.191406 55.96875 C 367.457031 95.507812 367.457031 152.429688 416.191406 191.96875"/>
+<path class="leaf-tr" d="M 504.484375 168.441406 C 516.035156 159.726562 530.800781 155.972656 547.769531 157.324219 C 544.3125 173.8125 536.660156 186.816406 525.21875 195.449219 C 513.667969 204.164062 498.90625 207.917969 481.933594 206.566406 C 485.394531 190.082031 493.042969 177.074219 504.484375 168.441406 M 569.304688 141.214844 C 568.957031 141.128906 568.601562 141.039062 568.253906 140.953125 C 507.921875 126.265625 462.855469 160.328125 460.402344 222.675781 C 460.75 222.765625 461.101562 222.851562 461.453125 222.9375 C 521.78125 237.625 566.851562 203.5625 569.304688 141.214844"/>
+<path class="stem" d="M 285.101562 135.527344 C 301.90625 138.230469 315.363281 145.367188 324.523438 156.570312 C 333.601562 167.664062 337.957031 182.109375 337.414062 198.949219 C 320.609375 196.246094 307.152344 189.105469 297.992188 177.90625 C 288.914062 166.8125 284.558594 152.363281 285.101562 135.527344 M 353.3125 219.699219 C 365.035156 223.53125 405.34375 241.464844 405.34375 306.738281 L 405.34375 347.707031 L 424.875 347.707031 L 424.875 306.738281 C 424.875 259.621094 406 233.085938 390.164062 219.121094 C 376.398438 206.984375 362.488281 202.019531 356.882812 200.390625 C 358.808594 149.535156 324.410156 114.773438 269.070312 114.777344 C 268.714844 114.777344 268.347656 114.777344 267.988281 114.78125 C 255.632812 175.898438 291.304688 219.636719 353.3125 219.699219"/>
+<path class="leaf-br" d="M 552.015625 299.515625 C 537.859375 299.515625 523.683594 293.566406 510.980469 282.492188 C 523.683594 271.421875 537.859375 265.472656 552.015625 265.472656 C 566.171875 265.472656 580.347656 271.421875 593.050781 282.492188 C 580.347656 293.566406 566.171875 299.515625 552.015625 299.515625 M 495.792969 269.863281 C 489.035156 270.410156 480.652344 271.847656 471.578125 275.152344 C 463.214844 278.199219 453.53125 283.140625 443.839844 291.113281 C 444.316406 296.054688 444.582031 301.25 444.582031 306.738281 L 444.582031 317.835938 C 460.121094 299.113281 477.8125 292.367188 490.710938 290.101562 C 529.78125 331.070312 582.65625 328.542969 620.015625 282.492188 C 584.253906 238.414062 534.273438 234.207031 495.792969 269.863281"/>
+<path class="leaf-bl" d="M 274.554688 299.515625 C 260.398438 299.515625 246.222656 293.566406 233.519531 282.492188 C 246.222656 271.421875 260.398438 265.472656 274.554688 265.472656 C 288.710938 265.472656 302.886719 271.421875 315.589844 282.492188 C 302.886719 293.566406 288.710938 299.515625 274.554688 299.515625 M 335.09375 290.90625 C 348.25 292.382812 368.53125 298.4375 386 319.78125 L 386 306.738281 C 386 301.394531 385.722656 296.378906 385.21875 291.652344 C 375.894531 284.199219 366.625 279.515625 358.574219 276.585938 C 348.472656 272.910156 339.226562 271.542969 332.128906 271.144531 C 293.472656 234.117188 242.738281 237.894531 206.554688 282.492188 C 243.667969 328.242188 296.101562 331.042969 335.09375 290.90625"/>
+</g>
+<g class="word" fill="#FFFFFF">
+<path class="l l0" d="M 100.457031 368.195312 L 120.160156 368.195312 L 120.160156 453.335938 L 100.457031 453.335938 Z M 100.457031 368.195312"/>
+<path class="l l1" d="M 134.042969 410.765625 C 134.042969 385.101562 153.746094 366.734375 180.261719 366.734375 C 194.980469 366.734375 207.265625 372.085938 215.292969 381.816406 L 202.644531 393.492188 C 196.925781 386.925781 189.75 383.519531 181.234375 383.519531 C 165.300781 383.519531 153.992188 394.710938 153.992188 410.765625 C 153.992188 426.820312 165.300781 438.011719 181.234375 438.011719 C 189.75 438.011719 196.925781 434.605469 202.644531 427.917969 L 215.292969 439.59375 C 207.265625 449.445312 194.980469 454.796875 180.140625 454.796875 C 153.746094 454.796875 134.042969 436.429688 134.042969 410.765625"/>
+<path class="l l2" d="M 252.371094 384.25 L 225.125 384.25 L 225.125 368.195312 L 299.320312 368.195312 L 299.320312 384.25 L 272.074219 384.25 L 272.074219 453.335938 L 252.371094 453.335938 Z M 252.371094 384.25"/>
+<path class="l l3" d="M 348.703125 384.25 L 332.648438 384.25 L 332.648438 413.929688 L 348.703125 413.929688 C 360.746094 413.929688 366.828125 408.332031 366.828125 399.089844 C 366.828125 389.722656 360.746094 384.25 348.703125 384.25 M 367.191406 453.335938 L 350.773438 429.621094 L 332.648438 429.621094 L 332.648438 453.335938 L 312.945312 453.335938 L 312.945312 368.195312 L 349.800781 368.195312 C 372.542969 368.195312 386.773438 379.992188 386.773438 399.089844 C 386.773438 411.859375 380.328125 421.226562 369.261719 425.96875 L 388.355469 453.335938 Z M 367.191406 453.335938"/>
+<path class="l l4" d="M 471.304688 437.523438 L 471.304688 453.335938 L 405.382812 453.335938 L 405.382812 368.195312 L 469.722656 368.195312 L 469.722656 384.007812 L 424.964844 384.007812 L 424.964844 402.496094 L 464.496094 402.496094 L 464.496094 417.820312 L 424.964844 417.820312 L 424.964844 437.523438 Z M 471.304688 437.523438"/>
+<path class="l l5" d="M 484.441406 410.765625 C 484.441406 385.101562 504.144531 366.734375 530.660156 366.734375 C 545.378906 366.734375 557.664062 372.085938 565.691406 381.816406 L 553.042969 393.492188 C 547.324219 386.925781 540.148438 383.519531 531.632812 383.519531 C 515.699219 383.519531 504.390625 394.710938 504.390625 410.765625 C 504.390625 426.820312 515.699219 438.011719 531.632812 438.011719 C 540.148438 438.011719 547.324219 434.605469 553.042969 427.917969 L 565.691406 439.59375 C 557.664062 449.445312 545.378906 454.796875 530.539062 454.796875 C 504.144531 454.796875 484.441406 436.429688 484.441406 410.765625"/>
+<path class="l l6" d="M 660.074219 368.195312 L 660.074219 453.335938 L 640.371094 453.335938 L 640.371094 418.429688 L 601.691406 418.429688 L 601.691406 453.335938 L 581.984375 453.335938 L 581.984375 368.195312 L 601.691406 368.195312 L 601.691406 401.765625 L 640.371094 401.765625 L 640.371094 368.195312 Z M 660.074219 368.195312"/>
+<path class="l l7" d="M 700.941406 384.25 L 673.699219 384.25 L 673.699219 368.195312 L 747.894531 368.195312 L 747.894531 384.25 L 720.648438 384.25 L 720.648438 453.335938 L 700.941406 453.335938 Z M 700.941406 384.25"/>
+</g>
+<path class="underline" fill="#000000" d="M 313.59375 493.566406 L 517.4375 493.566406 L 517.4375 473.863281 L 313.59375 473.863281 Z M 313.59375 493.566406"/>
+</svg></template>
+<template id="logo-positief"><svg xmlns="http://www.w3.org/2000/svg" viewBox="90 46 668 458" class="ict-logo">
+<g class="tree" fill="#DDA455">
+<path class="leaf-top" d="M 416.191406 82.933594 C 427.261719 95.636719 433.214844 109.8125 433.214844 123.96875 C 433.214844 138.125 427.261719 152.300781 416.191406 165.003906 C 405.121094 152.300781 399.167969 138.125 399.167969 123.96875 C 399.167969 109.8125 405.121094 95.636719 416.191406 82.933594 M 416.191406 191.96875 C 464.925781 152.429688 464.925781 95.507812 416.191406 55.96875 C 367.457031 95.507812 367.457031 152.429688 416.191406 191.96875"/>
+<path class="leaf-tr" d="M 504.484375 168.441406 C 516.035156 159.726562 530.800781 155.972656 547.769531 157.324219 C 544.3125 173.8125 536.660156 186.816406 525.21875 195.449219 C 513.667969 204.164062 498.90625 207.917969 481.933594 206.566406 C 485.394531 190.082031 493.042969 177.074219 504.484375 168.441406 M 569.304688 141.214844 C 568.957031 141.128906 568.601562 141.039062 568.253906 140.953125 C 507.921875 126.265625 462.855469 160.328125 460.402344 222.675781 C 460.75 222.765625 461.101562 222.851562 461.453125 222.9375 C 521.78125 237.625 566.851562 203.5625 569.304688 141.214844"/>
+<path class="stem" d="M 285.101562 135.527344 C 301.90625 138.230469 315.363281 145.367188 324.523438 156.570312 C 333.601562 167.664062 337.957031 182.109375 337.414062 198.949219 C 320.609375 196.246094 307.152344 189.105469 297.992188 177.90625 C 288.914062 166.8125 284.558594 152.363281 285.101562 135.527344 M 353.3125 219.699219 C 365.035156 223.53125 405.34375 241.464844 405.34375 306.738281 L 405.34375 347.707031 L 424.875 347.707031 L 424.875 306.738281 C 424.875 259.621094 406 233.085938 390.164062 219.121094 C 376.398438 206.984375 362.488281 202.019531 356.882812 200.390625 C 358.808594 149.535156 324.410156 114.773438 269.070312 114.777344 C 268.714844 114.777344 268.347656 114.777344 267.988281 114.78125 C 255.632812 175.898438 291.304688 219.636719 353.3125 219.699219"/>
+<path class="leaf-br" d="M 552.015625 299.515625 C 537.859375 299.515625 523.683594 293.566406 510.980469 282.492188 C 523.683594 271.421875 537.859375 265.472656 552.015625 265.472656 C 566.171875 265.472656 580.347656 271.421875 593.050781 282.492188 C 580.347656 293.566406 566.171875 299.515625 552.015625 299.515625 M 495.792969 269.863281 C 489.035156 270.410156 480.652344 271.847656 471.578125 275.152344 C 463.214844 278.199219 453.53125 283.140625 443.839844 291.113281 C 444.316406 296.054688 444.582031 301.25 444.582031 306.738281 L 444.582031 317.835938 C 460.121094 299.113281 477.8125 292.367188 490.710938 290.101562 C 529.78125 331.070312 582.65625 328.542969 620.015625 282.492188 C 584.253906 238.414062 534.273438 234.207031 495.792969 269.863281"/>
+<path class="leaf-bl" d="M 274.554688 299.515625 C 260.398438 299.515625 246.222656 293.566406 233.519531 282.492188 C 246.222656 271.421875 260.398438 265.472656 274.554688 265.472656 C 288.710938 265.472656 302.886719 271.421875 315.589844 282.492188 C 302.886719 293.566406 288.710938 299.515625 274.554688 299.515625 M 335.09375 290.90625 C 348.25 292.382812 368.53125 298.4375 386 319.78125 L 386 306.738281 C 386 301.394531 385.722656 296.378906 385.21875 291.652344 C 375.894531 284.199219 366.625 279.515625 358.574219 276.585938 C 348.472656 272.910156 339.226562 271.542969 332.128906 271.144531 C 293.472656 234.117188 242.738281 237.894531 206.554688 282.492188 C 243.667969 328.242188 296.101562 331.042969 335.09375 290.90625"/>
+</g>
+<g class="word" fill="#1A1A21">
+<path class="l l0" d="M 100.457031 368.195312 L 120.160156 368.195312 L 120.160156 453.335938 L 100.457031 453.335938 Z M 100.457031 368.195312"/>
+<path class="l l1" d="M 134.042969 410.765625 C 134.042969 385.101562 153.746094 366.734375 180.261719 366.734375 C 194.980469 366.734375 207.265625 372.085938 215.292969 381.816406 L 202.644531 393.492188 C 196.925781 386.925781 189.75 383.519531 181.234375 383.519531 C 165.300781 383.519531 153.992188 394.710938 153.992188 410.765625 C 153.992188 426.820312 165.300781 438.011719 181.234375 438.011719 C 189.75 438.011719 196.925781 434.605469 202.644531 427.917969 L 215.292969 439.59375 C 207.265625 449.445312 194.980469 454.796875 180.140625 454.796875 C 153.746094 454.796875 134.042969 436.429688 134.042969 410.765625"/>
+<path class="l l2" d="M 252.371094 384.25 L 225.125 384.25 L 225.125 368.195312 L 299.320312 368.195312 L 299.320312 384.25 L 272.074219 384.25 L 272.074219 453.335938 L 252.371094 453.335938 Z M 252.371094 384.25"/>
+<path class="l l3" d="M 348.703125 384.25 L 332.648438 384.25 L 332.648438 413.929688 L 348.703125 413.929688 C 360.746094 413.929688 366.828125 408.332031 366.828125 399.089844 C 366.828125 389.722656 360.746094 384.25 348.703125 384.25 M 367.191406 453.335938 L 350.773438 429.621094 L 332.648438 429.621094 L 332.648438 453.335938 L 312.945312 453.335938 L 312.945312 368.195312 L 349.800781 368.195312 C 372.542969 368.195312 386.773438 379.992188 386.773438 399.089844 C 386.773438 411.859375 380.328125 421.226562 369.261719 425.96875 L 388.355469 453.335938 Z M 367.191406 453.335938"/>
+<path class="l l4" d="M 471.304688 437.523438 L 471.304688 453.335938 L 405.382812 453.335938 L 405.382812 368.195312 L 469.722656 368.195312 L 469.722656 384.007812 L 424.964844 384.007812 L 424.964844 402.496094 L 464.496094 402.496094 L 464.496094 417.820312 L 424.964844 417.820312 L 424.964844 437.523438 Z M 471.304688 437.523438"/>
+<path class="l l5" d="M 484.441406 410.765625 C 484.441406 385.101562 504.144531 366.734375 530.660156 366.734375 C 545.378906 366.734375 557.664062 372.085938 565.691406 381.816406 L 553.042969 393.492188 C 547.324219 386.925781 540.148438 383.519531 531.632812 383.519531 C 515.699219 383.519531 504.390625 394.710938 504.390625 410.765625 C 504.390625 426.820312 515.699219 438.011719 531.632812 438.011719 C 540.148438 438.011719 547.324219 434.605469 553.042969 427.917969 L 565.691406 439.59375 C 557.664062 449.445312 545.378906 454.796875 530.539062 454.796875 C 504.144531 454.796875 484.441406 436.429688 484.441406 410.765625"/>
+<path class="l l6" d="M 660.074219 368.195312 L 660.074219 453.335938 L 640.371094 453.335938 L 640.371094 418.429688 L 601.691406 418.429688 L 601.691406 453.335938 L 581.984375 453.335938 L 581.984375 368.195312 L 601.691406 368.195312 L 601.691406 401.765625 L 640.371094 401.765625 L 640.371094 368.195312 Z M 660.074219 368.195312"/>
+<path class="l l7" d="M 700.941406 384.25 L 673.699219 384.25 L 673.699219 368.195312 L 747.894531 368.195312 L 747.894531 384.25 L 720.648438 384.25 L 720.648438 453.335938 L 700.941406 453.335938 Z M 700.941406 384.25"/>
+</g>
+<path class="underline" fill="#DDA455" d="M 313.59375 493.566406 L 517.4375 493.566406 L 517.4375 473.863281 L 313.59375 473.863281 Z M 313.59375 493.566406"/>
+</svg></template>
+<template id="logo-wit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="90 46 668 458" class="ict-logo">
+<g class="tree" fill="#FFFFFF">
+<path class="leaf-top" d="M 416.191406 82.933594 C 427.261719 95.636719 433.214844 109.8125 433.214844 123.96875 C 433.214844 138.125 427.261719 152.300781 416.191406 165.003906 C 405.121094 152.300781 399.167969 138.125 399.167969 123.96875 C 399.167969 109.8125 405.121094 95.636719 416.191406 82.933594 M 416.191406 191.96875 C 464.925781 152.429688 464.925781 95.507812 416.191406 55.96875 C 367.457031 95.507812 367.457031 152.429688 416.191406 191.96875"/>
+<path class="leaf-tr" d="M 504.484375 168.441406 C 516.035156 159.726562 530.800781 155.972656 547.769531 157.324219 C 544.3125 173.8125 536.660156 186.816406 525.21875 195.449219 C 513.667969 204.164062 498.90625 207.917969 481.933594 206.566406 C 485.394531 190.082031 493.042969 177.074219 504.484375 168.441406 M 569.304688 141.214844 C 568.957031 141.128906 568.601562 141.039062 568.253906 140.953125 C 507.921875 126.265625 462.855469 160.328125 460.402344 222.675781 C 460.75 222.765625 461.101562 222.851562 461.453125 222.9375 C 521.78125 237.625 566.851562 203.5625 569.304688 141.214844"/>
+<path class="stem" d="M 285.101562 135.527344 C 301.90625 138.230469 315.363281 145.367188 324.523438 156.570312 C 333.601562 167.664062 337.957031 182.109375 337.414062 198.949219 C 320.609375 196.246094 307.152344 189.105469 297.992188 177.90625 C 288.914062 166.8125 284.558594 152.363281 285.101562 135.527344 M 353.3125 219.699219 C 365.035156 223.53125 405.34375 241.464844 405.34375 306.738281 L 405.34375 347.707031 L 424.875 347.707031 L 424.875 306.738281 C 424.875 259.621094 406 233.085938 390.164062 219.121094 C 376.398438 206.984375 362.488281 202.019531 356.882812 200.390625 C 358.808594 149.535156 324.410156 114.773438 269.070312 114.777344 C 268.714844 114.777344 268.347656 114.777344 267.988281 114.78125 C 255.632812 175.898438 291.304688 219.636719 353.3125 219.699219"/>
+<path class="leaf-br" d="M 552.015625 299.515625 C 537.859375 299.515625 523.683594 293.566406 510.980469 282.492188 C 523.683594 271.421875 537.859375 265.472656 552.015625 265.472656 C 566.171875 265.472656 580.347656 271.421875 593.050781 282.492188 C 580.347656 293.566406 566.171875 299.515625 552.015625 299.515625 M 495.792969 269.863281 C 489.035156 270.410156 480.652344 271.847656 471.578125 275.152344 C 463.214844 278.199219 453.53125 283.140625 443.839844 291.113281 C 444.316406 296.054688 444.582031 301.25 444.582031 306.738281 L 444.582031 317.835938 C 460.121094 299.113281 477.8125 292.367188 490.710938 290.101562 C 529.78125 331.070312 582.65625 328.542969 620.015625 282.492188 C 584.253906 238.414062 534.273438 234.207031 495.792969 269.863281"/>
+<path class="leaf-bl" d="M 274.554688 299.515625 C 260.398438 299.515625 246.222656 293.566406 233.519531 282.492188 C 246.222656 271.421875 260.398438 265.472656 274.554688 265.472656 C 288.710938 265.472656 302.886719 271.421875 315.589844 282.492188 C 302.886719 293.566406 288.710938 299.515625 274.554688 299.515625 M 335.09375 290.90625 C 348.25 292.382812 368.53125 298.4375 386 319.78125 L 386 306.738281 C 386 301.394531 385.722656 296.378906 385.21875 291.652344 C 375.894531 284.199219 366.625 279.515625 358.574219 276.585938 C 348.472656 272.910156 339.226562 271.542969 332.128906 271.144531 C 293.472656 234.117188 242.738281 237.894531 206.554688 282.492188 C 243.667969 328.242188 296.101562 331.042969 335.09375 290.90625"/>
+</g>
+<g class="word" fill="#FFFFFF">
+<path class="l l0" d="M 100.457031 368.195312 L 120.160156 368.195312 L 120.160156 453.335938 L 100.457031 453.335938 Z M 100.457031 368.195312"/>
+<path class="l l1" d="M 134.042969 410.765625 C 134.042969 385.101562 153.746094 366.734375 180.261719 366.734375 C 194.980469 366.734375 207.265625 372.085938 215.292969 381.816406 L 202.644531 393.492188 C 196.925781 386.925781 189.75 383.519531 181.234375 383.519531 C 165.300781 383.519531 153.992188 394.710938 153.992188 410.765625 C 153.992188 426.820312 165.300781 438.011719 181.234375 438.011719 C 189.75 438.011719 196.925781 434.605469 202.644531 427.917969 L 215.292969 439.59375 C 207.265625 449.445312 194.980469 454.796875 180.140625 454.796875 C 153.746094 454.796875 134.042969 436.429688 134.042969 410.765625"/>
+<path class="l l2" d="M 252.371094 384.25 L 225.125 384.25 L 225.125 368.195312 L 299.320312 368.195312 L 299.320312 384.25 L 272.074219 384.25 L 272.074219 453.335938 L 252.371094 453.335938 Z M 252.371094 384.25"/>
+<path class="l l3" d="M 348.703125 384.25 L 332.648438 384.25 L 332.648438 413.929688 L 348.703125 413.929688 C 360.746094 413.929688 366.828125 408.332031 366.828125 399.089844 C 366.828125 389.722656 360.746094 384.25 348.703125 384.25 M 367.191406 453.335938 L 350.773438 429.621094 L 332.648438 429.621094 L 332.648438 453.335938 L 312.945312 453.335938 L 312.945312 368.195312 L 349.800781 368.195312 C 372.542969 368.195312 386.773438 379.992188 386.773438 399.089844 C 386.773438 411.859375 380.328125 421.226562 369.261719 425.96875 L 388.355469 453.335938 Z M 367.191406 453.335938"/>
+<path class="l l4" d="M 471.304688 437.523438 L 471.304688 453.335938 L 405.382812 453.335938 L 405.382812 368.195312 L 469.722656 368.195312 L 469.722656 384.007812 L 424.964844 384.007812 L 424.964844 402.496094 L 464.496094 402.496094 L 464.496094 417.820312 L 424.964844 417.820312 L 424.964844 437.523438 Z M 471.304688 437.523438"/>
+<path class="l l5" d="M 484.441406 410.765625 C 484.441406 385.101562 504.144531 366.734375 530.660156 366.734375 C 545.378906 366.734375 557.664062 372.085938 565.691406 381.816406 L 553.042969 393.492188 C 547.324219 386.925781 540.148438 383.519531 531.632812 383.519531 C 515.699219 383.519531 504.390625 394.710938 504.390625 410.765625 C 504.390625 426.820312 515.699219 438.011719 531.632812 438.011719 C 540.148438 438.011719 547.324219 434.605469 553.042969 427.917969 L 565.691406 439.59375 C 557.664062 449.445312 545.378906 454.796875 530.539062 454.796875 C 504.144531 454.796875 484.441406 436.429688 484.441406 410.765625"/>
+<path class="l l6" d="M 660.074219 368.195312 L 660.074219 453.335938 L 640.371094 453.335938 L 640.371094 418.429688 L 601.691406 418.429688 L 601.691406 453.335938 L 581.984375 453.335938 L 581.984375 368.195312 L 601.691406 368.195312 L 601.691406 401.765625 L 640.371094 401.765625 L 640.371094 368.195312 Z M 660.074219 368.195312"/>
+<path class="l l7" d="M 700.941406 384.25 L 673.699219 384.25 L 673.699219 368.195312 L 747.894531 368.195312 L 747.894531 384.25 L 720.648438 384.25 L 720.648438 453.335938 L 700.941406 453.335938 Z M 700.941406 384.25"/>
+</g>
+<path class="underline" fill="#FFFFFF" d="M 313.59375 493.566406 L 517.4375 493.566406 L 517.4375 473.863281 L 313.59375 473.863281 Z M 313.59375 493.566406"/>
+</svg></template>
+
+<!-- Dit blok vult scripts/bouw_app.py. Niet met de hand invullen: de datums komen uit de berekening. -->
+<script id="termijn-data" type="application/json">
+{
+ "tekst": {
+  "badge": "Kerst 2026",
+  "titel": "Bezwaar onder de *kerstboom*",
+  "intro": "Je bezwaartermijn loopt recht op eerste kerstdag af. Gelukkig pakt de wet hem voor je in.",
+  "knipoog": "De wetgever geeft je dit jaar drie dagen extra als kerstcadeau. Plan het bezwaar toch maar vóór de kerstborrel.",
+  "bestand": "deadline-bezwaar-uwv"
+ },
+ "termijnen": [
+  {
+   "titel": "Bezwaar tegen besluit UWV",
+   "regime": "Algemene termijnenwet",
+   "omschrijving": "6 weken na vrijdag 13 november 2026",
+   "deadline": {
+    "iso": "2026-12-28",
+    "dag": "maandag",
+    "kort": "28 dec",
+    "jaar": 2026,
+    "tijd": "",
+    "tekst": "maandag 28 december 2026"
+   },
+   "stappen": [
+    "Startmoment: vrijdag 13 november 2026. De termijn begint de dag erna te lopen.",
+    "6 week/weken later: vrijdag 25 december 2026 (Eerste Kerstdag).",
+    "Art. 1 lid 1 Atw: de termijn eindigt op vrijdag 25 december 2026 (Eerste Kerstdag); verlengd tot en met maandag 28 december 2026."
+   ],
+   "waarschuwingen": [
+    "Kerstavond (donderdag 24 december 2026) is géén officiële feestdag: die dag telt gewoon mee als werkdag.",
+    "De termijn loopt door de kerstperiode: 15 van de 46 kalenderdagen zijn weekend of feestdag. Vakantie verlengt niets."
+   ],
+   "links": {
+    "google": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Deadline%3A%20Bezwaar%20tegen%20besluit%20UWV&dates=20261228%2F20261229&details=Startmoment%3A%20vrijdag%2013%20november%202026.%20De%20termijn%20begint%20de%20dag%20erna%20te%20lopen.%0A6%20week%2Fweken%20later%3A%20vrijdag%2025%20december%202026%20%28Eerste%20Kerstdag%29.%0AArt.%201%20lid%201%20Atw%3A%20de%20termijn%20eindigt%20op%20vrijdag%2025%20december%202026%20%28Eerste%20Kerstdag%29%3B%20verlengd%20tot%20en%20met%20maandag%2028%20december%202026.",
+    "outlook": "https://outlook.office.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=Deadline%3A%20Bezwaar%20tegen%20besluit%20UWV&body=Startmoment%3A%20vrijdag%2013%20november%202026.%20De%20termijn%20begint%20de%20dag%20erna%20te%20lopen.%0A6%20week%2Fweken%20later%3A%20vrijdag%2025%20december%202026%20%28Eerste%20Kerstdag%29.%0AArt.%201%20lid%201%20Atw%3A%20de%20termijn%20eindigt%20op%20vrijdag%2025%20december%202026%20%28Eerste%20Kerstdag%29%3B%20verlengd%20tot%20en%20met%20maandag%2028%20december%202026.&startdt=2026-12-28&enddt=2026-12-29&allday=true"
+   }
+  }
+ ],
+ "kalender": {
+  "maanden": [
+   {
+    "naam": "november 2026",
+    "weken": [
+     [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+       "d": 1,
+       "w": "zondag 1 november 2026",
+       "c": [
+        "weekend"
+       ],
+       "i": [
+        "Weekend."
+       ]
+      }
+     ],
+     [
+      {
+       "d": 2,
+       "w": "maandag 2 november 2026",
+       "c": [],
+       "i": []
+      },
+      {
+       "d": 3,
+       "w": "dinsdag 3 november 2026",
+       "c": [],
+       "i": []
+      },
+      {
+       "d": 4,
+       "w": "woensdag 4 november 2026",
+       "c": [],
+       "i": []
+      },
+      {
+       "d": 5,
+       "w": "donderdag 5 november 2026",
+       "c": [],
+       "i": []
+      },
+      {
+       "d": 6,
+       "w": "vrijdag 6 november 2026",
+       "c": [],
+       "i": []
+      },
+      {
+       "d": 7,
+       "w": "zaterdag 7 november 2026",
+       "c": [
+        "weekend"
+       ],
+       "i": [
+        "Weekend."
+       ]
+      },
+      {
+       "d": 8,
+       "w": "zondag 8 november 2026",
+       "c": [
+        "weekend"
+       ],
+       "i": [
+        "Weekend."
+       ]
+      }
+     ],
+     [
+      {
+       "d": 9,
+       "w": "maandag 9 november 2026",
+       "c": [],
+       "i": []
+      },
+      {
+       "d": 10,
+       "w": "dinsdag 10 november 2026",
+       "c": [],
+       "i": []
+      },
+      {
+       "d": 11,
+       "w": "woensdag 11 november 2026",
+       "c": [],
+       "i": []
+      },
+      {
+       "d": 12,
+       "w": "donderdag 12 november 2026",
+       "c": [],
+       "i": []
+      },
+      {
+       "d": 13,
+       "w": "vrijdag 13 november 2026",
+       "c": [
+        "start"
+       ],
+       "i": [
+        "Startmoment. De termijn loopt vanaf de dag erna."
+       ]
+      },
+      {
+       "d": 14,
+       "w": "zaterdag 14 november 2026",
+       "c": [
+        "loopt",
+        "weekend"
+       ],
+       "i": [
+        "Weekend."
+       ]
+      },
+      {
+       "d": 15,
+       "w": "zondag 15 november 2026",
+       "c": [
+        "loopt",
+        "weekend"
+       ],
+       "i": [
+        "Weekend."
+       ]
+      }
+     ],
+     [
+      {
+       "d": 16,
+       "w": "maandag 16 november 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 17,
+       "w": "dinsdag 17 november 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 18,
+       "w": "woensdag 18 november 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 19,
+       "w": "donderdag 19 november 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 20,
+       "w": "vrijdag 20 november 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 21,
+       "w": "zaterdag 21 november 2026",
+       "c": [
+        "loopt",
+        "weekend"
+       ],
+       "i": [
+        "Weekend."
+       ]
+      },
+      {
+       "d": 22,
+       "w": "zondag 22 november 2026",
+       "c": [
+        "loopt",
+        "weekend"
+       ],
+       "i": [
+        "Weekend."
+       ]
+      }
+     ],
+     [
+      {
+       "d": 23,
+       "w": "maandag 23 november 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 24,
+       "w": "dinsdag 24 november 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 25,
+       "w": "woensdag 25 november 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 26,
+       "w": "donderdag 26 november 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 27,
+       "w": "vrijdag 27 november 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 28,
+       "w": "zaterdag 28 november 2026",
+       "c": [
+        "loopt",
+        "weekend"
+       ],
+       "i": [
+        "Weekend."
+       ]
+      },
+      {
+       "d": 29,
+       "w": "zondag 29 november 2026",
+       "c": [
+        "loopt",
+        "weekend"
+       ],
+       "i": [
+        "Weekend."
+       ]
+      }
+     ],
+     [
+      {
+       "d": 30,
+       "w": "maandag 30 november 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ]
+   },
+   {
+    "naam": "december 2026",
+    "weken": [
+     [
+      null,
+      {
+       "d": 1,
+       "w": "dinsdag 1 december 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 2,
+       "w": "woensdag 2 december 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 3,
+       "w": "donderdag 3 december 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 4,
+       "w": "vrijdag 4 december 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 5,
+       "w": "zaterdag 5 december 2026",
+       "c": [
+        "loopt",
+        "weekend"
+       ],
+       "i": [
+        "Weekend."
+       ]
+      },
+      {
+       "d": 6,
+       "w": "zondag 6 december 2026",
+       "c": [
+        "loopt",
+        "weekend"
+       ],
+       "i": [
+        "Weekend."
+       ]
+      }
+     ],
+     [
+      {
+       "d": 7,
+       "w": "maandag 7 december 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 8,
+       "w": "dinsdag 8 december 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 9,
+       "w": "woensdag 9 december 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 10,
+       "w": "donderdag 10 december 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 11,
+       "w": "vrijdag 11 december 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 12,
+       "w": "zaterdag 12 december 2026",
+       "c": [
+        "loopt",
+        "weekend"
+       ],
+       "i": [
+        "Weekend."
+       ]
+      },
+      {
+       "d": 13,
+       "w": "zondag 13 december 2026",
+       "c": [
+        "loopt",
+        "weekend"
+       ],
+       "i": [
+        "Weekend."
+       ]
+      }
+     ],
+     [
+      {
+       "d": 14,
+       "w": "maandag 14 december 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 15,
+       "w": "dinsdag 15 december 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 16,
+       "w": "woensdag 16 december 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 17,
+       "w": "donderdag 17 december 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 18,
+       "w": "vrijdag 18 december 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 19,
+       "w": "zaterdag 19 december 2026",
+       "c": [
+        "loopt",
+        "weekend"
+       ],
+       "i": [
+        "Weekend."
+       ]
+      },
+      {
+       "d": 20,
+       "w": "zondag 20 december 2026",
+       "c": [
+        "loopt",
+        "weekend"
+       ],
+       "i": [
+        "Weekend."
+       ]
+      }
+     ],
+     [
+      {
+       "d": 21,
+       "w": "maandag 21 december 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 22,
+       "w": "dinsdag 22 december 2026",
+       "c": [
+        "loopt"
+       ],
+       "i": []
+      },
+      {
+       "d": 23,
+       "w": "woensdag 23 december 2026",
+       "c": [
+        "loopt",
+        "herinnering"
+       ],
+       "i": [
+        "Herinnering in je agenda."
+       ]
+      },
+      {
+       "d": 24,
+       "w": "donderdag 24 december 2026",
+       "c": [
+        "loopt",
+        "let"
+       ],
+       "i": [
+        "Kerstavond is géén feestdag: deze dag telt gewoon mee."
+       ]
+      },
+      {
+       "d": 25,
+       "w": "vrijdag 25 december 2026",
+       "c": [
+        "loopt",
+        "kaal",
+        "feest"
+       ],
+       "i": [
+        "Hier zou de termijn eindigen zonder verlenging.",
+        "Eerste Kerstdag: telt niet als werkdag."
+       ]
+      },
+      {
+       "d": 26,
+       "w": "zaterdag 26 december 2026",
+       "c": [
+        "loopt",
+        "feest"
+       ],
+       "i": [
+        "Tweede Kerstdag: telt niet als werkdag."
+       ]
+      },
+      {
+       "d": 27,
+       "w": "zondag 27 december 2026",
+       "c": [
+        "loopt",
+        "weekend"
+       ],
+       "i": [
+        "Weekend."
+       ]
+      }
+     ],
+     [
+      {
+       "d": 28,
+       "w": "maandag 28 december 2026",
+       "c": [
+        "deadline"
+       ],
+       "i": [
+        "Deadline."
+       ]
+      },
+      {
+       "d": 29,
+       "w": "dinsdag 29 december 2026",
+       "c": [],
+       "i": []
+      },
+      {
+       "d": 30,
+       "w": "woensdag 30 december 2026",
+       "c": [],
+       "i": []
+      },
+      {
+       "d": 31,
+       "w": "donderdag 31 december 2026",
+       "c": [
+        "let"
+       ],
+       "i": [
+        "Oudejaarsdag is géén feestdag: deze dag telt gewoon mee."
+       ]
+      },
+      null,
+      null,
+      null
+     ]
+    ]
+   }
+  ],
+  "start": 1,
+  "selectie": "2026-12-28"
+ },
+ "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ICTRecht//Termijnen rond de feestdagen//NL\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:deadline-20261228-bezwaar-tegen-besluit-uwv@ictrecht\r\nDTSTAMP:20261202T085924Z\r\nDTSTART;VALUE=DATE:20261228\r\nDTEND;VALUE=DATE:20261229\r\nSUMMARY:Deadline: Bezwaar tegen besluit UWV\r\nDESCRIPTION:Startmoment: vrijdag 13 november 2026. De termijn begint de dag\r\n  erna te lopen.\\n6 week/weken later: vrijdag 25 december 2026 (Eerste Kers\r\n tdag).\\nArt. 1 lid 1 Atw: de termijn eindigt op vrijdag 25 december 2026 (\r\n Eerste Kerstdag)\\; verlengd tot en met maandag 28 december 2026.\\nKerstavo\r\n nd (donderdag 24 december 2026) is géén officiële feestdag: die dag tel\r\n t gewoon mee als werkdag.\\nDe termijn loopt door de kerstperiode: 15 van d\r\n e 46 kalenderdagen zijn weekend of feestdag. Vakantie verlengt niets.\r\nTRANSP:TRANSPARENT\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Vandaag deadline: Bezwaar tegen besluit UWV\r\nTRIGGER:-PT15H\r\nEND:VALARM\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:herinnering-20261223-bezwaar-tegen-besluit-uwv@ictrecht\r\nDTSTAMP:20261202T085924Z\r\nDTSTART;VALUE=DATE:20261223\r\nDTEND;VALUE=DATE:20261224\r\nSUMMARY:Nog 2 werkdagen: Bezwaar tegen besluit UWV\r\nDESCRIPTION:Deadline: maandag 28 december 2026\\nStartmoment: vrijdag 13 nov\r\n ember 2026. De termijn begint de dag erna te lopen.\\n6 week/weken later: v\r\n rijdag 25 december 2026 (Eerste Kerstdag).\\nArt. 1 lid 1 Atw: de termijn e\r\n indigt op vrijdag 25 december 2026 (Eerste Kerstdag)\\; verlengd tot en met\r\n  maandag 28 december 2026.\\nKerstavond (donderdag 24 december 2026) is gé\r\n én officiële feestdag: die dag telt gewoon mee als werkdag.\\nDe termijn \r\n loopt door de kerstperiode: 15 van de 46 kalenderdagen zijn weekend of fee\r\n stdag. Vakantie verlengt niets.\r\nTRANSP:TRANSPARENT\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Herinnering: Bezwaar tegen besluit UWV\r\nTRIGGER:-PT15H\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+ "bestand": "deadline-bezwaar-uwv.ics"
+}
+</script>
+
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('termijn-data').textContent || '{}');
+  var X = D.tekst || {}, T = D.termijnen || [];
+  var stage = document.getElementById('stage'), host = document.getElementById('slides'), bars = document.getElementById('bars');
+  var cur = 0;
+
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text !== undefined && text !== null) e.textContent = String(text); return e; }
+  function add(parent){ for(var i=1;i<arguments.length;i++){ var a = arguments[i]; if(!a) continue; if(a.forEach) a.forEach(function(x){ if(x) parent.appendChild(x); }); else parent.appendChild(a); } return parent; }
+  /* Titel met hooguit een *accentwoord* in Pridi */
+  function title(tag, text){
+    var h = el(tag);
+    String(text || '').split(/\*(.+?)\*/).forEach(function(part, i){ if(part) h.appendChild(i % 2 ? el('span','acc',part) : document.createTextNode(part)); });
+    return h;
+  }
+  function logo(theme){
+    var id = theme === 'oker' ? 'logo-diapositief' : theme === 'petrol' ? 'logo-wit' : 'logo-positief';
+    var d = el('div','logo'); d.appendChild(document.getElementById(id).content.cloneNode(true)); return d;
+  }
+
+  /* Aftellen vanaf vandaag, live in de browser */
+  function aftel(iso){
+    var p = iso.slice(0,10).split('-'), d = new Date(+p[0], p[1]-1, +p[2]);
+    var nu = new Date(), vandaag = new Date(nu.getFullYear(), nu.getMonth(), nu.getDate());
+    if(iso.length > 10){
+      var t = iso.slice(11,16).split(':'); d.setHours(+t[0], +t[1]);
+      var uur = Math.floor((d - nu) / 36e5);
+      if(d < nu) return {tekst:'Deze deadline is verstreken'};
+      if(uur < 96) return {voor:'Nog ', n:uur, na: uur === 1 ? ' uur' : ' uur'};
+    }
+    var n = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - vandaag) / 864e5);
+    if(n < 0) return {tekst:'Deze deadline is verstreken'};
+    if(n === 0) return {tekst:'Vandaag is de dag!'};
+    if(n === 1) return {tekst:'Morgen al!'};
+    return {voor:'Nog ', n:n, na:' nachtjes slapen'};
+  }
+  function pill(iso){
+    var a = aftel(iso), p = el('div','pill');
+    if(a.tekst){ p.textContent = a.tekst; return p; }
+    var b = el('b','', '0'); b.dataset.count = a.n;
+    add(p, document.createTextNode(a.voor), b, document.createTextNode(a.na));
+    return p;
+  }
+
+  var waarschuwingen = [];
+  T.forEach(function(t){ (t.waarschuwingen||[]).forEach(function(w){ if(waarschuwingen.indexOf(w) < 0) waarschuwingen.push(w); }); });
+
+  var slides = [{type:'intro', kleur:'oker'}, {type:'deadline', kleur:'wit'}, {type:'uitleg', kleur:'zacht'}];
+  if(D.kalender && D.kalender.maanden && D.kalender.maanden.length) slides.push({type:'kalender', kleur:'wit'});
+  if(waarschuwingen.length) slides.push({type:'letop', kleur:'petrol'});
+  slides.push({type:'outro', kleur:'oker'});
+
+  var build = {
+    intro: function(s){
+      return [logo('oker'), el('div','badge', X.badge || 'Termijncheck'), title('h1', X.titel || 'Jouw *deadline*'),
+              X.intro ? el('p','',X.intro) : null];
+    },
+    deadline: function(){
+      if(T.length === 1){
+        var t = T[0], d = t.deadline, uit = [el('p','kicker', t.titel), el('div','wd', d.dag), el('div','big', d.kort),
+          el('div','jaar', d.jaar + (d.tijd ? ' · ' + d.tijd + ' uur' : '')), pill((t.veilig || t.deadline).iso)];
+        if(t.veilig){ var v = el('div','veilig'); add(v, el('b','','Praktisch veilig: ' + t.veilig.tekst), el('span','','Verstuur het liefst dan, zodat je niet op de laatste dag hoeft te gokken.')); uit.push(v); }
+        uit.push(el('div','meta', t.regime + ' · ' + t.omschrijving));
+        return uit;
+      }
+      var rows = el('div','rows');
+      T.forEach(function(t){
+        var r = el('div','row'); add(r, el('b','',t.titel), el('div','dt', t.deadline.tekst), el('div','meta', t.regime + ' · ' + t.omschrijving), pill((t.veilig || t.deadline).iso));
+        rows.appendChild(r);
+      });
+      return [el('p','kicker','Er lopen ' + T.length + ' klokken tegelijk'), title('h2','Jouw *deadlines*'), rows];
+    },
+    uitleg: function(){
+      var uit = [el('p','kicker','Geen natte vinger, maar de wet'), title('h2','Zo is *gerekend*')];
+      T.forEach(function(t){
+        var g = el('div','groep'), ol = el('ol','steps');
+        (t.stappen||[]).forEach(function(s){ ol.appendChild(el('li','',s)); });
+        if(T.length > 1) g.appendChild(el('h3','',t.titel));
+        add(g, ol); uit.push(g);
+      });
+      return uit;
+    },
+    kalender: function(){
+      var K = D.kalender, m = K.start || 0, sel = K.selectie;
+      var cal = el('div','cal'), head = el('div','calhead'), h = el('h2'), nav = el('div','calnav');
+      var vorig = el('button','','‹'), volgend = el('button','','›');
+      vorig.setAttribute('aria-label','Vorige maand'); volgend.setAttribute('aria-label','Volgende maand');
+      add(nav, vorig, volgend); add(head, h, nav);
+      var grid = el('div','grid7'), info = el('div','info');
+      info.setAttribute('aria-live','polite');
+      var leg = el('div','legenda');
+      /* Legenda alleen voor wat echt in de kalender voorkomt */
+      var aanwezig = {};
+      K.maanden.forEach(function(M){ M.weken.forEach(function(w){ w.forEach(function(c){ if(c) c.c.forEach(function(k){ aanwezig[k] = 1; }); }); }); });
+      [['deadline','var(--petrol)','deadline'],['veilig','var(--oker)','veilige datum'],['feest','var(--oker40)','feestdag'],['weekend','var(--oker10)','weekend'],
+       ['start','transparent;box-shadow:inset 0 0 0 2px var(--ink)','start'],['kaal','transparent;box-shadow:inset 0 0 0 2px var(--oker)','zonder verlenging'],
+       ['herinnering','transparent;box-shadow:inset 0 0 0 2px var(--petrol)','herinnering'],['loopt','transparent;box-shadow:inset 0 -3px 0 var(--oker)','termijn loopt'],
+       ['let','transparent;border-radius:50%;width:7px;height:7px;background:var(--oker)','telt gewoon mee']].forEach(function(l){
+        if(!aanwezig[l[0]]) return;
+        var s = el('span'), i = el('i'); i.setAttribute('style','background:' + l[1]); add(s, i, document.createTextNode(l[2])); leg.appendChild(s);
+      });
+      function toon(cel){
+        info.textContent = '';
+        if(!cel){ info.appendChild(el('span','','Tik op een dag voor uitleg.')); return; }
+        info.appendChild(el('b','',cel.w));
+        info.appendChild(el('span','', cel.i.length ? cel.i.join(' ') : 'Gewone werkdag.'));
+      }
+      function teken(){
+        var M = K.maanden[m]; h.textContent = M.naam; grid.textContent = '';
+        vorig.disabled = m === 0; volgend.disabled = m === K.maanden.length - 1;
+        ['ma','di','wo','do','vr','za','zo'].forEach(function(w){ grid.appendChild(el('div','wdh',w)); });
+        var gekozen = null;
+        M.weken.forEach(function(week){ week.forEach(function(cel){
+          if(!cel){ grid.appendChild(el('div','dag leeg')); return; }
+          var b = el('button','dag ' + cel.c.join(' '), cel.d);
+          b.setAttribute('aria-label', cel.w + (cel.i.length ? ': ' + cel.i.join(' ') : ''));
+          b.addEventListener('click', function(){
+            Array.prototype.forEach.call(grid.querySelectorAll('.sel'), function(x){ x.classList.remove('sel'); });
+            b.classList.add('sel'); toon(cel);
+          });
+          if(sel && cel.c.indexOf('deadline') > -1 && !gekozen){ gekozen = cel; b.classList.add('sel'); }
+          grid.appendChild(b);
+        }); });
+        toon(gekozen);
+      }
+      vorig.addEventListener('click', function(){ if(m > 0){ m--; teken(); } });
+      volgend.addEventListener('click', function(){ if(m < K.maanden.length - 1){ m++; teken(); } });
+      teken();
+      add(cal, head, grid, info, leg);
+      return [el('p','kicker','Blader door de feestdagen'), cal];
+    },
+    letop: function(){
+      var box = el('div','items'); waarschuwingen.forEach(function(w){ box.appendChild(el('div','',w)); });
+      return [el('p','kicker','Voor je de kerstboom in gaat'), title('h2','Let *op*'), box];
+    },
+    outro: function(){
+      var k = el('div','knoppen' + (T.length > 1 ? ' veel' : ''));
+      if(D.ics){
+        var a = el('a','btn vol','Zet in mijn agenda (.ics)');
+        a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(D.ics);
+        a.download = D.bestand || 'deadline.ics';
+        k.appendChild(a);
+      }
+      /* Links werken ook waar downloads geblokkeerd zijn (zoals in een artifact) */
+      function link(tekst, href){ var g = el('a','btn rand',tekst); g.href = href; g.target = '_blank'; g.rel = 'noopener'; return g; }
+      T.forEach(function(t){
+        if(!t.links) return;
+        if(T.length > 1) k.appendChild(el('div','ltitel', t.titel));
+        var r = el('div','linkrij'); add(r, link('Google Agenda', t.links.google), link('Outlook', t.links.outlook)); k.appendChild(r);
+      });
+      return [logo('oker'), title('h2', X.outro_titel || 'Zet hem in je *agenda*'), X.knipoog ? el('blockquote','',X.knipoog) : null, k,
+              el('p','disclaimer','Werkt de download niet? Het agenda-bestand staat ook los bij het gesprek. Dit is een rekenhulp: controleer altijd de toepasselijke regeling en het startmoment.')];
+    }
+  };
+
+  slides.forEach(function(s){
+    var sec = el('section','slide'), inner = el('div','in');
+    add(inner, build[s.type](s));
+    sec.appendChild(inner); host.appendChild(sec); bars.appendChild(el('i'));
+  });
+  document.getElementById('sig').textContent = X.footer || 'Termijnen rond de feestdagen · ICTRecht';
+  if(T.length) document.title = (T.length === 1 ? T[0].titel : 'Jouw deadlines') + ' · ' + (T[0].deadline.kort + ' ' + T[0].deadline.jaar);
+
+  function countUp(node){
+    var target = Number(node.dataset.count);
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ node.textContent = target; return; }
+    var t0 = null;
+    function step(t){ if(!t0) t0 = t; var p = Math.min((t - t0)/900, 1); node.textContent = Math.round(target * (1 - Math.pow(1-p,3))); if(p < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+
+  function show(i){
+    cur = Math.max(0, Math.min(slides.length-1, i));
+    stage.className = 't-' + slides[cur].kleur;
+    Array.prototype.forEach.call(host.children, function(n,k){ n.classList.toggle('on', k === cur); if(k === cur) n.scrollTop = 0; });
+    Array.prototype.forEach.call(bars.children, function(n,k){ n.classList.toggle('on', k <= cur); });
+    document.getElementById('prev').disabled = cur === 0;
+    document.getElementById('next').disabled = cur === slides.length-1;
+    Array.prototype.forEach.call(host.children[cur].querySelectorAll('[data-count]'), countUp);
+  }
+
+  /* Navigeren: knoppen, pijltjestoetsen, tikken (links = terug) en vegen. Niet binnen knoppen, links en de kalender. */
+  var veegd = 0, x0 = null, y0 = null;
+  function interactief(t){ return t.closest && t.closest('button,a,.cal'); }
+  document.getElementById('prev').addEventListener('click', function(){ show(cur-1); });
+  document.getElementById('next').addEventListener('click', function(){ show(cur+1); });
+  stage.addEventListener('click', function(e){
+    if(interactief(e.target) || Date.now() - veegd < 400) return;
+    var r = stage.getBoundingClientRect(); show(cur + ((e.clientX - r.left) < r.width*0.3 ? -1 : 1));
+  });
+  stage.addEventListener('touchstart', function(e){ if(interactief(e.target)){ x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+  stage.addEventListener('touchend', function(e){
+    if(x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)){ veegd = Date.now(); show(cur + (dx < 0 ? 1 : -1)); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || (e.key === ' ' && !interactief(e.target))) { e.preventDefault(); show(cur+1); }
+    if(e.key === 'ArrowLeft') show(cur-1);
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>
