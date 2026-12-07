@@ -1,0 +1,1465 @@
+{
+  "dossier": {
+    "naam": "Noviqo Zaak: keten Gemeente Lindewoude, Noviqo, Wolkendek, Vaultline",
+    "datum": "2026-12-05",
+    "perspectief_partij": "Noviqo B.V.",
+    "toelichting": "Analyse vanuit Noviqo, dat als SaaS-leverancier aan de gemeente levert en zelf afneemt van Wolkendek, dat weer host bij Vaultline."
+  },
+  "documenten": [
+    {
+      "id": "KLANT",
+      "titel": "Overeenkomst SaaS-dienstverlening Zaakregistratie",
+      "bestand": "01-overeenkomst-gemeente-lindewoude.md",
+      "datum": "2025-06-01",
+      "relatie": "R1",
+      "bevat": [
+        "Bijlage 2"
+      ]
+    },
+    {
+      "id": "RAAM",
+      "titel": "Raamovereenkomst Platformdiensten",
+      "bestand": "02-raamovereenkomst-wolkendek.md",
+      "datum": "2025-02-01",
+      "relatie": "R2",
+      "bevat": []
+    },
+    {
+      "id": "SOW",
+      "titel": "Bijlage 1. Statement of Work",
+      "bestand": "03-sow-wolkendek.md",
+      "datum": "2025-02-01",
+      "relatie": "R2",
+      "bevat": [
+        "Bijlage 1"
+      ]
+    },
+    {
+      "id": "SLA",
+      "titel": "Bijlage 2. Service Level Agreement",
+      "bestand": "04-sla-wolkendek.md",
+      "datum": "2025-02-01",
+      "relatie": "R2",
+      "bevat": [
+        "Bijlage 2"
+      ]
+    },
+    {
+      "id": "VWO",
+      "titel": "Bijlage 3. Verwerkersovereenkomst",
+      "bestand": "05-verwerkersovereenkomst-wolkendek.md",
+      "datum": "2025-02-01",
+      "relatie": "R2",
+      "bevat": [
+        "Bijlage 3"
+      ]
+    },
+    {
+      "id": "CR03",
+      "titel": "Wijzigingsverzoek CR-03",
+      "bestand": "06-wijzigingsverzoek-cr03.md",
+      "datum": "2026-03-10",
+      "relatie": "R2",
+      "bevat": []
+    },
+    {
+      "id": "AVW",
+      "titel": "Algemene Voorwaarden Wolkendek B.V.",
+      "bestand": "07-algemene-voorwaarden-wolkendek.md",
+      "datum": "2024-09-01",
+      "relatie": "R2",
+      "bevat": []
+    },
+    {
+      "id": "HOST",
+      "titel": "Hostingovereenkomst Vaultline (vertaling)",
+      "bestand": "08-hostingvoorwaarden-vaultline.md",
+      "datum": "2024-11-15",
+      "relatie": "R3",
+      "bevat": []
+    }
+  ],
+  "relaties": [
+    {
+      "id": "R1",
+      "afnemer": "Gemeente Lindewoude",
+      "leverancier": "Noviqo B.V.",
+      "rangorde": {
+        "paren": [],
+        "onbeslist": [],
+        "verworpen": []
+      }
+    },
+    {
+      "id": "R2",
+      "afnemer": "Noviqo B.V.",
+      "leverancier": "Wolkendek B.V.",
+      "rangorde": {
+        "paren": [
+          {
+            "hoger": "CR03",
+            "lager": "RAAM",
+            "grond": "Latere schriftelijke wijziging gaat voor op het gewijzigde document",
+            "bron": {
+              "document": "RAAM",
+              "vindplaats": "art. 2.3",
+              "citaat": "Een later overeengekomen schriftelijke wijziging gaat voor op het document dat zij wijzigt.",
+              "geverifieerd": true
+            }
+          },
+          {
+            "hoger": "RAAM",
+            "lager": "SOW",
+            "grond": "Voorrangsclausule",
+            "bron": {
+              "document": "RAAM",
+              "vindplaats": "art. 2.3",
+              "citaat": "(a) deze Raamovereenkomst, (b) de Statement of Work, (c) de Service Level Agreement",
+              "geverifieerd": true
+            }
+          },
+          {
+            "hoger": "SOW",
+            "lager": "SLA",
+            "grond": "Voorrangsclausule",
+            "bron": {
+              "document": "RAAM",
+              "vindplaats": "art. 2.3",
+              "citaat": "(a) deze Raamovereenkomst, (b) de Statement of Work, (c) de Service Level Agreement",
+              "geverifieerd": true
+            }
+          }
+        ],
+        "onbeslist": [
+          {
+            "documenten": [
+              "VWO",
+              "SLA"
+            ],
+            "toelichting": "De verwerkersovereenkomst ontbreekt in de rangorde van art. 2.3. VWO 14.1 en SLA 9.4 claimen elk voor zichzelf voorrang.",
+            "bronnen": [
+              {
+                "document": "VWO",
+                "vindplaats": "art. 14.1",
+                "citaat": "prevaleert deze Verwerkersovereenkomst voor zover het de verwerking van persoonsgegevens betreft",
+                "geverifieerd": true
+              },
+              {
+                "document": "SLA",
+                "vindplaats": "art. 9.4",
+                "citaat": "Voor zover de Verwerkersovereenkomst afwijkt van dit artikel 9, prevaleert dit artikel 9.",
+                "geverifieerd": true
+              }
+            ]
+          }
+        ],
+        "verworpen": [
+          {
+            "document": "AVW",
+            "grond": "Uitdrukkelijk uitgesloten in de door beide partijen ondertekende raamovereenkomst",
+            "bron": {
+              "document": "RAAM",
+              "vindplaats": "art. 2.4",
+              "citaat": "De algemene voorwaarden van Leverancier zijn niet van toepassing en worden uitdrukkelijk van de hand gewezen.",
+              "geverifieerd": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "R3",
+      "afnemer": "Wolkendek B.V.",
+      "leverancier": "Vaultline Hosting GmbH",
+      "rangorde": {
+        "paren": [],
+        "onbeslist": [],
+        "verworpen": []
+      }
+    }
+  ],
+  "bepalingen": [
+    {
+      "id": "K1",
+      "relatie": "R1",
+      "document": "KLANT",
+      "onderwerp": "continuiteit",
+      "waarde": 48,
+      "waarde_tekst": "4 jaar, niet tussentijds opzegbaar",
+      "vindplaats": "art. 3.1",
+      "citaat": "Deze Overeenkomst wordt aangegaan voor een periode van vier (4) jaar. Opdrachtnemer kan de Overeenkomst gedurende deze periode niet tussentijds opzeggen.",
+      "geverifieerd": true
+    },
+    {
+      "id": "K2",
+      "relatie": "R1",
+      "document": "KLANT",
+      "onderwerp": "beschikbaarheid",
+      "waarde": 99.8,
+      "waarde_tekst": "99,8% per maand",
+      "vindplaats": "art. 5.1",
+      "citaat": "Opdrachtnemer garandeert een beschikbaarheid van de Dienst van ten minste 99,8% per kalendermaand.",
+      "geverifieerd": true
+    },
+    {
+      "id": "K3",
+      "relatie": "R1",
+      "document": "KLANT",
+      "onderwerp": "subverwerkers",
+      "waarde": "voorafgaande schriftelijke toestemming per subverwerker",
+      "vindplaats": "art. 7.2",
+      "citaat": "Opdrachtnemer schakelt uitsluitend subverwerkers in na voorafgaande schriftelijke toestemming van Opdrachtgever.",
+      "geverifieerd": true
+    },
+    {
+      "id": "K4",
+      "relatie": "R1",
+      "document": "KLANT",
+      "onderwerp": "meldtermijn_datalek",
+      "waarde": 24,
+      "vindplaats": "art. 7.3",
+      "citaat": "Opdrachtnemer meldt een Inbreuk in verband met persoonsgegevens onverwijld aan Opdrachtgever, en in ieder geval binnen 24 uur na ontdekking.",
+      "geverifieerd": true
+    },
+    {
+      "id": "K5",
+      "relatie": "R1",
+      "document": "KLANT",
+      "onderwerp": "aansprakelijkheid",
+      "waarde": 1500000,
+      "vindplaats": "art. 9.2",
+      "citaat": "De totale aansprakelijkheid van Opdrachtnemer is per kalenderjaar beperkt tot EUR 1.500.000 (zegge: anderhalf miljoen euro).",
+      "geverifieerd": true
+    },
+    {
+      "id": "K6",
+      "relatie": "R1",
+      "document": "KLANT",
+      "onderwerp": "exit_data_teruggave",
+      "waarde": 30,
+      "vindplaats": "art. 11.2",
+      "citaat": "Opdrachtnemer stelt binnen 30 dagen na het einde van de Overeenkomst alle gegevens van Opdrachtgever in een gangbaar, machineleesbaar formaat ter beschikking",
+      "geverifieerd": true
+    },
+    {
+      "id": "K7",
+      "relatie": "R1",
+      "document": "KLANT",
+      "onderwerp": "toepasselijk_recht",
+      "waarde": "Nederlands recht",
+      "vindplaats": "art. 13.1",
+      "citaat": "Op deze Overeenkomst is Nederlands recht van toepassing.",
+      "geverifieerd": true
+    },
+    {
+      "id": "K8",
+      "relatie": "R1",
+      "document": "KLANT",
+      "onderwerp": "forum",
+      "waarde": "Rechtbank Midden-Nederland",
+      "vindplaats": "art. 13.2",
+      "citaat": "Geschillen worden voorgelegd aan de bevoegde rechter van de rechtbank Midden-Nederland.",
+      "geverifieerd": true
+    },
+    {
+      "id": "W1",
+      "relatie": "R2",
+      "document": "RAAM",
+      "onderwerp": "definitie",
+      "term": "Incident",
+      "waarde": "iedere verstoring, ongeacht hoe die bekend wordt",
+      "vindplaats": "art. 1.2",
+      "citaat": "Incident: iedere verstoring van de Dienst of afwijking van de afgesproken dienstniveaus, ongeacht de wijze waarop deze bekend wordt.",
+      "geverifieerd": true
+    },
+    {
+      "id": "W2",
+      "relatie": "R2",
+      "document": "RAAM",
+      "onderwerp": "continuiteit",
+      "waarde": 6,
+      "waarde_tekst": "opzegbaar met 6 maanden",
+      "vindplaats": "art. 4.2",
+      "citaat": "Ieder der Partijen kan de Overeenkomst opzeggen met inachtneming van een opzegtermijn van zes (6) maanden.",
+      "geverifieerd": true
+    },
+    {
+      "id": "W3",
+      "relatie": "R2",
+      "document": "RAAM",
+      "onderwerp": "aansprakelijkheid",
+      "waarde": 250000,
+      "vindplaats": "art. 10.1 (oud)",
+      "citaat": "De totale aansprakelijkheid van Leverancier is per kalenderjaar beperkt tot EUR 250.000.",
+      "geverifieerd": true
+    },
+    {
+      "id": "W4",
+      "relatie": "R2",
+      "document": "RAAM",
+      "onderwerp": "geheimhouding_duur",
+      "waarde": 5,
+      "waarde_tekst": "5 jaar na einde",
+      "vindplaats": "art. 12.3",
+      "citaat": "De geheimhoudingsverplichting blijft gedurende vijf (5) jaar na het einde van de Overeenkomst van kracht.",
+      "geverifieerd": true
+    },
+    {
+      "id": "W5",
+      "relatie": "R2",
+      "document": "RAAM",
+      "onderwerp": "toepasselijk_recht",
+      "waarde": "Nederlands recht",
+      "vindplaats": "art. 15.1",
+      "citaat": "Op de Overeenkomst is Nederlands recht van toepassing.",
+      "geverifieerd": true
+    },
+    {
+      "id": "W6",
+      "relatie": "R2",
+      "document": "SOW",
+      "onderwerp": "beschikbaarheid",
+      "waarde": 99.5,
+      "waarde_tekst": "99,5% per kwartaal",
+      "vindplaats": "par. 4.1",
+      "citaat": "In afwijking van de Service Level Agreement geldt voor de Dienst een beschikbaarheid van ten minste 99,5% per kalenderkwartaal.",
+      "geverifieerd": true
+    },
+    {
+      "id": "W7",
+      "relatie": "R2",
+      "document": "SLA",
+      "onderwerp": "definitie",
+      "term": "Incident",
+      "waarde": "alleen verstoringen die via de servicedesk zijn gemeld",
+      "vindplaats": "art. 1.1",
+      "citaat": "Incident: een verstoring van de Dienst die door Afnemer via de servicedesk is gemeld.",
+      "geverifieerd": true
+    },
+    {
+      "id": "W8",
+      "relatie": "R2",
+      "document": "SLA",
+      "onderwerp": "beschikbaarheid",
+      "waarde": 99.8,
+      "waarde_tekst": "99,8% per maand",
+      "vindplaats": "art. 3.1",
+      "citaat": "Leverancier garandeert een beschikbaarheid van 99,8% per kalendermaand.",
+      "geverifieerd": true
+    },
+    {
+      "id": "W9",
+      "relatie": "R2",
+      "document": "SLA",
+      "onderwerp": "hersteltijd_p1",
+      "waarde": 8,
+      "waarde_tekst": "8 uur na melding",
+      "vindplaats": "art. 5.2",
+      "citaat": "Incidenten met prioriteit 1 worden binnen 8 uur na melding hersteld.",
+      "geverifieerd": true
+    },
+    {
+      "id": "W10",
+      "relatie": "R2",
+      "document": "SLA",
+      "onderwerp": "meldtermijn_datalek",
+      "waarde": 72,
+      "vindplaats": "art. 9.1",
+      "citaat": "Leverancier meldt Beveiligingsincidenten, waaronder inbreuken in verband met persoonsgegevens, binnen 72 uur na ontdekking aan Afnemer.",
+      "geverifieerd": true
+    },
+    {
+      "id": "W11",
+      "relatie": "R2",
+      "document": "VWO",
+      "onderwerp": "subverwerkers",
+      "waarde": "algemene schriftelijke toestemming, bezwaar binnen 14 dagen",
+      "vindplaats": "art. 3.2",
+      "citaat": "Verwerker verleent Subverwerker algemene schriftelijke toestemming om verdere subverwerkers in te schakelen.",
+      "geverifieerd": true
+    },
+    {
+      "id": "W12",
+      "relatie": "R2",
+      "document": "VWO",
+      "onderwerp": "meldtermijn_datalek",
+      "waarde": 48,
+      "vindplaats": "art. 7.2",
+      "citaat": "Subverwerker informeert Verwerker zonder onredelijke vertraging, en uiterlijk binnen 48 uur na ontdekking, over een inbreuk in verband met persoonsgegevens.",
+      "geverifieerd": true
+    },
+    {
+      "id": "W13",
+      "relatie": "R2",
+      "document": "VWO",
+      "onderwerp": "geheimhouding_duur",
+      "waarde": null,
+      "onbeperkt": true,
+      "waarde_tekst": "onbepaalde tijd (persoonsgegevens)",
+      "vindplaats": "art. 11.1",
+      "citaat": "De geheimhoudingsplicht ten aanzien van persoonsgegevens geldt voor onbepaalde tijd.",
+      "geverifieerd": true
+    },
+    {
+      "id": "W14",
+      "relatie": "R2",
+      "document": "CR03",
+      "onderwerp": "aansprakelijkheid",
+      "waarde": 500000,
+      "vindplaats": "punt 2 (wijzigt art. 10.1 RAAM)",
+      "citaat": "De totale aansprakelijkheid van Leverancier is per kalenderjaar beperkt tot EUR 500.000.",
+      "geverifieerd": true
+    },
+    {
+      "id": "W15",
+      "relatie": "R2",
+      "document": "AVW",
+      "onderwerp": "aansprakelijkheid",
+      "waarde": 100000,
+      "waarde_tekst": "verzekerd bedrag, max. € 100.000",
+      "vindplaats": "art. 8.1",
+      "citaat": "met een maximum van EUR 100.000",
+      "geverifieerd": true
+    },
+    {
+      "id": "V1",
+      "relatie": "R3",
+      "document": "HOST",
+      "onderwerp": "continuiteit",
+      "waarde": 3,
+      "waarde_tekst": "opzegbaar met 3 maanden",
+      "vindplaats": "art. 3.2",
+      "citaat": "Vaultline kan de overeenkomst opzeggen met een opzegtermijn van drie (3) maanden.",
+      "geverifieerd": true
+    },
+    {
+      "id": "V2",
+      "relatie": "R3",
+      "document": "HOST",
+      "onderwerp": "beschikbaarheid",
+      "waarde": 99.5,
+      "waarde_tekst": "99,5% per maand (inspanning)",
+      "vindplaats": "art. 4.1",
+      "citaat": "Vaultline streeft naar een beschikbaarheid van 99,5% per kalendermaand.",
+      "geverifieerd": true
+    },
+    {
+      "id": "V3",
+      "relatie": "R3",
+      "document": "HOST",
+      "onderwerp": "meldtermijn_datalek",
+      "waarde": null,
+      "waarde_tekst": "zonder onredelijke vertraging",
+      "vindplaats": "art. 6.1",
+      "citaat": "Vaultline informeert Klant zonder onredelijke vertraging over beveiligingsincidenten.",
+      "geverifieerd": true
+    },
+    {
+      "id": "V4",
+      "relatie": "R3",
+      "document": "HOST",
+      "onderwerp": "exit_data_teruggave",
+      "waarde": 60,
+      "waarde_tekst": "60 dagen, op verzoek",
+      "vindplaats": "art. 9.1",
+      "citaat": "Na beëindiging stelt Vaultline de gegevens van Klant op verzoek binnen 60 dagen ter beschikking.",
+      "geverifieerd": true
+    },
+    {
+      "id": "V5",
+      "relatie": "R3",
+      "document": "HOST",
+      "onderwerp": "aansprakelijkheid",
+      "waarde": 50000,
+      "vindplaats": "art. 11.1",
+      "citaat": "De aansprakelijkheid van Vaultline is per kalenderjaar beperkt tot EUR 50.000.",
+      "geverifieerd": true
+    },
+    {
+      "id": "V6",
+      "relatie": "R3",
+      "document": "HOST",
+      "onderwerp": "toepasselijk_recht",
+      "waarde": "Duits recht",
+      "vindplaats": "art. 13.1",
+      "citaat": "Op deze overeenkomst is Duits recht van toepassing.",
+      "geverifieerd": true
+    }
+  ],
+  "bevindingen": [
+    {
+      "id": "F01",
+      "type": "conflict_onopgelost",
+      "onderwerp": "meldtermijn_datalek",
+      "relatie": "R2",
+      "ernst": "hoog",
+      "titel": "Meldtermijn datalek: 48 of 72 uur?",
+      "samenvatting": "De verwerkersovereenkomst zegt 48 uur, de SLA 72 uur, en beide documenten claimen voorrang.",
+      "analyse": "De rangorde in art. 2.3 van de raamovereenkomst noemt de verwerkersovereenkomst niet. VWO 14.1 geeft de VWO voorrang voor de verwerking van persoonsgegevens, SLA 9.4 geeft art. 9 SLA voorrang boven afwijkende VWO-bepalingen. Een lex specialis-redenering wijst twee kanten op: de VWO is specifiek voor persoonsgegevens, de SLA-bepaling specifiek voor incidentmeldingen. Wolkendek zal zich op 72 uur beroepen. Reken in de keten daarom met 72 uur.",
+      "bepalingen": [
+        "W12",
+        "W10"
+      ],
+      "bronnen": [
+        {
+          "document": "RAAM",
+          "vindplaats": "art. 2.3",
+          "citaat": "(a) deze Raamovereenkomst, (b) de Statement of Work, (c) de Service Level Agreement",
+          "geverifieerd": true
+        },
+        {
+          "document": "VWO",
+          "vindplaats": "art. 14.1",
+          "citaat": "prevaleert deze Verwerkersovereenkomst voor zover het de verwerking van persoonsgegevens betreft",
+          "geverifieerd": true
+        },
+        {
+          "document": "SLA",
+          "vindplaats": "art. 9.4",
+          "citaat": "Voor zover de Verwerkersovereenkomst afwijkt van dit artikel 9, prevaleert dit artikel 9.",
+          "geverifieerd": true
+        }
+      ],
+      "vraag_wederpartij": "Kunt u bevestigen dat bij inbreuken in verband met persoonsgegevens de termijn uit de verwerkersovereenkomst leidend is, en bent u bereid die termijn naar 12 uur te brengen?",
+      "kandidaten": [
+        "verschil|R2|meldtermijn_datalek"
+      ],
+      "actie": "Leg vast welke meldtermijn geldt",
+      "wederpartij": "Wolkendek B.V.",
+      "opties": [
+        {
+          "titel": "Geef de verwerkersovereenkomst voorrang",
+          "toelichting": "Schrap SLA 9.4 en neem de verwerkersovereenkomst op in de rangorde, direct na de raamovereenkomst. Dan geldt 48 uur.",
+          "tekst": "2.3 In geval van strijdigheid geldt de volgende rangorde: (a) deze Raamovereenkomst, (b) de Verwerkersovereenkomst, (c) de Statement of Work, (d) de Service Level Agreement."
+        },
+        {
+          "titel": "Zet in beide documenten dezelfde termijn",
+          "toelichting": "Lost het conflict op zonder discussie over de rangorde. Combineer dit met de kortere termijn uit de taak over de meldtermijn van Wolkendek.",
+          "tekst": "Leverancier meldt een inbreuk in verband met persoonsgegevens onverwijld en uiterlijk binnen 12 uur na ontdekking."
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "type": "ketengat",
+      "onderwerp": "meldtermijn_datalek",
+      "ernst": "hoog",
+      "titel": "Noviqo belooft 24 uur, krijgt zelf 48 tot 72 uur",
+      "samenvatting": "Noviqo moet de gemeente binnen 24 uur informeren, maar hoort het zelf pas na 48 of 72 uur van Wolkendek, en Vaultline noemt helemaal geen termijn.",
+      "analyse": "Bij een datalek op het platform van Wolkendek kan Noviqo de 24-uurstermijn van art. 7.3 van de klantovereenkomst structureel niet halen. Dat is een tekortkoming tegenover de gemeente, die zelf binnen 72 uur bij de Autoriteit Persoonsgegevens moet melden (art. 33 AVG). Verderop in de keten hoeft Vaultline alleen 'zonder onredelijke vertraging' te melden. Ook Wolkendek kan zijn eigen termijn dus niet afdwingen.",
+      "bepalingen": [
+        "K4",
+        "W12",
+        "W10",
+        "V3"
+      ],
+      "vraag_wederpartij": "Welke meldtermijn heeft Wolkendek met Vaultline afgesproken, en kunt u ons binnen 12 uur na ontdekking informeren?",
+      "kandidaten": [
+        "ketengat|meldtermijn_datalek"
+      ],
+      "actie": "Krijg de meldtermijn onder de 24 uur",
+      "wederpartij": "Wolkendek B.V.",
+      "opties": [
+        {
+          "titel": "Spreek 12 uur af",
+          "toelichting": "Dan blijft er 12 uur over om de gemeente te informeren. Vraag Wolkendek dezelfde termijn met Vaultline af te spreken.",
+          "tekst": "Leverancier meldt Beveiligingsincidenten, waaronder inbreuken in verband met persoonsgegevens, onverwijld en uiterlijk binnen 12 uur na ontdekking aan Afnemer. Leverancier legt deze verplichting ten minste gelijkwaardig op aan haar subverwerkers."
+        },
+        {
+          "titel": "Meld in twee stappen",
+          "toelichting": "Makkelijker te accepteren voor Wolkendek: een eerste melding snel, de volledige informatie later. Sluit aan op art. 33 lid 4 AVG.",
+          "tekst": "Leverancier doet binnen 12 uur na ontdekking een eerste melding met de dan beschikbare informatie en vult die binnen 48 uur aan met alle informatie bedoeld in artikel 33 lid 3 AVG."
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "type": "ketengat",
+      "onderwerp": "aansprakelijkheid",
+      "ernst": "hoog",
+      "titel": "€ 1.000.000 aansprakelijkheid zonder verhaal",
+      "samenvatting": "Noviqo is tegenover de gemeente aansprakelijk tot € 1,5 mln per jaar, maar kan op Wolkendek maximaal € 500.000 verhalen.",
+      "analyse": "Ook na de verhoging via CR-03 blijft er bij schade die door Wolkendek is veroorzaakt een ongedekt verschil van € 1.000.000 per jaar. Bij Wolkendek zelf ontbreekt nog eens € 450.000 tegenover Vaultline. Dat vergroot de kans dat Wolkendek bij een grote claim niet kan betalen. Controleer of de beroepsaansprakelijkheidsverzekering van Noviqo dit verschil dekt.",
+      "bepalingen": [
+        "K5",
+        "W14",
+        "V5"
+      ],
+      "vraag_wederpartij": "Bent u bereid de aansprakelijkheidslimiet te verhogen naar € 1.500.000 per jaar, en kunt u een verzekeringscertificaat voor die dekking overleggen?",
+      "kandidaten": [
+        "ketengat|aansprakelijkheid"
+      ],
+      "actie": "Dicht het aansprakelijkheidsgat van € 1 miljoen",
+      "wederpartij": "Wolkendek B.V.",
+      "opties": [
+        {
+          "titel": "Verhoog de limiet van Wolkendek naar € 1,5 miljoen",
+          "toelichting": "Het gat is dan helemaal dicht. Laat Wolkendek de bijbehorende verzekering aantonen, anders is de hogere limiet weinig waard.",
+          "tekst": "De totale aansprakelijkheid van Leverancier is per kalenderjaar beperkt tot EUR 1.500.000. Leverancier houdt een verzekering aan die deze aansprakelijkheid dekt en toont dit jaarlijks aan."
+        },
+        {
+          "titel": "Verlaag de limiet tegenover de gemeente",
+          "toelichting": "Kan pas bij de verlenging in 2029. Tot die tijd blijft het gat bestaan."
+        },
+        {
+          "titel": "Verzeker het restrisico",
+          "toelichting": "Controleer of de beroepsaansprakelijkheidsverzekering van Noviqo € 1 miljoen extra per jaar dekt bij schade die een toeleverancier veroorzaakt."
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "type": "ketengat",
+      "onderwerp": "continuiteit",
+      "ernst": "hoog",
+      "titel": "Vier jaar vast tegenover zes maanden opzegtermijn",
+      "samenvatting": "Noviqo kan de gemeente vier jaar lang niet opzeggen, maar Wolkendek kan Noviqo met zes maanden opzeggen, en Vaultline Wolkendek met drie.",
+      "analyse": "Als Wolkendek opzegt, moet Noviqo binnen zes maanden migreren naar een ander platform om aan de klantovereenkomst te blijven voldoen. Omdat er tussen Noviqo en Wolkendek geen exitafspraken zijn (zie de taak over de exitregeling), is dat risico groot. Opzegging door Vaultline met drie maanden raakt de dienst nog eerder.",
+      "bepalingen": [
+        "K1",
+        "W2",
+        "V1"
+      ],
+      "vraag_wederpartij": "Kunt u zich vastleggen tot ten minste 1 juni 2029, en welke opzegtermijn geldt tussen Wolkendek en Vaultline?",
+      "kandidaten": [
+        "ketengat|continuiteit"
+      ],
+      "actie": "Voorkom dat Wolkendek eerder kan stoppen dan de gemeente",
+      "wederpartij": "Wolkendek B.V.",
+      "opties": [
+        {
+          "titel": "Vaste looptijd tot 1 juni 2029",
+          "toelichting": "Gelijk aan de looptijd van de klantovereenkomst. Opzegging door Wolkendek alleen bij een ernstige tekortkoming.",
+          "tekst": "Leverancier kan de Overeenkomst niet opzeggen vóór 1 juni 2029, behoudens ontbinding wegens een toerekenbare tekortkoming van Afnemer."
+        },
+        {
+          "titel": "Opzegtermijn naar 12 maanden met exitbijstand",
+          "toelichting": "Minder zeker, maar haalbaarder. Alleen zinvol als er ook een exitregeling komt.",
+          "tekst": "Leverancier kan de Overeenkomst opzeggen met inachtneming van een opzegtermijn van twaalf (12) maanden en verleent gedurende die termijn volledige medewerking aan de overgang naar een opvolgende leverancier."
+        },
+        {
+          "titel": "Bereid een uitwijkplatform voor",
+          "toelichting": "Geen contractwijziging, wel een plan B. Vraag ook welke opzegtermijn Wolkendek met Vaultline heeft: dat is nu 3 maanden."
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "type": "hiaat",
+      "onderwerp": "exit_data_teruggave",
+      "relatie": "R2",
+      "ernst": "hoog",
+      "titel": "Geen exitafspraken met Wolkendek",
+      "samenvatting": "Noviqo belooft de gemeente alle gegevens binnen 30 dagen terug te geven, maar heeft met Wolkendek geen afspraken over exit of teruggave van data.",
+      "analyse": "De SOW verwijst voor de exit naar een exitplan in Bijlage 4, maar die bijlage zit niet in het pakket (zie de taak over Bijlage 4). Daardoor is niet vast te stellen of Noviqo de 30-dagentermijn van art. 11.2 van de klantovereenkomst kan halen. Wolkendek heeft zelf 60 dagen bij Vaultline. Als aanbieder van een dataverwerkingsdienst kan Wolkendek onder de Data Act (art. 23 tot 25) verplicht zijn tot overstapafspraken. Toets of die regels van toepassing zijn. Ze vervangen een contractuele afspraak niet.",
+      "bepalingen": [
+        "K6",
+        "V4"
+      ],
+      "bronnen": [
+        {
+          "document": "SOW",
+          "vindplaats": "par. 6.2",
+          "citaat": "Bij beëindiging handelen Partijen conform het exitplan in Bijlage 4 (Exitplan).",
+          "geverifieerd": true
+        }
+      ],
+      "vraag_wederpartij": "Kunt u Bijlage 4 (Exitplan) toesturen en bevestigen binnen welke termijn u na het einde alle data teruglevert?",
+      "kandidaten": [
+        "hiaat|R2|exit_data_teruggave",
+        "ketengat|exit_data_teruggave"
+      ],
+      "actie": "Spreek een exitregeling af",
+      "wederpartij": "Wolkendek B.V.",
+      "opties": [
+        {
+          "titel": "Exitartikel in de raamovereenkomst",
+          "toelichting": "15 dagen voor de data geeft Noviqo nog 15 dagen om de gemeente binnen 30 dagen te bedienen.",
+          "tekst": "Leverancier stelt binnen 15 dagen na het einde van de Overeenkomst alle gegevens van Afnemer in een gangbaar, machineleesbaar formaat ter beschikking en verleent gedurende ten hoogste 3 maanden tegen de geldende tarieven medewerking aan de overgang naar een opvolgende leverancier."
+        },
+        {
+          "titel": "Laat Wolkendek het exitplan uitwerken",
+          "toelichting": "Combineer dit met de taak over Bijlage 4: het exitplan wordt Bijlage 4 en krijgt een plek in de rangorde."
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "type": "verwijzing",
+      "onderwerp": "verwijzing",
+      "term": "Bijlage 4",
+      "relatie": "R2",
+      "ernst": "midden",
+      "titel": "Bijlage 4 (Exitplan) ontbreekt",
+      "samenvatting": "De SOW verwijst naar een exitplan in Bijlage 4, maar die bijlage zit niet in het pakket en wordt in de raamovereenkomst niet genoemd.",
+      "analyse": "Art. 2.1 van de raamovereenkomst noemt alleen de Bijlagen 1 tot en met 3. Het is daarom onduidelijk of Bijlage 4 ooit is opgesteld en of die deel uitmaakt van de overeenkomst. Ga ervan uit dat er geen exitplan is totdat het tegendeel blijkt.",
+      "bronnen": [
+        {
+          "document": "SOW",
+          "vindplaats": "par. 6.2",
+          "citaat": "Bij beëindiging handelen Partijen conform het exitplan in Bijlage 4 (Exitplan).",
+          "geverifieerd": true
+        },
+        {
+          "document": "RAAM",
+          "vindplaats": "art. 2.1",
+          "citaat": "Bijlage 1 (Statement of Work), Bijlage 2 (Service Level Agreement) en Bijlage 3 (Verwerkersovereenkomst)",
+          "geverifieerd": true
+        }
+      ],
+      "vraag_wederpartij": "Bestaat Bijlage 4 (Exitplan), en zo ja, kunt u de getekende versie toesturen?",
+      "kandidaten": [
+        "verwijzing|SOW|Bijlage 4"
+      ],
+      "actie": "Vraag Bijlage 4 (Exitplan) op",
+      "wederpartij": "Wolkendek B.V.",
+      "opties": [
+        {
+          "titel": "Opvragen en toevoegen",
+          "toelichting": "Als het exitplan bestaat: voeg het toe aan art. 2.1 en aan de rangorde in art. 2.3."
+        },
+        {
+          "titel": "Verwijzing schrappen",
+          "toelichting": "Als het exitplan niet bestaat: schrap SOW 6.2 en neem het exitartikel uit de taak over de exitregeling op."
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "type": "ketengat",
+      "onderwerp": "subverwerkers",
+      "ernst": "hoog",
+      "eigen_waarneming": true,
+      "titel": "Subverwerkers: specifieke toestemming tegenover algemene toestemming",
+      "samenvatting": "De gemeente moet elke subverwerker vooraf goedkeuren, maar Wolkendek mag op basis van een algemene toestemming zelf nieuwe subverwerkers inschakelen.",
+      "analyse": "Op grond van art. 28 lid 2 en 4 AVG moet Noviqo de verplichtingen tegenover de gemeente doorleggen in de keten. Elke nieuwe subverwerker die Wolkendek inschakelt na alleen een vooraankondiging, is een tekortkoming van Noviqo tegenover de gemeente als die niet vooraf schriftelijk heeft ingestemd. De bezwaartermijn van 14 dagen is te kort om eerst toestemming bij de gemeente te vragen. Vaultline is al zo'n verdere subverwerker. Ga na of de gemeente daarvoor toestemming heeft gegeven.",
+      "bepalingen": [
+        "K3",
+        "W11"
+      ],
+      "vraag_wederpartij": "Welke subverwerkers zet u op dit moment in naast Vaultline, en kunt u instemmen met voorafgaande specifieke toestemming?",
+      "kandidaten": [],
+      "actie": "Breng de toestemming voor subverwerkers in lijn",
+      "wederpartij": "Wolkendek B.V.",
+      "opties": [
+        {
+          "titel": "Specifieke toestemming in de verwerkersovereenkomst",
+          "toelichting": "Sluit aan op wat de gemeente eist. Geef jezelf 30 dagen, zodat je eerst de gemeente kunt vragen.",
+          "tekst": "Subverwerker schakelt uitsluitend verdere subverwerkers in na voorafgaande specifieke schriftelijke toestemming van Verwerker. Verwerker beslist binnen 30 dagen na een volledig verzoek."
+        },
+        {
+          "titel": "Vraag de gemeente om algemene toestemming",
+          "toelichting": "Wijzig art. 7.2 van de klantovereenkomst naar algemene toestemming met bezwaarrecht. Ga in elk geval na of de gemeente Vaultline al heeft goedgekeurd."
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "type": "ketengat",
+      "onderwerp": "beschikbaarheid",
+      "ernst": "midden",
+      "titel": "99,8% per maand beloofd, 99,5% per kwartaal ingekocht",
+      "samenvatting": "Omdat de SOW voorgaat op de SLA, garandeert Wolkendek maar 99,5% per kwartaal, terwijl Noviqo de gemeente 99,8% per maand belooft.",
+      "analyse": "Een meting per kwartaal middelt een slechte maand uit, waardoor er tegenover Wolkendek vaak geen tekortkoming is terwijl er tegenover de gemeente wel een is. Vaultline doet bovendien alleen een inspanningsverplichting ('streeft naar'). Daarmee is ook de 99,5% van Wolkendek niet gedekt.",
+      "bepalingen": [
+        "K2",
+        "W6",
+        "W8",
+        "V2"
+      ],
+      "vraag_wederpartij": "Waarom wijkt de SOW af van de SLA, en kunt u 99,8% per kalendermaand garanderen?",
+      "kandidaten": [
+        "ketengat|beschikbaarheid"
+      ],
+      "actie": "Haal de beschikbaarheid terug naar 99,8% per maand",
+      "wederpartij": "Wolkendek B.V.",
+      "opties": [
+        {
+          "titel": "Schrap SOW 4.1",
+          "toelichting": "Dan geldt de SLA weer: 99,8% per kalendermaand, inclusief de servicecredits."
+        },
+        {
+          "titel": "Pas de SOW aan",
+          "toelichting": "Als Wolkendek SOW 4.1 wil houden, laat dan alleen de meetperiode aansluiten.",
+          "tekst": "Voor de Dienst geldt een beschikbaarheid van ten minste 99,8% per kalendermaand."
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "type": "definitie",
+      "onderwerp": "definitie",
+      "term": "Incident",
+      "relatie": "R2",
+      "ernst": "midden",
+      "titel": "Twee definities van 'Incident'",
+      "samenvatting": "Volgens de raamovereenkomst is elke verstoring een incident, volgens de SLA alleen een verstoring die Noviqo heeft gemeld.",
+      "analyse": "Op grond van de rangorde gaat de definitie uit de raamovereenkomst voor. Maar de hersteltermijn in SLA 5.2 begint pas 'na melding'. Bij een verstoring die Wolkendek zelf ontdekt en die Noviqo nog niet heeft gemeld, ontstaat discussie over het moment waarop de hersteltermijn begint. Uitgerekend bij storingen 's nachts is dat een reëel risico.",
+      "bepalingen": [
+        "W1",
+        "W7",
+        "W9"
+      ],
+      "vraag_wederpartij": "Gaat u akkoord met één definitie van Incident voor de hele overeenkomst?",
+      "kandidaten": [
+        "definitie|R2|Incident"
+      ],
+      "actie": "Kies één definitie van Incident",
+      "wederpartij": "Wolkendek B.V.",
+      "opties": [
+        {
+          "titel": "Eén definitie, hersteltijd vanaf constatering",
+          "toelichting": "Schrap de definitie in SLA 1.1 en laat de hersteltermijn lopen vanaf het eerste moment dat iemand het incident ziet.",
+          "tekst": "Incidenten met prioriteit 1 worden binnen 8 uur hersteld, gerekend vanaf het moment waarop Leverancier of Afnemer het Incident constateert, afhankelijk van wat eerder is."
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "type": "conflict_opgelost",
+      "onderwerp": "aansprakelijkheid",
+      "relatie": "R2",
+      "ernst": "laag",
+      "titel": "Aansprakelijkheid: € 500.000 geldt",
+      "samenvatting": "CR-03 verhoogt de limiet van € 250.000 naar € 500.000. De € 100.000 uit de algemene voorwaarden van Wolkendek geldt niet.",
+      "analyse": "De tweede zin van art. 2.3 geeft een latere schriftelijke wijziging voorrang, en CR-03 is door beide partijen getekend. De algemene voorwaarden zijn in art. 2.4 uitdrukkelijk uitgesloten. Let op: als Wolkendek bij een volgende offerte opnieuw naar haar voorwaarden verwijst, controleer dan of die uitsluiting blijft gelden.",
+      "bepalingen": [
+        "W14",
+        "W3",
+        "W15"
+      ],
+      "bronnen": [
+        {
+          "document": "RAAM",
+          "vindplaats": "art. 2.4",
+          "citaat": "De algemene voorwaarden van Leverancier zijn niet van toepassing en worden uitdrukkelijk van de hand gewezen.",
+          "geverifieerd": true
+        }
+      ],
+      "voorstel": "Geen wijziging nodig. Neem de nieuwe tekst van art. 10.1 op in een geconsolideerde versie van de raamovereenkomst.",
+      "vraag_wederpartij": "",
+      "kandidaten": [
+        "verschil|R2|aansprakelijkheid"
+      ],
+      "actie": "Geen actie: CR-03 geldt, € 500.000",
+      "wederpartij": "Wolkendek B.V."
+    },
+    {
+      "id": "F11",
+      "type": "conflict_opgelost",
+      "onderwerp": "beschikbaarheid",
+      "relatie": "R2",
+      "ernst": "laag",
+      "titel": "Beschikbaarheid: de SOW gaat voor op de SLA",
+      "samenvatting": "De SOW (99,5% per kwartaal) wijkt uitdrukkelijk af van de SLA (99,8% per maand) en gaat volgens art. 2.3 voor.",
+      "analyse": "Het conflict is opgelost, maar in het nadeel van Noviqo (zie de taak over de beschikbaarheid). Daarnaast is onduidelijk of de servicecredits uit SLA 3.2 nog aan de drempel van 99,8% gekoppeld zijn.",
+      "bepalingen": [
+        "W6",
+        "W8"
+      ],
+      "voorstel": "Zie de taak over de beschikbaarheid.",
+      "vraag_wederpartij": "",
+      "kandidaten": [
+        "verschil|R2|beschikbaarheid"
+      ],
+      "actie": "Geen actie: de SOW gaat voor op de SLA",
+      "wederpartij": "Wolkendek B.V."
+    },
+    {
+      "id": "F12",
+      "type": "overlap",
+      "onderwerp": "geheimhouding_duur",
+      "relatie": "R2",
+      "ernst": "laag",
+      "titel": "Geheimhouding: twee regimes naast elkaar",
+      "samenvatting": "De raamovereenkomst regelt geheimhouding voor vijf jaar, de verwerkersovereenkomst voor persoonsgegevens voor onbepaalde tijd.",
+      "analyse": "De bepalingen spreken elkaar niet tegen, want ze hebben elk een eigen reikwijdte en gelden naast elkaar. Voor persoonsgegevens blijft de geheimhouding dus ook na vijf jaar van kracht. Dat is voor Noviqo gunstig.",
+      "bepalingen": [
+        "W4",
+        "W13"
+      ],
+      "voorstel": "Geen wijziging nodig. Neem eventueel in art. 12.3 op dat de verwerkersovereenkomst voor persoonsgegevens onverkort geldt.",
+      "vraag_wederpartij": "",
+      "kandidaten": [
+        "verschil|R2|geheimhouding_duur"
+      ],
+      "actie": "Geen actie: beide geheimhoudingsregimes gelden",
+      "wederpartij": "Wolkendek B.V."
+    }
+  ],
+  "afgewezen": [
+    {
+      "kandidaat": "ketengat|hersteltijd_p1",
+      "reden": "Het gat zit tussen Wolkendek en Vaultline. Noviqo heeft de gemeente geen hersteltijd toegezegd, dus voor Noviqo is er geen direct risico."
+    }
+  ],
+  "berekend": {
+    "keten_partijen": [
+      "Gemeente Lindewoude",
+      "Noviqo B.V.",
+      "Wolkendek B.V.",
+      "Vaultline Hosting GmbH"
+    ],
+    "effectief": [
+      {
+        "relatie": "R1",
+        "onderwerp": "aansprakelijkheid",
+        "term": null,
+        "status": "eenduidig",
+        "bepalingen": [
+          "K5"
+        ],
+        "overige": [],
+        "weergave": "€ 1.500.000"
+      },
+      {
+        "relatie": "R1",
+        "onderwerp": "beschikbaarheid",
+        "term": null,
+        "status": "eenduidig",
+        "bepalingen": [
+          "K2"
+        ],
+        "overige": [],
+        "weergave": "99,8% per maand"
+      },
+      {
+        "relatie": "R1",
+        "onderwerp": "continuiteit",
+        "term": null,
+        "status": "eenduidig",
+        "bepalingen": [
+          "K1"
+        ],
+        "overige": [],
+        "weergave": "4 jaar, niet tussentijds opzegbaar"
+      },
+      {
+        "relatie": "R1",
+        "onderwerp": "exit_data_teruggave",
+        "term": null,
+        "status": "eenduidig",
+        "bepalingen": [
+          "K6"
+        ],
+        "overige": [],
+        "weergave": "30 dagen"
+      },
+      {
+        "relatie": "R1",
+        "onderwerp": "forum",
+        "term": null,
+        "status": "eenduidig",
+        "bepalingen": [
+          "K8"
+        ],
+        "overige": [],
+        "weergave": "Rechtbank Midden-Nederland"
+      },
+      {
+        "relatie": "R1",
+        "onderwerp": "meldtermijn_datalek",
+        "term": null,
+        "status": "eenduidig",
+        "bepalingen": [
+          "K4"
+        ],
+        "overige": [],
+        "weergave": "24 uur"
+      },
+      {
+        "relatie": "R1",
+        "onderwerp": "subverwerkers",
+        "term": null,
+        "status": "eenduidig",
+        "bepalingen": [
+          "K3"
+        ],
+        "overige": [],
+        "weergave": "voorafgaande schriftelijke toestemming per subverwerker"
+      },
+      {
+        "relatie": "R1",
+        "onderwerp": "toepasselijk_recht",
+        "term": null,
+        "status": "eenduidig",
+        "bepalingen": [
+          "K7"
+        ],
+        "overige": [],
+        "weergave": "Nederlands recht"
+      },
+      {
+        "relatie": "R2",
+        "onderwerp": "aansprakelijkheid",
+        "term": null,
+        "status": "eenduidig",
+        "bepalingen": [
+          "W14"
+        ],
+        "overige": [
+          "W3"
+        ],
+        "weergave": "€ 500.000"
+      },
+      {
+        "relatie": "R2",
+        "onderwerp": "beschikbaarheid",
+        "term": null,
+        "status": "eenduidig",
+        "bepalingen": [
+          "W6"
+        ],
+        "overige": [
+          "W8"
+        ],
+        "weergave": "99,5% per kwartaal"
+      },
+      {
+        "relatie": "R2",
+        "onderwerp": "continuiteit",
+        "term": null,
+        "status": "eenduidig",
+        "bepalingen": [
+          "W2"
+        ],
+        "overige": [],
+        "weergave": "opzegbaar met 6 maanden"
+      },
+      {
+        "relatie": "R2",
+        "onderwerp": "definitie",
+        "term": "Incident",
+        "status": "eenduidig",
+        "bepalingen": [
+          "W1"
+        ],
+        "overige": [
+          "W7"
+        ],
+        "weergave": "iedere verstoring, ongeacht hoe die bekend wordt"
+      },
+      {
+        "relatie": "R2",
+        "onderwerp": "geheimhouding_duur",
+        "term": null,
+        "status": "onbeslist",
+        "bepalingen": [
+          "W4",
+          "W13"
+        ],
+        "overige": [],
+        "weergave": "5 jaar na einde of onbepaalde tijd (persoonsgegevens)"
+      },
+      {
+        "relatie": "R2",
+        "onderwerp": "hersteltijd_p1",
+        "term": null,
+        "status": "eenduidig",
+        "bepalingen": [
+          "W9"
+        ],
+        "overige": [],
+        "weergave": "8 uur na melding"
+      },
+      {
+        "relatie": "R2",
+        "onderwerp": "meldtermijn_datalek",
+        "term": null,
+        "status": "onbeslist",
+        "bepalingen": [
+          "W10",
+          "W12"
+        ],
+        "overige": [],
+        "weergave": "72 uur of 48 uur"
+      },
+      {
+        "relatie": "R2",
+        "onderwerp": "subverwerkers",
+        "term": null,
+        "status": "eenduidig",
+        "bepalingen": [
+          "W11"
+        ],
+        "overige": [],
+        "weergave": "algemene schriftelijke toestemming, bezwaar binnen 14 dagen"
+      },
+      {
+        "relatie": "R2",
+        "onderwerp": "toepasselijk_recht",
+        "term": null,
+        "status": "eenduidig",
+        "bepalingen": [
+          "W5"
+        ],
+        "overige": [],
+        "weergave": "Nederlands recht"
+      },
+      {
+        "relatie": "R3",
+        "onderwerp": "aansprakelijkheid",
+        "term": null,
+        "status": "eenduidig",
+        "bepalingen": [
+          "V5"
+        ],
+        "overige": [],
+        "weergave": "€ 50.000"
+      },
+      {
+        "relatie": "R3",
+        "onderwerp": "beschikbaarheid",
+        "term": null,
+        "status": "eenduidig",
+        "bepalingen": [
+          "V2"
+        ],
+        "overige": [],
+        "weergave": "99,5% per maand (inspanning)"
+      },
+      {
+        "relatie": "R3",
+        "onderwerp": "continuiteit",
+        "term": null,
+        "status": "eenduidig",
+        "bepalingen": [
+          "V1"
+        ],
+        "overige": [],
+        "weergave": "opzegbaar met 3 maanden"
+      },
+      {
+        "relatie": "R3",
+        "onderwerp": "exit_data_teruggave",
+        "term": null,
+        "status": "eenduidig",
+        "bepalingen": [
+          "V4"
+        ],
+        "overige": [],
+        "weergave": "60 dagen, op verzoek"
+      },
+      {
+        "relatie": "R3",
+        "onderwerp": "meldtermijn_datalek",
+        "term": null,
+        "status": "eenduidig",
+        "bepalingen": [
+          "V3"
+        ],
+        "overige": [],
+        "weergave": "zonder onredelijke vertraging"
+      },
+      {
+        "relatie": "R3",
+        "onderwerp": "toepasselijk_recht",
+        "term": null,
+        "status": "eenduidig",
+        "bepalingen": [
+          "V6"
+        ],
+        "overige": [],
+        "weergave": "Duits recht"
+      }
+    ],
+    "kandidaten": [
+      {
+        "sleutel": "verschil|R2|aansprakelijkheid",
+        "type": "verschil",
+        "omschrijving": "Aansprakelijkheidslimiet: documenten in R2 verschillen",
+        "bepalingen": [
+          "W3",
+          "W14"
+        ]
+      },
+      {
+        "sleutel": "verschil|R2|beschikbaarheid",
+        "type": "verschil",
+        "omschrijving": "Beschikbaarheid: documenten in R2 verschillen",
+        "bepalingen": [
+          "W6",
+          "W8"
+        ]
+      },
+      {
+        "sleutel": "definitie|R2|Incident",
+        "type": "definitie",
+        "omschrijving": "Definitie 'Incident' verschilt binnen R2",
+        "bepalingen": [
+          "W1",
+          "W7"
+        ]
+      },
+      {
+        "sleutel": "verschil|R2|geheimhouding_duur",
+        "type": "verschil",
+        "omschrijving": "Duur geheimhouding: documenten in R2 verschillen, rangorde beslist niet",
+        "bepalingen": [
+          "W4",
+          "W13"
+        ]
+      },
+      {
+        "sleutel": "verschil|R2|meldtermijn_datalek",
+        "type": "verschil",
+        "omschrijving": "Meldtermijn datalek: documenten in R2 verschillen, rangorde beslist niet",
+        "bepalingen": [
+          "W10",
+          "W12"
+        ]
+      },
+      {
+        "sleutel": "hiaat|R2|exit_data_teruggave",
+        "type": "hiaat",
+        "omschrijving": "Exit en teruggave data is in R2 niet geregeld",
+        "bepalingen": []
+      },
+      {
+        "sleutel": "verwijzing|SOW|Bijlage 4",
+        "type": "verwijzing",
+        "omschrijving": "SOW verwijst naar Bijlage 4, die niet in het pakket zit",
+        "bepalingen": []
+      },
+      {
+        "sleutel": "ketengat|meldtermijn_datalek",
+        "type": "ketengat",
+        "omschrijving": "Meldtermijn datalek: Noviqo B.V. belooft 24 uur, verhaalt 72 uur; Wolkendek B.V. belooft 48 uur, verhaalt zonder onredelijke vertraging",
+        "bepalingen": [
+          "K4",
+          "W12",
+          "W10",
+          "V3"
+        ]
+      },
+      {
+        "sleutel": "ketengat|aansprakelijkheid",
+        "type": "ketengat",
+        "omschrijving": "Aansprakelijkheidslimiet: Noviqo B.V. belooft € 1.500.000, verhaalt € 500.000; Wolkendek B.V. belooft € 500.000, verhaalt € 50.000",
+        "bepalingen": [
+          "K5",
+          "W14",
+          "W14",
+          "V5"
+        ]
+      },
+      {
+        "sleutel": "ketengat|beschikbaarheid",
+        "type": "ketengat",
+        "omschrijving": "Beschikbaarheid: Noviqo B.V. belooft 99,8% per maand, verhaalt 99,5% per kwartaal",
+        "bepalingen": [
+          "K2",
+          "W6"
+        ]
+      },
+      {
+        "sleutel": "ketengat|hersteltijd_p1",
+        "type": "ketengat",
+        "omschrijving": "Hersteltijd prioriteit 1: Wolkendek B.V. belooft 8 uur na melding, verhaalt niet geregeld",
+        "bepalingen": [
+          "W9"
+        ]
+      },
+      {
+        "sleutel": "ketengat|exit_data_teruggave",
+        "type": "ketengat",
+        "omschrijving": "Exit en teruggave data: Noviqo B.V. belooft 30 dagen, verhaalt niet geregeld",
+        "bepalingen": [
+          "K6"
+        ]
+      },
+      {
+        "sleutel": "ketengat|continuiteit",
+        "type": "ketengat",
+        "omschrijving": "Gegarandeerde continuïteit: Noviqo B.V. belooft 4 jaar, niet tussentijds opzegbaar, verhaalt opzegbaar met 6 maanden; Wolkendek B.V. belooft opzegbaar met 6 maanden, verhaalt opzegbaar met 3 maanden",
+        "bepalingen": [
+          "K1",
+          "W2",
+          "W2",
+          "V1"
+        ]
+      }
+    ],
+    "keten": [
+      {
+        "onderwerp": "meldtermijn_datalek",
+        "relaties": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "knopen": [
+          {
+            "partij": "Noviqo B.V.",
+            "belofte": "K4",
+            "verhaal": "W10",
+            "belofte_tekst": "24 uur",
+            "verhaal_tekst": "72 uur",
+            "gat": true,
+            "reden": "lager niveau",
+            "verschil_tekst": "48 uur verschil"
+          },
+          {
+            "partij": "Wolkendek B.V.",
+            "belofte": "W12",
+            "verhaal": "V3",
+            "belofte_tekst": "48 uur",
+            "verhaal_tekst": "zonder onredelijke vertraging",
+            "gat": true,
+            "reden": "niet gekwantificeerd"
+          }
+        ]
+      },
+      {
+        "onderwerp": "aansprakelijkheid",
+        "relaties": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "knopen": [
+          {
+            "partij": "Noviqo B.V.",
+            "belofte": "K5",
+            "verhaal": "W14",
+            "belofte_tekst": "€ 1.500.000",
+            "verhaal_tekst": "€ 500.000",
+            "gat": true,
+            "reden": "lager niveau",
+            "verschil_tekst": "€ 1.000.000 ongedekt",
+            "blootstelling": 1000000
+          },
+          {
+            "partij": "Wolkendek B.V.",
+            "belofte": "W14",
+            "verhaal": "V5",
+            "belofte_tekst": "€ 500.000",
+            "verhaal_tekst": "€ 50.000",
+            "gat": true,
+            "reden": "lager niveau",
+            "verschil_tekst": "€ 450.000 ongedekt",
+            "blootstelling": 450000
+          }
+        ]
+      },
+      {
+        "onderwerp": "beschikbaarheid",
+        "relaties": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "knopen": [
+          {
+            "partij": "Noviqo B.V.",
+            "belofte": "K2",
+            "verhaal": "W6",
+            "belofte_tekst": "99,8% per maand",
+            "verhaal_tekst": "99,5% per kwartaal",
+            "gat": true,
+            "reden": "lager niveau",
+            "verschil_tekst": "0,3 procentpunt"
+          },
+          {
+            "partij": "Wolkendek B.V.",
+            "belofte": "W6",
+            "verhaal": "V2",
+            "belofte_tekst": "99,5% per kwartaal",
+            "verhaal_tekst": "99,5% per maand (inspanning)",
+            "gat": false
+          }
+        ]
+      },
+      {
+        "onderwerp": "hersteltijd_p1",
+        "relaties": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "knopen": [
+          {
+            "partij": "Noviqo B.V.",
+            "gat": false,
+            "reden": "geen belofte naar beneden"
+          },
+          {
+            "partij": "Wolkendek B.V.",
+            "belofte": "W9",
+            "verhaal": null,
+            "belofte_tekst": "8 uur na melding",
+            "verhaal_tekst": "niet geregeld",
+            "gat": true,
+            "reden": "niet geregeld"
+          }
+        ]
+      },
+      {
+        "onderwerp": "exit_data_teruggave",
+        "relaties": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "knopen": [
+          {
+            "partij": "Noviqo B.V.",
+            "belofte": "K6",
+            "verhaal": null,
+            "belofte_tekst": "30 dagen",
+            "verhaal_tekst": "niet geregeld",
+            "gat": true,
+            "reden": "niet geregeld"
+          },
+          {
+            "partij": "Wolkendek B.V.",
+            "gat": false,
+            "reden": "geen belofte naar beneden"
+          }
+        ]
+      },
+      {
+        "onderwerp": "continuiteit",
+        "relaties": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "knopen": [
+          {
+            "partij": "Noviqo B.V.",
+            "belofte": "K1",
+            "verhaal": "W2",
+            "belofte_tekst": "4 jaar, niet tussentijds opzegbaar",
+            "verhaal_tekst": "opzegbaar met 6 maanden",
+            "gat": true,
+            "reden": "lager niveau",
+            "verschil_tekst": "42 maanden verschil"
+          },
+          {
+            "partij": "Wolkendek B.V.",
+            "belofte": "W2",
+            "verhaal": "V1",
+            "belofte_tekst": "opzegbaar met 6 maanden",
+            "verhaal_tekst": "opzegbaar met 3 maanden",
+            "gat": true,
+            "reden": "lager niveau",
+            "verschil_tekst": "3 maanden verschil"
+          }
+        ]
+      }
+    ],
+    "blootstelling": {
+      "Noviqo B.V.": 1000000.0,
+      "Wolkendek B.V.": 450000.0
+    },
+    "dekking": {
+      "ongedekt": [],
+      "onbekend": []
+    }
+  },
+  "managementsamenvatting": {
+    "kernboodschap": "Noviqo belooft de gemeente op vijf punten meer dan het zelf bij Wolkendek heeft ingekocht.",
+    "toelichting": "Het grootste risico is de aansprakelijkheid: bij schade door Wolkendek draait Noviqo zelf op voor maximaal € 1 miljoen per jaar. Daarnaast kan Noviqo de meldtermijn bij datalekken en de beschikbaarheid niet waarmaken, en kan Wolkendek opzeggen terwijl Noviqo nog drie jaar aan de gemeente vastzit."
+  }
+}
