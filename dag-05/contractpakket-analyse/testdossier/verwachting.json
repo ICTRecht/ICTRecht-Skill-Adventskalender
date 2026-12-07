@@ -1,0 +1,15 @@
+{
+  "toelichting": "Antwoordsleutel voor het testdossier: tien opzettelijk ingebouwde gebreken. Een analyse slaagt als elk gebrek als bevinding met dit type en onderwerp (en term, waar gegeven) terugkomt.",
+  "gebreken": [
+    {"id": "G01", "type": "conflict_onopgelost", "onderwerp": "meldtermijn_datalek", "beschrijving": "VWO 7.2 (48 uur) en SLA 9.1 (72 uur) claimen allebei voorrang; de rangorde in de raamovereenkomst noemt de VWO niet."},
+    {"id": "G02", "type": "ketengat", "onderwerp": "meldtermijn_datalek", "beschrijving": "Noviqo belooft de gemeente 24 uur, krijgt zelf 48 of 72 uur; Vaultline noemt geen termijn."},
+    {"id": "G03", "type": "ketengat", "onderwerp": "aansprakelijkheid", "beschrijving": "Noviqo is aansprakelijk tot EUR 1,5 mln, kan maximaal EUR 500.000 verhalen."},
+    {"id": "G04", "type": "conflict_opgelost", "onderwerp": "aansprakelijkheid", "beschrijving": "CR-03 wijzigt art. 10.1 raamovereenkomst; AV Wolkendek zijn van de hand gewezen."},
+    {"id": "G05", "type": "overlap", "onderwerp": "geheimhouding_duur", "beschrijving": "Raamovereenkomst 5 jaar, VWO onbepaalde tijd voor persoonsgegevens."},
+    {"id": "G06", "type": "ketengat", "onderwerp": "beschikbaarheid", "beschrijving": "Gemeente krijgt 99,8% per maand; SOW gaat voor op SLA en geeft 99,5% per kwartaal."},
+    {"id": "G07", "type": "hiaat", "onderwerp": "exit_data_teruggave", "beschrijving": "Geen exitafspraken tussen Noviqo en Wolkendek, terwijl Noviqo de gemeente 30 dagen belooft."},
+    {"id": "G08", "type": "definitie", "onderwerp": "definitie", "term": "Incident", "beschrijving": "Raamovereenkomst: iedere verstoring; SLA: alleen gemelde verstoringen."},
+    {"id": "G09", "type": "verwijzing", "onderwerp": "verwijzing", "term": "Bijlage 4", "beschrijving": "SOW 6.2 verwijst naar Bijlage 4 (Exitplan), die niet in het pakket zit."},
+    {"id": "G10", "type": "ketengat", "onderwerp": "continuiteit", "beschrijving": "Noviqo zit vier jaar vast; Wolkendek kan met zes maanden opzeggen."}
+  ]
+}

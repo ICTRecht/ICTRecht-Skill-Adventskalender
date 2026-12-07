@@ -1,0 +1,19 @@
+{
+  "_toelichting": "Vaste onderwerpenlijst. eenheid bepaalt hoe 'waarde' wordt genoteerd. richting: lager_strenger (een lagere waarde is een zwaardere verplichting voor de leverancier) of hoger_strenger. keten: vergelijk door de keten heen. kern: ontbreken in een relatie is een hiaat. blootstelling: verschil in de keten uitdrukken in euro's.",
+  "meldtermijn_datalek":   {"label": "Meldtermijn datalek",            "eenheid": "uur",     "richting": "lager_strenger",  "keten": true,  "kern": true},
+  "aansprakelijkheid":     {"label": "Aansprakelijkheidslimiet",       "eenheid": "EUR",     "richting": "hoger_strenger",  "keten": true,  "kern": true, "blootstelling": true},
+  "beschikbaarheid":       {"label": "Beschikbaarheid",                "eenheid": "%",       "richting": "hoger_strenger",  "keten": true,  "kern": true},
+  "hersteltijd_p1":        {"label": "Hersteltijd prioriteit 1",       "eenheid": "uur",     "richting": "lager_strenger",  "keten": true,  "kern": false},
+  "exit_data_teruggave":   {"label": "Exit en teruggave data",         "eenheid": "dagen",   "richting": "lager_strenger",  "keten": true,  "kern": true},
+  "continuiteit":          {"label": "Gegarandeerde continuïteit",     "eenheid": "maanden", "richting": "hoger_strenger",  "keten": true,  "kern": true},
+  "geheimhouding_duur":    {"label": "Duur geheimhouding",             "eenheid": "jaar",    "richting": "hoger_strenger",  "keten": false, "kern": false},
+  "subverwerkers":         {"label": "Toestemming subverwerkers",      "eenheid": "tekst",   "keten": false, "kern": false},
+  "toepasselijk_recht":    {"label": "Toepasselijk recht",             "eenheid": "tekst",   "keten": false, "kern": true},
+  "forum":                 {"label": "Bevoegde rechter",               "eenheid": "tekst",   "keten": false, "kern": false},
+  "audit":                 {"label": "Auditrecht",                     "eenheid": "tekst",   "keten": false, "kern": false},
+  "ie_rechten":            {"label": "Intellectueel eigendom",         "eenheid": "tekst",   "keten": false, "kern": false},
+  "vrijwaring":            {"label": "Vrijwaring",                     "eenheid": "tekst",   "keten": false, "kern": false},
+  "betaaltermijn":         {"label": "Betaaltermijn",                  "eenheid": "dagen",   "keten": false, "kern": false},
+  "definitie":             {"label": "Definitie",                      "eenheid": "tekst",   "keten": false, "kern": false},
+  "verwijzing":            {"label": "Verwijzing",                     "eenheid": "tekst",   "keten": false, "kern": false}
+}
