@@ -15,7 +15,7 @@ Van 1 tot en met 24 december verschijnt hier iedere dag een skill voor Claude en
 | 5 | [Contractpakketanalyse](dag-05/) | Analyseert een pakket samenhangende contracten: rangorde, wat er nu geldt, conflicten en hiaten, en waar de keten niet sluit, als dashboard en pdf-rapport |
 | 6 | [Kerst out-of-office](dag-06/) | Drie grappige afwezigheidsberichten voor de feestdagen, één op rijm, gepersonaliseerd met wat je AI-assistent al over je weet |
 | 7 | [Grinch Code](dag-07/) | Een chagrijnige, sarcastische programmeermaat die moppert, sneert en je code roast, maar het werk gewoon goed doet |
-| 8 | *nog dicht* | |
+| 8 | [Na-aap-detector](dag-08/) | Legt twee teksten of beelden naast elkaar, meet wat overeenkomt en toetst dat aan het auteursrecht na het Mio-arrest, met een risico-inschatting en een kerstoordeel |
 | 9 | *nog dicht* | |
 | 10 | *nog dicht* | |
 | 11 | *nog dicht* | |
