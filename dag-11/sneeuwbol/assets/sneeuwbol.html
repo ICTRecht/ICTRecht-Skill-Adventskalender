@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sneeuwbol – Juridische dilemma's</title>
+  <style>
+    :root {
+      --accent: #1a6b72;
+      --oker:   #c8921a;
+      --petrol: #1a6b72;
+      --text:   #1a1a1a;
+      --muted:  #6b7280;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #f4f4f4;
+           display: flex; flex-direction: column; align-items: center;
+           justify-content: center; min-height: 100vh; padding: 1rem; }
+    h1 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem;
+         color: var(--text); text-align: center; }
+    p.intro { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem;
+              text-align: center; }
+    #wrapper { width: 100%; max-width: 740px; }
+    #app { position: relative; overflow: hidden; border-radius: 12px; height: 480px; }
+    .knop {
+      background: var(--oker); color: #fff; border: none; border-radius: 6px;
+      cursor: pointer; font-family: inherit; font-weight: 600;
+    }
+    .knop:hover { opacity: 0.9; }
+  </style>
+</head>
+<body>
+  <div id="wrapper">
+    <h1>Sneeuwbol vol met juridische dilemma's.</h1>
+    <p class="intro">Schud de sneeuwbol en ontdek jouw juridisch dilemma van vandaag.</p>
+
+    <div id="app">
+      <canvas id="bgCanvas"   style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
+      <canvas id="snowCanvas" style="position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;"></canvas>
+
+      <div id="bol-sectie" style="position:absolute;left:50%;transform:translateX(-50%);z-index:3;user-select:none;">
+        <canvas id="bolCanvas" width="220" height="240"
+          style="cursor:pointer;display:block;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.5));"></canvas>
+      </div>
+
+      <div id="knop-wrapper" style="position:absolute;left:50%;transform:translateX(-50%);z-index:4;white-space:nowrap;">
+        <button class="knop" id="schud-knop"
+          style="font-size:0.95rem;padding:0.6rem 2rem;box-shadow:0 2px 12px rgba(0,0,0,0.4);">
+          Schud de sneeuwbol
+        </button>
+      </div>
+
+      <div id="dilemma-popup"
+        style="position:absolute;left:50%;transform:translateX(-50%) scale(0.6);z-index:5;
+               width:88%;max-width:640px;opacity:0;
+               transition:opacity 0.5s,transform 0.5s;transform-origin:top center;pointer-events:none;">
+        <div style="background:rgba(255,255,255,0.96);border-radius:8px;
+                    padding:0.65rem 1rem 0.6rem;box-shadow:0 4px 20px rgba(0,0,0,0.4);">
+          <div style="margin-bottom:0.35rem;">
+            <span id="niveau-label"
+              style="font-size:0.6rem;font-weight:700;padding:0.15rem 0.45rem;
+                     border-radius:3px;letter-spacing:0.03em;text-transform:uppercase;"></span>
+          </div>
+          <p id="dilemma-vraag"
+            style="font-size:0.78rem;font-weight:600;color:var(--text);
+                   margin:0 0 0.4rem;line-height:1.35;"></p>
+          <p id="dilemma-antwoord"
+            style="font-size:0.72rem;color:var(--text);margin:0 0 0.35rem;
+                   line-height:1.4;display:none;"></p>
+          <p id="dilemma-bron"
+            style="font-size:0.62rem;color:var(--muted);margin:0 0 0.4rem;display:none;"></p>
+          <div style="display:flex;gap:0.4rem;flex-wrap:nowrap;align-items:center;">
+            <button id="antwoord-knop"
+              style="font-size:0.68rem;padding:0.28rem 0.65rem;background:transparent;
+                     border:1px solid var(--accent);color:var(--accent);
+                     border-radius:4px;cursor:pointer;white-space:nowrap;">Bekijk antwoord</button>
+            <button id="nieuw-knop"
+              style="font-size:0.68rem;padding:0.28rem 0.65rem;background:transparent;
+                     border:1px solid var(--accent);color:var(--accent);
+                     border-radius:4px;cursor:pointer;white-space:nowrap;">Nieuw dilemma</button>
+            <button id="chat-knop"
+              style="font-size:0.68rem;padding:0.28rem 0.65rem;background:transparent;
+                     border:1px solid var(--accent);color:var(--accent);
+                     border-radius:4px;cursor:pointer;white-space:nowrap;">Naar chat</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="teller-wrapper"
+        style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);z-index:4;">
+        <span id="teller" style="color:rgba(255,255,255,0.7);font-size:0.72rem;"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  const DILEMMAS = [
+    { n:1, vraag:"Een klant vraagt: 'Stuur me alles wat jullie van mij hebben.' Wat doe je?", antwoord:"Dit is een inzageverzoek onder de AVG (artikel 15). Je hebt 1 maand om te reageren. Verifieer de identiteit, maak een overzicht van alle persoonsgegevens en stuur een kopie. Je mag de termijn met 2 maanden verlengen bij complexe verzoeken.", bron:"Bron: AVG artikel 15" },
+    { n:1, vraag:"Jouw cookiebanner heeft alleen 'Accepteer alles' en geen weigeroptie. Is dat toegestaan?", antwoord:"Nee. Je moet een even makkelijke weigeroptie bieden als accepteeroptie. Zonder 'Weiger alles' voldoe je niet aan de eisen van vrije toestemming.", bron:"Bron: Telecommunicatiewet artikel 11.7a | AVG artikel 7" },
+    { n:1, vraag:"Je wilt nieuwsbrieven sturen naar bestaande klanten. Heb je daarvoor opnieuw toestemming nodig?", antwoord:"Niet altijd. Voor bestaande klanten geldt de 'soft opt-in': je mag mailen over gelijksoortige producten, mits je altijd een afmeldmogelijkheid biedt.", bron:"Bron: Telecommunicatiewet artikel 11.7 | AVG overweging 47" },
+    { n:1, vraag:"Hoe lang mag je sollicitatiegegevens van afgewezen kandidaten bewaren?", antwoord:"Maximaal 4 weken na de procedure. Met uitdrukkelijke toestemming maximaal 1 jaar. Leg toestemming schriftelijk vast.", bron:"Bron: AVG artikel 5 lid 1 sub e" },
+    { n:1, vraag:"Je plaatst foto's van medewerkers van een bedrijfsevenement op LinkedIn. Mag dat?", antwoord:"Niet zonder meer. Als foto's herkenbare personen tonen, heb je in principe toestemming nodig. Informeer medewerkers vooraf en leg toestemming vast.", bron:"Bron: Auteurswet artikel 21 | AVG artikel 6" },
+    { n:1, vraag:"Een klant vraagt om verwijdering van zijn foto van jullie website. Ben je verplicht dit te doen?", antwoord:"In principe wel. Als er geen andere rechtsgrond is, kan de betrokkene een beroep doen op het recht op vergetelheid (artikel 17 AVG). Beoordeel of een uitzondering van toepassing is.", bron:"Bron: AVG artikel 17 | Auteurswet artikel 21" },
+    { n:1, vraag:"Je laat een AI-tool een marketingtekst schrijven. Wie heeft het auteursrecht op die tekst?", antwoord:"Niemand, in principe. Auteursrecht vereist menselijke creativiteit. Een volledig door AI gegenereerde tekst heeft geen auteursrechtelijke bescherming. Controleer ook de gebruiksvoorwaarden van de AI-tool.", bron:"Bron: Auteurswet artikel 1 | AI Act overweging 62" },
+    { n:1, vraag:"Je webshop vermeldt een verkeerde prijs door een typfout. Moet je die prijs hanteren?", antwoord:"Niet altijd. Als sprake is van een kennelijke vergissing die de consument redelijkerwijs had moeten begrijpen, hoef je de prijs niet te hanteren. Informeer de klant zo snel mogelijk.", bron:"Bron: BW artikel 6:228 | BW artikel 6:34" },
+    { n:1, vraag:"Jouw klantenservice gebruikt een chatbot. Moet je klanten vertellen dat ze met AI praten?", antwoord:"Ja. De AI Act verplicht transparantie bij AI-systemen die interactie met mensen hebben. Bied altijd de optie om naar een menselijke medewerker door te schakelen.", bron:"Bron: AI Act artikel 50 | AVG artikel 5 lid 1 sub a" },
+    { n:1, vraag:"Een oud medewerker heeft nog steeds toegang tot jullie systemen. Is dat een probleem?", antwoord:"Ja. Toegangsrechten moeten direct worden ingetrokken bij uitdiensttreding. Dit is zowel een AVG-verplichting als een NIS2-beveiligingseis.", bron:"Bron: AVG artikel 32 | NIS2-richtlijn" },
+    { n:2, vraag:"Een medewerker stuurt klantgegevens per ongeluk naar de verkeerde persoon. Moet je dit melden bij de AP?", antwoord:"Dat hangt af van het risico. Bij een reëel risico voor de betrokkene moet je binnen 72 uur melden bij de AP. Bij hoog risico ook de betrokkenen zelf informeren.", bron:"Bron: AVG artikel 33 en 34" },
+    { n:2, vraag:"Je schakelt een softwarebedrijf in dat klantdata opslaat. Verwerkersovereenkomst nodig?", antwoord:"Ja, verplicht. Als een externe partij persoonsgegevens verwerkt namens jouw organisatie, ben je wettelijk verplicht een verwerkersovereenkomst te sluiten.", bron:"Bron: AVG artikel 28" },
+    { n:2, vraag:"Een medewerker gebruikt ChatGPT om klantmails samen te vatten. Mag dit zomaar?", antwoord:"Nee. ChatGPT verwerkt data op servers van OpenAI. Je hebt een verwerkersovereenkomst nodig en moet nagaan of doorgifte naar de VS is toegestaan. Stel een AI-gebruiksbeleid op.", bron:"Bron: AVG artikel 28 | AI Act overweging 97" },
+    { n:2, vraag:"Je gebruikt Google Analytics op je website. Wat moet je regelen voor de AVG?", antwoord:"Google is een verwerker; je hebt een verwerkersovereenkomst nodig. Zorg voor een rechtmatige grondslag (toestemming), informeer bezoekers in je privacyverklaring en beoordeel de doorgifte naar de VS.", bron:"Bron: AVG artikel 28 | AVG artikel 46" },
+    { n:2, vraag:"Een hacker brak in op je server maar stal geen data. Is dit een meldplichtig datalek?", antwoord:"Mogelijk. Als er persoonsgegevens op de server stonden, is er sprake van een inbreuk op de beveiliging. Documenteer het incident, beoordeel het risico en meld bij de AP indien nodig.", bron:"Bron: AVG artikel 33 | Richtsnoeren EDPB 01/2021" },
+    { n:2, vraag:"Je kopieert stukjes code van Stack Overflow voor je project. Mag dat zomaar?", antwoord:"Niet altijd. Controleer de licentie waaronder de code is gepubliceerd (bijv. MIT, GPL of geen licentie). Zonder expliciete licentie geldt het standaard auteursrecht.", bron:"Bron: Auteurswet artikel 1 | Softwarerichtlijn 2009/24/EG" },
+    { n:2, vraag:"Je leverancier levert zijn SaaS-dienst al maanden met aanhoudende storingen. Wat kun je doen?", antwoord:"Controleer de SLA: zijn de overeengekomen uptime-garanties geschonden? Je kunt aanspraak maken op boetes of credits, of in ernstige gevallen de overeenkomst ontbinden wegens wanprestatie.", bron:"Bron: BW artikel 6:74 | BW artikel 6:265" },
+    { n:2, vraag:"Je wilt websitebezoekers retargeten met advertenties. Wat heb je nodig?", antwoord:"Toestemming via een geldige cookiebanner vóórdat het trackingcookie wordt geplaatst. De toestemming moet vrij, specifiek, geïnformeerd en ondubbelzinnig zijn. Sluit ook een verwerkersovereenkomst met het advertentieplatform.", bron:"Bron: Telecommunicatiewet artikel 11.7a | AVG artikel 7" },
+    { n:2, vraag:"Een leverancier wil eenzijdig de prijs van zijn SaaS-abonnement verhogen. Mag dat?", antwoord:"Alleen als de overeenkomst een geldige indexeringsclausule bevat. Een eenzijdige prijswijziging zonder contractuele basis is niet toegestaan. Controleer de algemene voorwaarden.", bron:"Bron: BW artikel 6:248 | BW artikel 6:233" },
+    { n:2, vraag:"Je verkoopt software online aan consumenten. Geldt het herroepingsrecht?", antwoord:"Ja, maar er geldt een uitzondering: als de consument toestemming heeft gegeven om direct te beginnen met de levering en erkent dat het herroepingsrecht daarmee vervalt, hoef je geen retour te accepteren.", bron:"Bron: Richtlijn 2011/83/EU | BW artikel 6:230p" },
+    { n:2, vraag:"Iemand heeft een domeinnaam geregistreerd die lijkt op jouw merknaam. Wat kun je doen?", antwoord:"Je kunt een procedure starten via WIPO (voor .com) of SIDN (voor .nl). Je kunt ook civielrechtelijk optreden op grond van merkinbreuk of onrechtmatige daad.", bron:"Bron: BVIE artikel 2.20 | SIDN Geschillenbeslechting" },
+    { n:3, vraag:"Jouw bedrijf levert software aan ziekenhuizen. Val je onder de NIS2-richtlijn?", antwoord:"Waarschijnlijk wel. NIS2 geldt ook voor leveranciers in de toeleveringsketen van essentiële sectoren. Als ICT-dienstverlener aan de zorg kun je onder de richtlijn vallen met verplichtingen rond risicobeheer en incidentmelding.", bron:"Bron: NIS2-richtlijn (EU) 2022/2555" },
+    { n:3, vraag:"Jouw organisatie gebruikt AI om cv's automatisch te beoordelen bij sollicitaties. Wat moet je weten?", antwoord:"Dit is een hoog-risico AI-systeem (Annex III AI Act). Verplicht: conformiteitsbeoordeling, risicomanagementsysteem, menselijk toezicht en technische documentatie.", bron:"Bron: EU AI Act artikel 6 en Annex III | AVG artikel 22" },
+    { n:3, vraag:"Je SaaS-leverancier slaat data op in de VS. Is dat toegestaan?", antwoord:"Dat hangt af van de juridische basis. Standaardcontractbepalingen (SCC's) zijn het meest gebruikte instrument. Voer ook een Transfer Impact Assessment uit om de bescherming in de VS te beoordelen.", bron:"Bron: AVG artikel 46 | Schrems II (C-311/18)" },
+    { n:3, vraag:"Jouw organisatie wordt getroffen door ransomware. Wat zijn je verplichtingen?", antwoord:"Meld het incident binnen 72 uur bij de AP als er persoonsgegevens betrokken zijn. Onder NIS2 moet je ook de bevoegde autoriteit informeren. Informeer betrokkenen als er hoog risico is.", bron:"Bron: AVG artikel 33 | NIS2-richtlijn artikel 23" },
+    { n:3, vraag:"Je wilt locatiegegevens van medewerkers verzamelen via hun telefoon. Mag dat?", antwoord:"Alleen met een geldige grondslag. Toestemming is zelden geschikt in een arbeidsrelatie. Overweeg een gerechtvaardigde belang-afweging, informeer medewerkers en voer een DPIA uit vanwege het verhoogde risico.", bron:"Bron: AVG artikel 6 | AVG artikel 35" },
+    { n:3, vraag:"Een klant claimt het auteursrecht op software die jij in opdracht hebt ontwikkeld. Wie heeft gelijk?", antwoord:"In principe de maker (jij of jouw bedrijf), tenzij contractueel anders is afgesproken. Leg in je overeenkomst altijd vast wie de intellectuele eigendomsrechten krijgt na oplevering.", bron:"Bron: Auteurswet artikel 7 en 8 | Softwarerichtlijn 2009/24/EG" },
+    { n:3, vraag:"Je wilt open source software gebruiken in een commercieel product. Wat moet je controleren?", antwoord:"Controleer de licentie zorgvuldig. GPL-licenties verplichten je om afgeleid werk ook open source te publiceren (copyleft). MIT- en Apache-licenties zijn vrijer. Voer een licentie-audit uit vóór gebruik.", bron:"Bron: Softwarerichtlijn 2009/24/EG | GPL v3" },
+    { n:3, vraag:"Je wilt een IT-contract beëindigen, maar de leverancier weigert mee te werken aan een exit. Wat nu?", antwoord:"Controleer de exitbepaling in het contract. Je hebt recht op een geordende overdracht van data en documentatie. Zo nodig kun je een kort geding starten. Zorg bij toekomstige contracten altijd voor een expliciete exitregeling.", bron:"Bron: BW artikel 6:265 | NEN-ISO/IEC 27001" },
+    { n:3, vraag:"Jouw HR-systeem scoort medewerkers automatisch op prestaties. Wat moet je regelen?", antwoord:"Informeer medewerkers over de profilering en de gehanteerde logica. Als de score rechtsgevolgen heeft (bijv. ontslag of promotie), geldt artikel 22 AVG: de medewerker heeft recht op menselijke tussenkomst en uitleg.", bron:"Bron: AVG artikel 22 | AVG artikel 13 en 14" },
+  ];
+
+  const NIVEAU_STIJL = {
+    1: { label:'Makkelijk', bg:'#d4edda', kleur:'#1a6b2a' },
+    2: { label:'Gemiddeld', bg:'#fff3cd', kleur:'#856404' },
+    3: { label:'Moeilijk',  bg:'#f8d7da', kleur:'#842029' },
+  };
+
+  function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+  let wachtrij=[];
+  function volgendeDilemma(){if(!wachtrij.length)wachtrij=shuffle(DILEMMAS);return wachtrij.shift();}
+
+  const APP_H=480, TAFEL_Y_FRAC=0.53;
+  const bgCanvas=document.getElementById('bgCanvas'), bgCtx=bgCanvas.getContext('2d');
+  const snowCanvas=document.getElementById('snowCanvas'), snowCtx=snowCanvas.getContext('2d');
+  const bolCanvas=document.getElementById('bolCanvas'), ctx=bolCanvas.getContext('2d');
+  const BW=220,BH=240,CX=BW/2,bolY=100,bolR=86,voetH=24,voetW=94,voetY=bolY+bolR-4;
+  let shakeFrames=0,snowflakes=[],animFrame=null,isShaking=false,aantalGeschud=0;
+  const SHAKE_DURATION=70;
+  let buitenSneeuw=[];
+  let huidigDilemma=null, dilemmaZichtbaar=false, antwoordOpen=false;
+
+  function resizeBg(){
+    const W=document.getElementById('app').offsetWidth||700, H=APP_H;
+    bgCanvas.width=W; bgCanvas.height=H; snowCanvas.width=W; snowCanvas.height=H;
+    const TY=H*TAFEL_Y_FRAC;
+    document.getElementById('bol-sectie').style.top=Math.max(0,TY-220)+'px';
+    document.getElementById('knop-wrapper').style.top=(TY+18)+'px';
+    document.getElementById('dilemma-popup').style.top=(TY+10)+'px';
+    drawBg(W,H);
+  }
+
+  function drawBg(W,H){
+    const c=bgCtx, TY=H*TAFEL_Y_FRAC;
+    const sky=c.createLinearGradient(0,0,0,TY);
+    sky.addColorStop(0,'#0a0e2a');sky.addColorStop(0.5,'#1a2a4a');sky.addColorStop(1,'#2d1a0e');
+    c.fillStyle=sky;c.fillRect(0,0,W,H);
+    [[0.08,0.06],[0.18,0.03],[0.28,0.08],[0.38,0.04],[0.52,0.07],[0.63,0.02],[0.72,0.09],[0.82,0.05],[0.91,0.03],[0.95,0.11],[0.05,0.14],[0.33,0.13],[0.47,0.16],[0.58,0.11],[0.76,0.14],[0.88,0.17],[0.14,0.19],[0.42,0.21]].forEach(([rx,ry])=>{c.beginPath();c.arc(rx*W,ry*TY,0.7+Math.random()*0.9,0,Math.PI*2);c.fillStyle='rgba(255,255,220,0.85)';c.fill();});
+    c.beginPath();c.arc(W*0.85,H*0.08,28,0,Math.PI*2);const mg=c.createRadialGradient(W*0.85-6,H*0.08-6,4,W*0.85,H*0.08,28);mg.addColorStop(0,'#fffde0');mg.addColorStop(1,'#f0d080');c.fillStyle=mg;c.fill();
+    c.beginPath();c.moveTo(0,TY*0.85);c.bezierCurveTo(W*0.15,TY*0.65,W*0.3,TY*0.75,W*0.45,TY*0.7);c.bezierCurveTo(W*0.6,TY*0.63,W*0.75,TY*0.76,W,TY*0.74);c.lineTo(W,H);c.lineTo(0,H);c.closePath();c.fillStyle='#1a3a2a';c.fill();
+    c.beginPath();c.moveTo(0,TY*0.85);c.bezierCurveTo(W*0.15,TY*0.65,W*0.3,TY*0.75,W*0.45,TY*0.7);c.bezierCurveTo(W*0.6,TY*0.63,W*0.75,TY*0.76,W,TY*0.74);c.lineTo(W,TY*0.76);c.bezierCurveTo(W*0.75,TY*0.78,W*0.6,TY*0.65,W*0.45,TY*0.72);c.bezierCurveTo(W*0.3,TY*0.77,W*0.15,TY*0.67,0,TY*0.87);c.closePath();c.fillStyle='rgba(230,245,255,0.75)';c.fill();
+    const vl=c.createLinearGradient(0,TY,0,H);vl.addColorStop(0,'#8b4513');vl.addColorStop(0.08,'#6b3410');vl.addColorStop(1,'#3d1e08');c.fillStyle=vl;c.fillRect(0,TY,W,H-TY);
+    c.globalAlpha=0.15;for(let x=0;x<W;x+=22){c.fillStyle='#cc2200';c.fillRect(x,TY,10,H-TY);}c.globalAlpha=1;
+    c.beginPath();c.moveTo(0,TY);for(let x=0;x<=W;x+=18){c.lineTo(x,TY-Math.sin(x*0.18)*5-3);}c.lineTo(W,TY);c.closePath();c.fillStyle='rgba(255,255,255,0.9)';c.fill();
+    drawTree(c,W*0.08,TY,38,130,0.75);drawTree(c,W*0.92,TY,34,115,0.75);
+    drawCadeau(c,W*0.1,TY+2,28,20,'#c0392b','#f39c12');drawCadeau(c,W*0.16,TY+2,20,15,'#27ae60','#f1c40f');
+    drawCadeau(c,W*0.84,TY+2,24,18,'#8e44ad','#e74c3c');drawCadeau(c,W*0.9,TY+2,18,14,'#2980b9','#f39c12');
+    drawKaars(c,W*0.28,TY,10,44);drawKaars(c,W*0.33,TY,8,36);
+    drawKaars(c,W*0.67,TY,10,44);drawKaars(c,W*0.72,TY,8,36);
+    drawHulst(c,W*0.42,TY+8);drawHulst(c,W*0.58,TY+8);
+  }
+
+  function drawTree(c,x,bY,br,h,al){c.globalAlpha=al;const L=4;for(let i=0;i<L;i++){const ly=bY-(h*(i+1)/L),lw=br*(1-i*0.18),lh=h/L*1.3;c.beginPath();c.moveTo(x,ly-lh);c.lineTo(x-lw,ly);c.lineTo(x+lw,ly);c.closePath();c.fillStyle=i%2===0?'#1a5c2a':'#145022';c.fill();}c.fillStyle='#5c3310';c.fillRect(x-5,bY-18,10,18);c.globalAlpha=al*0.6;for(let i=0;i<L;i++){const ly=bY-(h*(i+1)/L),lw=br*(1-i*0.18);c.beginPath();c.moveTo(x,ly-h/L*1.3);c.lineTo(x-lw*0.5,ly-h/L*0.65);c.lineTo(x+lw*0.5,ly-h/L*0.65);c.closePath();c.fillStyle='rgba(230,245,255,0.85)';c.fill();}c.globalAlpha=1;}
+  function drawCadeau(c,x,y,w,h,k,s){c.fillStyle=k;c.beginPath();c.roundRect(x-w/2,y-h,w,h,3);c.fill();c.strokeStyle=s;c.lineWidth=2;c.beginPath();c.moveTo(x,y-h);c.lineTo(x,y);c.stroke();c.beginPath();c.moveTo(x-w/2,y-h/2);c.lineTo(x+w/2,y-h/2);c.stroke();c.beginPath();c.moveTo(x,y-h);c.bezierCurveTo(x-7,y-h-8,x-10,y-h-2,x,y-h);c.bezierCurveTo(x+10,y-h-2,x+7,y-h-8,x,y-h);c.fillStyle=s;c.fill();}
+  function drawKaars(c,x,bY,r,h){const kg=c.createLinearGradient(x-r,0,x+r,0);kg.addColorStop(0,'#d4b896');kg.addColorStop(0.4,'#f5e6d0');kg.addColorStop(1,'#c4a07a');c.fillStyle=kg;c.beginPath();c.roundRect(x-r,bY-h,r*2,h,[r,r,0,0]);c.fill();c.beginPath();c.moveTo(x,bY-h-18);c.bezierCurveTo(x+5,bY-h-10,x+4,bY-h-4,x,bY-h-2);c.bezierCurveTo(x-4,bY-h-4,x-5,bY-h-10,x,bY-h-18);const vg=c.createLinearGradient(x,bY-h-18,x,bY-h-2);vg.addColorStop(0,'#fff5a0');vg.addColorStop(0.4,'#ffaa00');vg.addColorStop(1,'#ff4400');c.fillStyle=vg;c.fill();}
+  function drawHulst(c,x,y){[[-8,-4],[-4,-9],[4,-9],[8,-4],[6,2],[-6,2]].forEach(([dx,dy])=>{c.beginPath();c.ellipse(x+dx,y+dy,6,4,Math.atan2(dy,dx),0,Math.PI*2);c.fillStyle='#1a6b2a';c.fill();});[[-3,-3],[3,-3],[0,-6],[0,-1]].forEach(([dx,dy])=>{c.beginPath();c.arc(x+dx,y+dy,3,0,Math.PI*2);c.fillStyle='#cc1111';c.fill();});}
+
+  function initBuitenSneeuw(){buitenSneeuw=[];for(let i=0;i<55;i++)buitenSneeuw.push({x:Math.random()*(snowCanvas.width||700),y:Math.random()*APP_H,r:1+Math.random()*2.5,speed:0.4+Math.random()*0.8,drift:(Math.random()-0.5)*0.4,alpha:0.4+Math.random()*0.5});}
+  function animateBuitenSneeuw(){const SW=snowCanvas.width,SH=snowCanvas.height;snowCtx.clearRect(0,0,SW,SH);buitenSneeuw.forEach(f=>{f.y+=f.speed;f.x+=f.drift;if(f.y>SH){f.y=-4;f.x=Math.random()*SW;}if(f.x>SW)f.x=0;if(f.x<0)f.x=SW;snowCtx.beginPath();snowCtx.arc(f.x,f.y,f.r,0,Math.PI*2);snowCtx.fillStyle=`rgba(255,255,255,${f.alpha})`;snowCtx.fill();});requestAnimationFrame(animateBuitenSneeuw);}
+
+  function initSnow(){snowflakes=[];for(let i=0;i<38;i++)snowflakes.push({x:CX+(Math.random()-0.5)*bolR*1.6,y:bolY-bolR*0.3+Math.random()*bolR*1.1,r:1+Math.random()*2.4,speed:0.15+Math.random()*0.4,drift:(Math.random()-0.5)*0.3,alpha:0.55+Math.random()*0.45,active:false,startDelay:0});}
+  function triggerSnow(){snowflakes.forEach((f,i)=>{f.active=true;f.x=CX+(Math.random()-0.5)*bolR*1.5;f.y=bolY-bolR*0.6+Math.random()*bolR*0.4;f.startDelay=i*1.0;});}
+  function drawStar(cx,cy,oR,iR,pts,col){ctx.beginPath();for(let i=0;i<pts*2;i++){const r=i%2===0?oR:iR,a=(i*Math.PI/pts)-Math.PI/2;i===0?ctx.moveTo(cx+r*Math.cos(a),cy+r*Math.sin(a)):ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));}ctx.closePath();ctx.fillStyle=col;ctx.fill();}
+
+  function drawGlobe(ox){
+    ctx.save();ctx.translate(ox,0);
+    const oker='#c8921a', accent='#1a6b72', petrol='#1a6b72';
+    ctx.beginPath();ctx.ellipse(CX,voetY+voetH-5,voetW/2,9,0,0,Math.PI*2);ctx.fillStyle=oker;ctx.fill();
+    ctx.beginPath();ctx.roundRect(CX-voetW/2+7,voetY,voetW-14,voetH,5);ctx.fillStyle=oker;ctx.fill();
+    ctx.save();ctx.beginPath();ctx.arc(CX,bolY,bolR,0,Math.PI*2);ctx.clip();
+    const gr=ctx.createRadialGradient(CX-24,bolY-24,8,CX,bolY,bolR);gr.addColorStop(0,'#eaf6fa');gr.addColorStop(1,'#c8e8f0');ctx.fillStyle=gr;ctx.fill();
+    snowflakes.forEach(f=>{if(!f.active)return;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${f.alpha})`;ctx.fill();});
+    ctx.beginPath();ctx.ellipse(CX,bolY+bolR-12,58,15,0,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,0.92)';ctx.fill();
+    ctx.fillStyle=petrol;[[0,-44,26,27],[0,-24,32,27],[0,-3,39,27]].forEach(([dx,dy,w,h])=>{ctx.beginPath();ctx.moveTo(CX+dx,bolY+dy);ctx.lineTo(CX+dx-w/2,bolY+dy+h);ctx.lineTo(CX+dx+w/2,bolY+dy+h);ctx.closePath();ctx.fill();});
+    ctx.fillStyle=oker;ctx.beginPath();ctx.roundRect(CX-5,bolY+24,10,12,2);ctx.fill();
+    drawStar(CX,bolY-46,6,3,5,oker);
+    ctx.restore();
+    ctx.beginPath();ctx.arc(CX,bolY,bolR,0,Math.PI*2);ctx.strokeStyle=accent;ctx.lineWidth=4;ctx.stroke();
+    ctx.beginPath();ctx.arc(CX-bolR*0.42,bolY-bolR*0.38,bolR*0.08,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,0.55)';ctx.fill();
+    ctx.restore();
+  }
+
+  function animLoop(){ctx.clearRect(0,0,BW,BH);let ox=0;if(shakeFrames>0){shakeFrames--;const p=shakeFrames/SHAKE_DURATION;ox=Math.sin(shakeFrames*1.9)*12*p;}snowflakes.forEach(f=>{if(!f.active)return;if(f.startDelay>0){f.startDelay-=0.4;return;}f.y+=f.speed+(shakeFrames>0?1.4:0.35);f.x+=f.drift+(shakeFrames>0?(Math.random()-0.5)*1.4:0);const dx=f.x-CX,dy=f.y-bolY;if(dx*dx+dy*dy>(bolR-f.r-2)*(bolR-f.r-2)){f.y=bolY-bolR*0.5+Math.random()*bolR*0.3;f.x=CX+(Math.random()-0.5)*bolR*1.3;}if(f.y>bolY+bolR-14)f.y=bolY-bolR*0.5+Math.random()*bolR*0.3;});drawGlobe(ox);if(shakeFrames>0||snowflakes.some(f=>f.active)){animFrame=requestAnimationFrame(animLoop);}else animFrame=null;}
+
+  function verbergDilemma(){
+    const p=document.getElementById('dilemma-popup');
+    p.style.transition='opacity 0.25s,transform 0.25s';p.style.opacity='0';p.style.transform='translateX(-50%) scale(0.6)';p.style.pointerEvents='none';
+    document.getElementById('knop-wrapper').style.display='block';
+    document.getElementById('dilemma-antwoord').style.display='none';
+    document.getElementById('dilemma-bron').style.display='none';
+    document.getElementById('antwoord-knop').textContent='Bekijk antwoord';
+    dilemmaZichtbaar=false; antwoordOpen=false;
+  }
+
+  function toonDilemma(d){
+    huidigDilemma=d;
+    const s=NIVEAU_STIJL[d.n]||NIVEAU_STIJL[1];
+    const lab=document.getElementById('niveau-label');
+    lab.textContent=s.label; lab.style.background=s.bg; lab.style.color=s.kleur;
+    document.getElementById('dilemma-vraag').textContent=d.vraag;
+    document.getElementById('dilemma-antwoord').textContent=d.antwoord;
+    document.getElementById('dilemma-bron').textContent=d.bron;
+    document.getElementById('dilemma-antwoord').style.display='none';
+    document.getElementById('dilemma-bron').style.display='none';
+    document.getElementById('antwoord-knop').textContent='Bekijk antwoord';
+    document.getElementById('chat-knop').textContent='Naar chat';
+    antwoordOpen=false;
+    document.getElementById('knop-wrapper').style.display='none';
+    const p=document.getElementById('dilemma-popup');
+    p.style.transition='opacity 0.5s,transform 0.5s cubic-bezier(.34,1.56,.64,1)';
+    p.style.opacity='1'; p.style.transform='translateX(-50%) scale(1)'; p.style.pointerEvents='auto';
+    dilemmaZichtbaar=true;
+    aantalGeschud++; updateTeller();
+  }
+
+  function updateTeller(){
+    const t=document.getElementById('teller');
+    t.textContent=aantalGeschud===0
+      ? DILEMMAS.length+" dilemma's in de bol"
+      : aantalGeschud+'x geschud · '+DILEMMAS.length+" dilemma's in de bol";
+  }
+
+  function schud(){
+    if(isShaking) return;
+    isShaking=true;
+    if(dilemmaZichtbaar) verbergDilemma();
+    document.getElementById('knop-wrapper').style.display='none';
+    shakeFrames=SHAKE_DURATION; triggerSnow();
+    if(!animFrame) animFrame=requestAnimationFrame(animLoop);
+    setTimeout(()=>{ isShaking=false; toonDilemma(volgendeDilemma()); }, Math.round(SHAKE_DURATION*1000/60)+100);
+  }
+
+  function toggleAntwoord(){
+    antwoordOpen=!antwoordOpen;
+    document.getElementById('dilemma-antwoord').style.display=antwoordOpen?'block':'none';
+    document.getElementById('dilemma-bron').style.display=antwoordOpen?'block':'none';
+    document.getElementById('antwoord-knop').textContent=antwoordOpen?'Verberg antwoord':'Bekijk antwoord';
+  }
+
+  function kopieer(tekst){
+    const knop=document.getElementById('chat-knop');
+    const klaar=()=>{ knop.textContent='Gekopieerd!'; setTimeout(()=>{knop.textContent='Naar chat';},2000); };
+    const fallback=()=>{ try{ const ta=document.createElement('textarea'); ta.value=tekst; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); klaar(); }catch(e){ knop.textContent='Kopiëren mislukt'; } };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(tekst).then(klaar,fallback); } else fallback();
+  }
+
+  function naarChat(){
+    if(!huidigDilemma) return;
+    const d=huidigDilemma;
+    const tekst="Ik wil graag doorpraten over dit juridische dilemma:\n\nVraag: "+d.vraag+"\n\nAntwoord: "+d.antwoord+"\n\n"+d.bron;
+    // 1. ICTRecht-platform (Fuse)
+    if(window.ICT&&typeof window.ICT.naarChat==='function'){ window.ICT.naarChat(tekst); return; }
+    // 2. Chatomgevingen die sendPrompt aanbieden
+    if(typeof window.sendPrompt==='function'){ window.sendPrompt(tekst); return; }
+    // 3. Standalone: kopieer naar klembord
+    kopieer(tekst);
+  }
+
+  bolCanvas.addEventListener('click', schud);
+  document.getElementById('schud-knop').addEventListener('click', schud);
+  document.getElementById('antwoord-knop').addEventListener('click', toggleAntwoord);
+  document.getElementById('nieuw-knop').addEventListener('click', verbergDilemma);
+  document.getElementById('chat-knop').addEventListener('click', naarChat);
+  window.addEventListener('resize', resizeBg);
+
+  resizeBg();
+  initBuitenSneeuw();
+  animateBuitenSneeuw();
+  initSnow();
+  animLoop();
+  updateTeller();
+  </script>
+</body>
+</html>
