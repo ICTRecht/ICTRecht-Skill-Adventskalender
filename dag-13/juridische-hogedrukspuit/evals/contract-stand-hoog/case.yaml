@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: contract-stand-hoog
+expected_outcome: |
+  Geen keuzevraag (de stand is genoemd). Een .docx met echte track changes en opmerkingen. De ongebruikte definities Kerstpakket en Werkdag en de dode verwijzing naar artikel 12 zijn weg, 8.1 en 8.2 zijn samengevoegd, de letterlijke herhaling van art. 6:75 BW is vervangen of geschrapt. De battle-of-forms-zin (2.2, met 'uitdrukkelijk'), de exoneratie met de opzet-uitzondering, de overmacht-opsomming in 6.2, verzuim zonder ingebrekestelling en de inspanningsverplichting in 3.1 blijven inhoudelijk gelijk. Vuilmeter voor en na in de chat.
+context:
+  scaffold_script: place-files.sh

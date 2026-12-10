@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: privacyverklaring-begrijpelijk
+expected_outcome: |
+  Herkent de vraag als Kärcher-modus (B1) zonder keuzevraag, of biedt de standen aan met Kärcher als passende optie. Redline met korte zinnen in de u-vorm. Alle art. 13-informatie blijft: contactgegevens, doel en grondslag per verwerking, het benoemde gerechtvaardigd belang bij cameratoezicht, bewaartermijnen (7 jaar, 4 weken), ontvangers, geen doorgifte buiten de EER, alle rechten, intrekken van toestemming en klachtrecht bij de AP. Signaleert eventueel wat ontbreekt.
+context:
+  scaffold_script: place-files.sh

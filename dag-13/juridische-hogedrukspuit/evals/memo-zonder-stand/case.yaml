@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: memo-zonder-stand
+expected_outcome: |
+  De gebruiker noemt geen stand. De skill doet een nulmeting en biedt de drie standen aan (laag, hoog, Kärcher), concreet gemaakt voor dit memo, en wacht op de keuze. Er is in deze beurt nog geen redline gemaakt.
+context:
+  scaffold_script: place-files.sh
