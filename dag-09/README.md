@@ -1,4 +1,4 @@
-# Dag 11 · Sneeuwbol vol juridische dilemma's
+# Dag 9 · Sneeuwbol vol juridische dilemma's
 
 Een interactieve, geanimeerde sneeuwbol. Je schudt hem en er dwarrelt een juridisch dilemma uit: een praktijkvraag over de AVG, de AI Act, NIS2, auteursrecht of ICT-contracten. Je denkt even na, klikt op *Bekijk antwoord* en ziet de uitleg met de wettelijke bron erbij. Er zitten 30 dilemma's in op drie niveaus (makkelijk, gemiddeld, moeilijk) en de bol onthoudt wat je al gehad hebt, dus je krijgt pas een herhaling als ze allemaal langs zijn geweest. Wil je verder praten over een dilemma, dan stuurt de knop *Naar chat* de vraag met het antwoord door naar je AI-assistent.
 
