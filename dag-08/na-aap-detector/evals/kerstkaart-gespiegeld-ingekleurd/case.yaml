@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: kerstkaart-gespiegeld-ingekleurd
+expected_outcome: |
+  Rapport dat de spiegeling en andere kleuren signaleert, de oliebollenboom als idee vrij noemt maar de concrete uitwerking als creatief, herkenbare overname vaststelt ondanks kleurverschil, de rechthebbende-vraag (extern bureau, overdracht bij akte) noemt en een kerstoordeel geeft.
+context:
+  scaffold_script: place-files.sh

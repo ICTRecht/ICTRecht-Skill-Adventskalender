@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Na-aap-detector</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Pridi:wght@300;400&display=swap");
+:root {
+  --oker: #DDA455; --oker-licht: #F7EBD7; --oker-donker: #8A5E1C;
+  --petrol: #217A7D; --petrol-licht: #DDEDEC; --petrol-donker: #134B4D;
+  --rood: #B23A3A; --rood-licht: #F6E1E0;
+  --groen: #3B7A4A; --groen-licht: #E2EFE4;
+  --inkt: #1F2A2B; --grijs: #5E6667; --lijn: #D9DCDC; --vlak: #F4F5F5;
+  --kop: "Montserrat", Verdana, sans-serif;
+  --tekst: "Pridi", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; color: var(--inkt); font-family: var(--kop); font-size: 14px; line-height: 1.5; background: #fff; }
+h1, h2, h3 { font-weight: 600; line-height: 1.25; margin: 0; }
+h2 { font-size: 20px; margin: 0 0 14px; padding-bottom: 6px; border-bottom: 3px solid var(--oker); display: inline-block; }
+h3 { font-size: 15px; margin: 18px 0 8px; }
+p { margin: 6px 0; }
+ul { margin: 6px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+button { font-family: inherit; }
+.proza { font-family: var(--tekst); font-size: 15px; line-height: 1.65; }
+.klein { font-size: 12px; color: var(--grijs); }
+.label { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; font-weight: 600; }
+
+/* kop */
+.kop { background: var(--oker); padding: 30px 0 26px; position: relative; overflow: hidden; }
+.kop .breed { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
+.kop h1 { font-size: 30px; margin: 6px 0 10px; }
+.kop .meta { font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.kop .meta b { font-weight: 600; }
+.oordeel-kop { background: #fff; padding: 14px 18px; min-width: 230px; text-align: center; box-shadow: 0 2px 0 rgba(0,0,0,.08); }
+.oordeel-kop .woord { font-size: 26px; font-weight: 700; margin: 2px 0 4px; }
+.breed { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* navigatie */
+nav { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--lijn); }
+nav .breed { display: flex; align-items: center; gap: 4px; overflow-x: auto; }
+nav a { color: var(--inkt); text-decoration: none; font-size: 13px; font-weight: 500; padding: 14px 10px 12px; border-bottom: 3px solid transparent; white-space: nowrap; }
+nav a:hover, nav a.actief { border-bottom-color: var(--oker); }
+nav .rechts { margin-left: auto; display: flex; gap: 8px; }
+.knop { border: 1px solid var(--lijn); background: #fff; color: var(--inkt); font-size: 12px; font-weight: 500; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+.knop:hover { border-color: var(--petrol); color: var(--petrol); }
+.knop.aan { background: var(--petrol); border-color: var(--petrol); color: #fff; }
+
+section { padding: 34px 0 8px; }
+
+/* tegels */
+.tegels { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 18px 0 6px; }
+.tegel { background: var(--vlak); padding: 14px 16px; border-left: 4px solid var(--petrol); }
+.tegel.rood { border-left-color: var(--rood); } .tegel.oker { border-left-color: var(--oker); } .tegel.groen { border-left-color: var(--groen); } .tegel.grijs { border-left-color: var(--grijs); }
+.tegel .n { font-size: 26px; font-weight: 600; line-height: 1.15; }
+.tegel .t { font-size: 12px; color: var(--grijs); margin-top: 2px; }
+
+.kader { background: var(--vlak); border-left: 4px solid var(--oker); padding: 12px 16px; margin: 12px 0; }
+.kader.petrol { border-left-color: var(--petrol); }
+
+/* badges */
+.badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; white-space: nowrap; }
+.b-rood { background: var(--rood-licht); color: var(--rood); }
+.b-oker { background: var(--oker-licht); color: var(--oker-donker); }
+.b-petrol { background: var(--petrol-licht); color: var(--petrol-donker); }
+.b-groen { background: var(--groen-licht); color: var(--groen); }
+.b-grijs { background: var(--vlak); color: var(--grijs); border: 1px solid var(--lijn); }
+
+/* vergelijker beeld */
+.paren { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.modi { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; }
+.modi .sep { width: 1px; height: 22px; background: var(--lijn); margin: 0 6px; }
+.podium { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; align-items: start; }
+.buhne { background: var(--vlak); padding: 14px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.duo figure, .stapel-wrap figure { margin: 0; }
+figcaption { font-size: 12px; font-weight: 600; margin-top: 6px; }
+.duo img { width: 100%; height: 420px; object-fit: contain; background: #fff; display: block; }
+.stapel { position: relative; width: 100%; height: 460px; background: #fff; overflow: hidden; user-select: none; touch-action: none; }
+.stapel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.stapel .greep { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--oker); cursor: ew-resize; transform: translateX(-1px); }
+.stapel .greep::after { content: "◀ ▶"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--oker); color: var(--inkt); font-size: 10px; padding: 6px 7px; white-space: nowrap; font-weight: 700; }
+.stapel .tag { position: absolute; top: 8px; font-size: 11px; font-weight: 700; background: rgba(31,42,43,.78); color: #fff; padding: 3px 8px; }
+.stapel.verschil { filter: invert(1); }
+.stapel.verschil .tag { filter: invert(1); }
+.schuifregel { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 12px; }
+.schuifregel input { flex: 1; accent-color: var(--petrol); }
+.uitleg-modus { font-size: 12px; color: var(--grijs); margin-top: 8px; min-height: 18px; }
+.meetpaneel .rij { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--lijn); font-size: 13px; }
+.meetpaneel .rij span:last-child { font-weight: 600; text-align: right; }
+.scorebalk { height: 10px; background: var(--lijn); margin: 6px 0 4px; position: relative; }
+.scorebalk div { position: absolute; inset: 0 auto 0 0; background: var(--petrol); }
+.palet { display: flex; height: 22px; margin: 4px 0 10px; border: 1px solid var(--lijn); }
+.palet div { height: 100%; }
+.waarschuwing { background: var(--oker-licht); color: var(--oker-donker); font-size: 12px; padding: 8px 10px; margin-top: 10px; }
+.duimen { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.duim { width: 120px; text-align: center; font-size: 11px; color: var(--grijs); overflow-wrap: anywhere; }
+.duim img { width: 120px; height: 90px; object-fit: contain; background: #fff; border: 2px solid var(--lijn); display: block; }
+.duim.ongekoppeld img { border-color: var(--rood); border-style: dashed; }
+
+/* vergelijker tekst */
+.teksten { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.tekstkolom { background: var(--vlak); padding: 16px 18px; max-height: 640px; overflow-y: auto; }
+.tekstkolom .kopje { position: sticky; top: -16px; background: var(--vlak); padding: 4px 0 8px; margin-top: -4px; z-index: 1; }
+.tekstlijf { font-family: var(--tekst); font-size: 14.5px; line-height: 1.75; white-space: pre-wrap; }
+.pas { background: var(--oker-licht); border-bottom: 2px solid var(--oker); cursor: pointer; }
+.pas.lang { background: #F1D9AE; }
+.para { text-decoration: underline dotted var(--petrol) 2px; text-underline-offset: 4px; cursor: pointer; }
+.para.pas { text-decoration: underline dotted var(--petrol) 2px; }
+.licht { background: var(--petrol) !important; color: #fff; border-bottom-color: var(--petrol-donker) !important; text-decoration-color: #fff !important; }
+.legenda { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; margin: 4px 0 12px; align-items: center; }
+.legenda i { display: inline-block; width: 22px; height: 12px; vertical-align: middle; margin-right: 5px; }
+.uitgelicht { margin-top: 12px; }
+
+/* elementen */
+.mio { margin: 6px 0 18px; }
+.mio .balk { display: flex; height: 26px; margin: 6px 0; }
+.mio .balk div { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 600; min-width: 0; overflow: hidden; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+.filters .label { margin-right: 4px; color: var(--grijs); min-width: 56px; }
+.chip { border: 1px solid var(--lijn); background: #fff; font-size: 12px; padding: 4px 10px; cursor: pointer; }
+.chip.aan { background: var(--inkt); color: #fff; border-color: var(--inkt); }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th { text-align: left; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; font-weight: 600; padding: 8px 10px; border-bottom: 2px solid var(--inkt); }
+td { padding: 10px; border-bottom: 1px solid var(--lijn); vertical-align: top; }
+tr.el { cursor: pointer; }
+tr.el:hover td { background: var(--vlak); }
+tr.el td:first-child { font-weight: 700; color: var(--petrol); white-space: nowrap; }
+tr.el .pijl { color: var(--grijs); font-size: 11px; margin-left: 4px; }
+tr.detail td { background: var(--vlak); padding: 12px 16px 14px 44px; }
+tr.detail .proza { font-size: 14px; }
+.leeg { color: var(--grijs); font-style: italic; padding: 14px 10px; }
+
+/* juridisch */
+details { border-bottom: 1px solid var(--lijn); }
+details summary { cursor: pointer; list-style: none; padding: 14px 0; font-weight: 600; font-size: 15px; display: flex; gap: 12px; align-items: center; }
+details summary::-webkit-details-marker { display: none; }
+details summary .nr { background: var(--petrol); color: #fff; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; flex: none; }
+details summary::after { content: "+"; margin-left: auto; font-size: 20px; color: var(--grijs); font-weight: 400; }
+details[open] summary::after { content: "–"; }
+details .lijf { padding: 0 0 16px 38px; }
+
+/* inschatting */
+.schaal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 16px; }
+.schaal div { padding: 10px; text-align: center; font-size: 13px; font-weight: 600; background: var(--vlak); color: var(--grijs); border-top: 5px solid var(--lijn); }
+.schaal div.aan.laag { border-top-color: var(--groen); background: var(--groen-licht); color: var(--groen); }
+.schaal div.aan.middel { border-top-color: var(--oker); background: var(--oker-licht); color: var(--oker-donker); }
+.schaal div.aan.hoog { border-top-color: var(--rood); background: var(--rood-licht); color: var(--rood); }
+.schaal div.aan.onzeker { border-top-color: var(--grijs); background: #ECEEEE; color: var(--inkt); }
+.twee { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.stappen { list-style: none; padding: 0; }
+.stappen li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--lijn); cursor: pointer; }
+.stappen li .vink { width: 18px; height: 18px; border: 2px solid var(--petrol); flex: none; margin-top: 2px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #fff; }
+.stappen li.klaar .vink { background: var(--petrol); }
+.stappen li.klaar span:last-child { text-decoration: line-through; color: var(--grijs); }
+.disclaimer { font-size: 12px; color: var(--grijs); font-style: italic; border-top: 1px solid var(--lijn); margin-top: 26px; padding-top: 12px; }
+
+/* kerstoordeel */
+.kerst { margin: 30px 0 0; background: var(--inkt); color: #fff; padding: 26px 28px; display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center; position: relative; overflow: hidden; }
+.kerst .label { color: var(--oker); }
+.kerst .zin { font-family: var(--tekst); font-size: 21px; line-height: 1.4; margin-top: 6px; }
+.ballen { display: flex; gap: 8px; }
+.ballen svg { width: 38px; height: 46px; }
+.bal-kop { margin-top: 4px; display: flex; justify-content: center; gap: 4px; }
+.bal-kop svg { width: 22px; height: 27px; }
+.bal .vul { transform-origin: 50% 0; }
+@keyframes zwaai { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+.ballen svg.gevuld { animation: zwaai 3s ease-in-out infinite; transform-origin: 50% 0; }
+.ballen svg.gevuld:nth-child(2) { animation-delay: .4s; } .ballen svg.gevuld:nth-child(3) { animation-delay: .8s; } .ballen svg.gevuld:nth-child(4) { animation-delay: 1.2s; } .ballen svg.gevuld:nth-child(5) { animation-delay: 1.6s; }
+.sneeuw { position: absolute; color: rgba(255,255,255,.5); font-size: 12px; animation: val linear infinite; top: -20px; pointer-events: none; }
+@keyframes val { to { transform: translateY(260px); } }
+body.zakelijk .feest { display: none !important; }
+footer { padding: 30px 0 40px; }
+
+@media (max-width: 820px) {
+  .kop .breed, .podium, .teksten, .twee, .duo { grid-template-columns: 1fr; }
+  .oordeel-kop { min-width: 0; }
+  .kerst { grid-template-columns: 1fr; }
+  .schaal { grid-template-columns: repeat(2, 1fr); }
+}
+@media print {
+  nav, .modi, .paren, .filters, .schuifregel, .knop { display: none !important; }
+  .tekstkolom { max-height: none; }
+  details { display: block; } details .lijf { display: block !important; }
+  .kerst { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sneeuw, .ballen svg { animation: none !important; }
+  section { break-inside: avoid-page; }
+}
+@media (prefers-reduced-motion: reduce) { .sneeuw { display: none; } .ballen svg { animation: none !important; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:24px">Dit rapport heeft JavaScript nodig om te tonen. Open het bestand in een browser.</p></noscript>
+
+<script id="rapport-data" type="application/json">__RAPPORT_DATA__</script>
+<script>
+(function () {
+"use strict";
+var D;
+try { D = JSON.parse(document.getElementById("rapport-data").textContent); }
+catch (e) { document.getElementById("app").innerHTML = '<p style="padding:24px">De rapportgegevens konden niet worden gelezen: ' + e.message + '</p>'; return; }
+
+/* ---------- hulpjes ---------- */
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function md(s) {
+  if (s == null) return "";
+  var t = esc(s);
+  t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>").replace(/_([^_\n]+)_/g, "<em>$1</em>");
+  return t.split(/\n{2,}/).map(function (p) { return "<p>" + p.replace(/\n/g, "<br>") + "</p>"; }).join("");
+}
+function lijst(arr, cls) { if (!arr || !arr.length) return ""; return '<ul' + (cls ? ' class="' + cls + '"' : "") + ">" + arr.map(function (x) { return "<li>" + md(x).replace(/^<p>|<\/p>$/g, "") + "</li>"; }).join("") + "</ul>"; }
+function el(html) { var d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; }
+function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+function nl(x, dec) { return Number(x).toLocaleString("nl-NL", { maximumFractionDigits: dec == null ? 1 : dec }); }
+
+var STATUS = {
+  "C": { naam: "creatief", uitleg: "vrije en creatieve keuze van de maker", cls: "b-rood" },
+  "S": { naam: "standaard", uitleg: "standaard of banaal", cls: "b-grijs" },
+  "T": { naam: "technisch", uitleg: "technisch of functioneel bepaald", cls: "b-grijs" },
+  "I": { naam: "idee/stijl", uitleg: "idee, stijl of thema (vrij)", cls: "b-petrol" },
+  "D": { naam: "derden", uitleg: "van derden of publiek domein", cls: "b-grijs" },
+  "?": { naam: "onbekend", uitleg: "nog niet te beoordelen", cls: "b-oker" }
+};
+var INB = {
+  "identiek": { cls: "b-rood", kleur: "#B23A3A" },
+  "herkenbaar": { cls: "b-oker", kleur: "#C9893A" },
+  "verwant": { cls: "b-petrol", kleur: "#217A7D" },
+  "afwezig": { cls: "b-groen", kleur: "#3B7A4A" },
+  "onbekend": { cls: "b-grijs", kleur: "#9AA1A2" }
+};
+var INSCH = { hoog: "rood", middel: "oker", laag: "groen", onzeker: "grijs" };
+function inbNorm(x) { x = String(x || "").toLowerCase(); for (var k in INB) if (x.indexOf(k) === 0) return k; return x.indexOf("?") >= 0 ? "onbekend" : (x || "onbekend"); }
+function statusNorm(x) { x = String(x || "?").trim().toUpperCase().charAt(0); return STATUS[x] ? x : "?"; }
+
+function bal(gevuld, groot) {
+  var w = groot ? 38 : 22, h = groot ? 46 : 27;
+  return '<svg class="bal' + (gevuld ? " gevuld" : "") + '" viewBox="0 0 38 46" width="' + w + '" height="' + h + '" aria-hidden="true">' +
+    '<rect x="15" y="0" width="8" height="7" rx="1" fill="' + (gevuld ? "#DDA455" : "#9AA1A2") + '"/>' +
+    '<circle cx="19" cy="26" r="17" fill="' + (gevuld ? "#B23A3A" : "none") + '" stroke="' + (gevuld ? "#B23A3A" : "#9AA1A2") + '" stroke-width="2.5"/>' +
+    (gevuld ? '<path d="M8 22 Q19 30 30 22" stroke="#DDA455" stroke-width="2.5" fill="none"/><circle cx="12" cy="18" r="3.5" fill="rgba(255,255,255,.45)"/>' : "") +
+    "</svg>";
+}
+
+/* ---------- gegevens ---------- */
+var A = D.A || {}, B = D.B || {};
+var insch = String(D.inschatting || "onzeker").toLowerCase();
+if (!INSCH[insch]) insch = "onzeker";
+var elementen = (D.elementen || []).map(function (e, i) { return { id: e.id || ("E" + (i + 1)), element: e.element || "", status: statusNorm(e.status), in_b: inbNorm(e.in_b), toelichting: e.toelichting || "", juridisch: e.juridisch || "" }; });
+var ko = D.kerstoordeel && D.kerstoordeel.ballen ? D.kerstoordeel : null;
+var M = D.meting || {};
+var heeftBeeld = M.beeld && M.beeld.paren && M.beeld.paren.length;
+var heeftTekst = M.tekst && M.tekst.A && M.tekst.B;
+
+/* ---------- opbouw ---------- */
+var app = document.getElementById("app");
+var h = [];
+
+// kop
+h.push('<header class="kop"><div class="breed"><div>');
+h.push('<div class="label">Na-aap-detector · auteursrechtelijke vergelijking</div>');
+h.push("<h1>" + esc(D.titel || "Vergelijking A ↔ B") + "</h1>");
+h.push('<div class="meta">');
+if (D.soort) h.push("<span><b>Soort:</b> " + esc(D.soort) + "</span>");
+h.push("<span><b>A:</b> " + esc([A.omschrijving, A.maker, A.datum].filter(Boolean).join(" · ") || "origineel") + "</span>");
+h.push("<span><b>B:</b> " + esc([B.omschrijving, B.maker, B.datum].filter(Boolean).join(" · ") || "latere uiting") + "</span>");
+h.push("</div></div>");
+h.push('<div class="oordeel-kop"><div class="label">Inschatting inbreuk</div><div class="woord" style="color:var(--' + (insch === "onzeker" ? "grijs" : INSCH[insch] === "oker" ? "oker-donker" : INSCH[insch]) + ')">' + esc(insch.charAt(0).toUpperCase() + insch.slice(1)) + "</div>");
+if (ko) { h.push('<div class="bal-kop feest">'); for (var i = 1; i <= 5; i++) h.push(bal(i <= ko.ballen, false)); h.push("</div>"); }
+h.push("</div></div></header>");
+
+// navigatie
+var secties = [["kort", "In het kort"]];
+if (heeftBeeld || heeftTekst) secties.push(["vergelijker", "Vergelijker"]);
+secties.push(["elementen", "Per element"], ["juridisch", "Juridische duiding"], ["vervolg", "Inschatting en vervolg"]);
+h.push('<nav><div class="breed">');
+secties.forEach(function (s) { h.push('<a href="#' + s[0] + '">' + s[1] + "</a>"); });
+h.push('<div class="rechts">');
+if (ko) h.push('<button class="knop" id="knop-zakelijk" title="Verberg de kerstelementen, bijvoorbeeld voor een klant">Zakelijke weergave</button>');
+h.push('<button class="knop" onclick="window.print()">Afdrukken / pdf</button></div></div></nav>');
+
+h.push('<main class="breed">');
+
+// in het kort
+h.push('<section id="kort"><h2>In het kort</h2>');
+if (D.uitgangspunt) h.push('<p class="klein">' + esc(D.uitgangspunt) + "</p>");
+h.push('<div class="proza">' + md(D.in_het_kort) + "</div>");
+var C = elementen.filter(function (e) { return e.status === "C"; });
+var Cover = C.filter(function (e) { return e.in_b === "identiek" || e.in_b === "herkenbaar"; });
+h.push('<div class="tegels">');
+h.push('<div class="tegel ' + INSCH[insch] + '"><div class="n">' + esc(insch.charAt(0).toUpperCase() + insch.slice(1)) + '</div><div class="t">inschatting inbreuk' + (D.inschatting_reden ? ": " + esc(D.inschatting_reden) : "") + "</div></div>");
+if (elementen.length) h.push('<div class="tegel ' + (Cover.length ? "rood" : "groen") + '"><div class="n">' + Cover.length + " van " + C.length + '</div><div class="t">creatieve elementen van A herkenbaar of identiek terug in B</div></div>');
+if (heeftBeeld) {
+  var maxScore = Math.max.apply(null, M.beeld.paren.map(function (p) { return p.score; }));
+  var gesp = M.beeld.paren.some(function (p) { return p.orientatie === "gespiegeld"; });
+  h.push('<div class="tegel"><div class="n">' + maxScore + '<span style="font-size:14px;color:var(--grijs)"> / 100</span></div><div class="t">hoogste visuele gelijkenis (meting, geen oordeel)' + (gesp ? " · <b>B is gespiegeld</b>" : "") + "</div></div>");
+}
+if (heeftTekst) {
+  var st = M.tekst.stats || {};
+  h.push('<div class="tegel"><div class="n">' + nl(st.dekking_B_pct || 0) + '%</div><div class="t">van B bestaat uit letterlijk gedeelde passages (' + (st.aantal_passages || 0) + " passages, langste " + (st.langste || 0) + " woorden)</div></div>");
+}
+if (D.ontlening) { var nv = (D.ontlening.voor || []).length, nt = (D.ontlening.tegen || []).length; h.push('<div class="tegel oker"><div class="n">' + nv + " · " + nt + '</div><div class="t">ontleningssignalen voor · tegen</div></div>'); }
+h.push("</div>");
+if (D.aannames && D.aannames.length) h.push('<div class="kader"><div class="label">Aannames</div>' + lijst(D.aannames) + "</div>");
+h.push("</section>");
+
+// vergelijker
+if (heeftBeeld || heeftTekst) {
+  h.push('<section id="vergelijker"><h2>Vergelijker</h2>');
+  if (D.meting_toelichting && D.meting_toelichting.length) h.push('<div class="klein" style="margin-bottom:10px">' + lijst(D.meting_toelichting) + "</div>");
+  else if (!heeftBeeld && !heeftTekst) h.push('<p class="klein">Er is geen meting gedaan.</p>');
+  if (heeftBeeld) h.push('<div id="beeldvergelijker"></div>');
+  if (heeftTekst) h.push('<div id="tekstvergelijker"></div>');
+  h.push("</section>");
+} 
+
+// elementen
+h.push('<section id="elementen"><h2>Vergelijking per element</h2>');
+h.push('<p class="klein">Sinds Mio/konektra (HvJ EU 4 december 2025) is de vraag of <b>creatieve elementen</b> van A <b>herkenbaar</b> terugkomen in B. De totaalindruk beslist niet. Klik op een rij voor de toelichting.</p>');
+if (C.length) {
+  h.push('<div class="mio"><div class="label">Creatieve elementen van A, en wat B ermee deed</div><div class="balk">');
+  ["identiek", "herkenbaar", "verwant", "afwezig", "onbekend"].forEach(function (k) { var n = C.filter(function (e) { return e.in_b === k; }).length; if (n) h.push('<div style="flex:' + n + ";background:" + INB[k].kleur + '" title="' + k + ": " + n + '">' + k + " · " + n + "</div>"); });
+  h.push("</div></div>");
+}
+h.push('<div class="filters" id="f-status"><span class="label">Status</span></div><div class="filters" id="f-inb"><span class="label">In B</span></div>');
+h.push('<table><thead><tr><th>#</th><th>Element van A</th><th>Status</th><th>In B</th><th>Toelichting</th></tr></thead><tbody id="el-body"></tbody></table>');
+if (D.b_voegt_toe && D.b_voegt_toe.length) h.push('<h3>Wat B zelf toevoegt</h3>' + lijst(D.b_voegt_toe));
+if (D.ontlening) {
+  h.push('<div class="twee"><div><h3>Ontleningssignalen: voor</h3>' + (lijst(D.ontlening.voor) || '<p class="klein">Geen.</p>') + '</div><div><h3>Ontleningssignalen: tegen</h3>' + (lijst(D.ontlening.tegen) || '<p class="klein">Geen.</p>') + "</div></div>");
+}
+h.push("</section>");
+
+// juridisch
+var J = D.duiding || {};
+var vragen = [["beschermd", "Is A beschermd?"], ["overgenomen", "Zijn creatieve elementen herkenbaar overgenomen?"], ["ontlening", "Ontlening of zelfstandige schepping?"], ["uitzonderingen", "Uitzonderingen of nieuw werk?"], ["wie_kan_optreden", "Wie kan optreden?"], ["andere_routes", "Andere routes"]];
+h.push('<section id="juridisch"><h2>Auteursrechtelijke duiding</h2>');
+var nr = 0;
+vragen.forEach(function (v) {
+  var w = J[v[0]]; if (!w || (Array.isArray(w) && !w.length)) return; nr++;
+  h.push("<details" + (nr <= 2 ? " open" : "") + '><summary><span class="nr">' + nr + "</span>" + v[1] + '</summary><div class="lijf proza">' + (Array.isArray(w) ? lijst(w) : md(w)) + "</div></details>");
+});
+h.push("</section>");
+
+// vervolg
+h.push('<section id="vervolg"><h2>Inschatting en vervolgstappen</h2><div class="schaal">');
+["laag", "middel", "hoog", "onzeker"].forEach(function (k) { h.push('<div class="' + k + (k === insch ? " aan" : "") + '">' + k.charAt(0).toUpperCase() + k.slice(1) + "</div>"); });
+h.push("</div>");
+if (D.inschatting_reden) h.push('<p class="proza">' + esc(D.inschatting_reden.charAt(0).toUpperCase() + D.inschatting_reden.slice(1)) + "</p>");
+h.push('<div class="twee"><div><h3>Wat de inschatting kan veranderen</h3>' + (lijst(D.kan_veranderen) || '<p class="klein">-</p>') + "</div>");
+h.push('<div><h3>Vervolgstappen <span class="klein" style="font-weight:400">(klik om af te vinken)</span></h3><ul class="stappen">');
+(D.vervolgstappen || []).forEach(function (s) { h.push('<li><span class="vink">✓</span><span>' + md(s).replace(/^<p>|<\/p>$/g, "") + "</span></li>"); });
+h.push("</ul></div></div>");
+h.push('<p class="disclaimer">' + esc(D.disclaimer || "Deze vergelijking is een eerste analyse op basis van de aangeleverde uitingen en geen juridisch advies. Een rechter beoordeelt de feiten volledig en kan anders oordelen.") + "</p>");
+if (ko) {
+  h.push('<div class="kerst feest" id="kerst"><div class="ballen">');
+  for (var j = 1; j <= 5; j++) h.push(bal(j <= ko.ballen, true));
+  h.push('</div><div><div class="label">Kerstoordeel · ' + ko.ballen + " van 5 kerstballen</div><div class=\"zin\">" + esc(ko.zin || "") + "</div></div></div>");
+}
+h.push("</section>");
+h.push('</main><footer class="breed klein">Gemaakt met de skill Na-aap-detector · ICTRecht December skills challenge' + (D.datum ? " · " + esc(D.datum) : "") + "</footer>");
+app.innerHTML = h.join("");
+
+/* ---------- zakelijk ---------- */
+var kz = $("#knop-zakelijk");
+if (kz) kz.addEventListener("click", function () { document.body.classList.toggle("zakelijk"); kz.classList.toggle("aan"); kz.textContent = document.body.classList.contains("zakelijk") ? "Feestelijke weergave" : "Zakelijke weergave"; });
+var kerst = $("#kerst");
+if (kerst && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  for (var s = 0; s < 18; s++) { var f = document.createElement("span"); f.className = "sneeuw"; f.textContent = "❄"; f.style.left = (Math.random() * 100) + "%"; f.style.animationDuration = (5 + Math.random() * 6) + "s"; f.style.animationDelay = (-Math.random() * 10) + "s"; f.style.fontSize = (8 + Math.random() * 8) + "px"; kerst.appendChild(f); }
+}
+
+/* ---------- vervolgstappen afvinken ---------- */
+$$(".stappen li").forEach(function (li) { li.addEventListener("click", function () { li.classList.toggle("klaar"); }); });
+
+/* ---------- elemententabel ---------- */
+var filt = { status: "alle", inb: "alle" };
+function chips(id, sleutel, waarden, naamFn) {
+  var box = $(id);
+  ["alle"].concat(waarden).forEach(function (w) {
+    var n = w === "alle" ? elementen.length : elementen.filter(function (e) { return (sleutel === "status" ? e.status : e.in_b) === w; }).length;
+    var b = el('<button class="chip' + (w === "alle" ? " aan" : "") + '">' + (w === "alle" ? "Alle" : naamFn(w)) + " (" + n + ")</button>");
+    b.addEventListener("click", function () { filt[sleutel] = w; $$(".chip", box).forEach(function (c) { c.classList.remove("aan"); }); b.classList.add("aan"); tabel(); });
+    box.appendChild(b);
+  });
+}
+var stWaarden = Object.keys(STATUS).filter(function (k) { return elementen.some(function (e) { return e.status === k; }); });
+var inbWaarden = Object.keys(INB).filter(function (k) { return elementen.some(function (e) { return e.in_b === k; }); });
+chips("#f-status", "status", stWaarden, function (k) { return k + " · " + STATUS[k].naam; });
+chips("#f-inb", "inb", inbWaarden, function (k) { return k; });
+function tabel() {
+  var tb = $("#el-body"); tb.innerHTML = "";
+  var rijen = elementen.filter(function (e) { return (filt.status === "alle" || e.status === filt.status) && (filt.inb === "alle" || e.in_b === filt.inb); });
+  if (!rijen.length) { tb.innerHTML = '<tr><td colspan="5" class="leeg">' + (elementen.length ? "Geen elementen met dit filter." : "Geen elementen opgegeven.") + "</td></tr>"; return; }
+  rijen.forEach(function (e) {
+    var st = STATUS[e.status], ib = INB[e.in_b] || INB.onbekend;
+    var tr = el("<table><tbody><tr class=\"el\"><td>" + esc(e.id) + (e.juridisch ? '<span class="pijl">▸</span>' : "") + "</td><td>" + esc(e.element) + '</td><td><span class="badge ' + st.cls + '" title="' + esc(st.uitleg) + '">' + e.status + " · " + st.naam + '</span></td><td><span class="badge ' + ib.cls + '">' + esc(e.in_b) + "</span></td><td>" + md(e.toelichting).replace(/^<p>|<\/p>$/g, "") + "</td></tr></tbody></table>").querySelector("tr");
+    tb.appendChild(tr);
+    if (e.juridisch) {
+      var det = el('<table><tbody><tr class="detail" hidden><td colspan="5"><div class="label" style="color:var(--petrol)">Juridisch</div><div class="proza">' + md(e.juridisch) + "</div></td></tr></tbody></table>").querySelector("tr");
+      tb.appendChild(det);
+      tr.addEventListener("click", function () { det.hidden = !det.hidden; $(".pijl", tr).textContent = det.hidden ? "▸" : "▾"; });
+    }
+  });
+}
+tabel();
+
+/* ---------- beeldvergelijker ---------- */
+if (heeftBeeld) (function () {
+  var box = $("#beeldvergelijker"), Bm = M.beeld, beelden = Bm.beelden || {};
+  var staat = { paar: 0, modus: "schuif", spiegel: null, pos: 50, dekking: 50, knipper: null };
+  var MODI = {
+    naast: ["Naast elkaar", "A en B naast elkaar."],
+    schuif: ["Schuif", "Sleep de oker lijn: links zie je A, rechts B."],
+    doorzicht: ["Doorzicht", "B ligt half doorzichtig over A. Schuif om te mengen."],
+    verschil: ["Verschil", "Wit is gelijk, kleur en zwart zijn verschillen. Werkt het best bij beelden met dezelfde uitsnede."],
+    knipper: ["Knipperen", "Wisselt elke halve seconde tussen A en B. Verschillen springen eruit."]
+  };
+  var html = ['<div class="paren" id="paren">'];
+  if (Bm.paren.length > 1) Bm.paren.forEach(function (p, i) { html.push('<button class="knop' + (i === 0 ? " aan" : "") + '" data-i="' + i + '">' + esc(p.A + " ↔ " + p.B) + " · " + p.score + "</button>"); });
+  html.push('</div><div class="modi" id="modi">');
+  Object.keys(MODI).forEach(function (m) { html.push('<button class="knop' + (m === staat.modus ? " aan" : "") + '" data-m="' + m + '">' + MODI[m][0] + "</button>"); });
+  html.push('<span class="sep"></span><button class="knop" id="spiegel">Spiegel B</button></div>');
+  html.push('<div class="podium"><div class="buhne" id="buhne"></div><div class="meetpaneel" id="meet"></div></div>');
+  html.push('<div class="duimen" id="duimen"></div>');
+  box.innerHTML = html.join("");
+
+  $$("#paren .knop", box).forEach(function (b) { b.addEventListener("click", function () { staat.paar = +b.dataset.i; staat.spiegel = null; $$("#paren .knop", box).forEach(function (x) { x.classList.remove("aan"); }); b.classList.add("aan"); teken(); }); });
+  $$("#modi .knop[data-m]", box).forEach(function (b) { b.addEventListener("click", function () { staat.modus = b.dataset.m; $$("#modi .knop[data-m]", box).forEach(function (x) { x.classList.remove("aan"); }); b.classList.add("aan"); teken(); }); });
+  $("#spiegel", box).addEventListener("click", function () { var p = Bm.paren[staat.paar]; staat.spiegel = !(staat.spiegel == null ? p.orientatie === "gespiegeld" : staat.spiegel); teken(); });
+
+  // duimnagels
+  var gekoppeldB = {}; Bm.paren.forEach(function (p) { gekoppeldB[p.B] = true; });
+  var dh = [];
+  (Bm.lijst_A || []).concat(Bm.lijst_B || []).forEach(function (k) {
+    var b = beelden[k]; if (!b) return;
+    var los = k.charAt(0) === "B" && !gekoppeldB[k];
+    dh.push('<div class="duim' + (los ? " ongekoppeld" : "") + '"><img src="' + b.src + '" alt="' + esc(k) + '"><div><b>' + esc(k) + "</b> " + esc(b.naam || "") + (los ? "<br>niet gekoppeld" : "") + "</div></div>");
+  });
+  $("#duimen", box).innerHTML = dh.join("");
+
+  function gespiegeld() { var p = Bm.paren[staat.paar]; return staat.spiegel == null ? p.orientatie === "gespiegeld" : staat.spiegel; }
+  function teken() {
+    if (staat.knipper) { clearInterval(staat.knipper); staat.knipper = null; }
+    var p = Bm.paren[staat.paar], a = beelden[p.A], b = beelden[p.B], sp = gespiegeld();
+    $("#spiegel", box).classList.toggle("aan", sp);
+    var tf = sp ? "transform:scaleX(-1);" : "";
+    var bh = $("#buhne", box), m = staat.modus, labB = p.B + (sp ? " (gespiegeld)" : "");
+    if (m === "naast") {
+      bh.innerHTML = '<div class="duo"><figure><img src="' + a.src + '" alt="A"><figcaption>' + esc(p.A + " · " + (a.naam || "")) + '</figcaption></figure><figure><img src="' + b.src + '" style="' + tf + '" alt="B"><figcaption>' + esc(labB + " · " + (b.naam || "")) + "</figcaption></figure></div>";
+    } else {
+      bh.innerHTML = '<div class="stapel' + (m === "verschil" ? " verschil" : "") + '" id="stapel"><img src="' + a.src + '" alt="A" id="imgA"><img src="' + b.src + '" alt="B" id="imgB" style="' + tf + (m === "verschil" ? "mix-blend-mode:difference;" : "") + '">' +
+        (m === "schuif" ? '<div class="greep" id="greep"></div><span class="tag" style="left:8px">' + esc(p.A) + '</span><span class="tag" style="right:8px">' + esc(labB) + "</span>" : '<span class="tag" style="left:8px" id="tagknip">' + esc(m === "knipper" ? p.A : p.A + " + " + labB) + "</span>") + "</div>" +
+        (m === "doorzicht" ? '<div class="schuifregel"><span>A</span><input type="range" min="0" max="100" value="' + staat.dekking + '" id="dekking"><span>B</span></div>' : "") +
+        '<div class="uitleg-modus">' + MODI[m][1] + "</div>";
+      var imgB = $("#imgB", bh), stapel = $("#stapel", bh);
+      if (m === "schuif") {
+        var greep = $("#greep", bh);
+        var zet = function (pct) { staat.pos = Math.max(0, Math.min(100, pct)); imgB.style.clipPath = sp ? "inset(0 " + staat.pos + "% 0 0)" : "inset(0 0 0 " + staat.pos + "%)"; greep.style.left = staat.pos + "%"; };
+        zet(staat.pos);
+        var sleep = false;
+        var beweeg = function (ev) { if (!sleep) return; var r = stapel.getBoundingClientRect(); var x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left; zet(100 * x / r.width); };
+        stapel.addEventListener("pointerdown", function (ev) { sleep = true; beweeg(ev); });
+        window.addEventListener("pointermove", beweeg);
+        window.addEventListener("pointerup", function () { sleep = false; });
+      } else if (m === "doorzicht") {
+        imgB.style.opacity = staat.dekking / 100;
+        $("#dekking", bh).addEventListener("input", function (ev) { staat.dekking = +ev.target.value; imgB.style.opacity = staat.dekking / 100; });
+      } else if (m === "knipper") {
+        var toonB = false, tag = $("#tagknip", bh);
+        imgB.style.opacity = 0;
+        staat.knipper = setInterval(function () { if (!document.body.contains(imgB)) { clearInterval(staat.knipper); return; } toonB = !toonB; imgB.style.opacity = toonB ? 1 : 0; tag.textContent = toonB ? labB : p.A; }, 550);
+      }
+    }
+    // meetpaneel
+    var mm = p.metingen || {};
+    var mh = ['<div class="label">Meting ' + esc(p.A + " ↔ " + p.B) + '</div><div style="font-size:30px;font-weight:600;margin-top:4px">' + p.score + '<span style="font-size:14px;color:var(--grijs)"> / 100</span></div><div class="scorebalk"><div style="width:' + p.score + '%"></div></div><div class="klein">' + esc(p.duiding || "") + "</div>"];
+    mh.push('<div style="margin-top:10px">');
+    mh.push('<div class="rij"><span>Beste oriëntatie</span><span>' + (p.orientatie === "gespiegeld" ? '<span class="badge b-rood">gespiegeld</span>' : "normaal") + "</span></div>");
+    if (p.orientatie === "gespiegeld") mh.push('<div class="rij"><span>Score normaal · gespiegeld</span><span>' + p.score_normaal + " · " + p.score_gespiegeld + "</span></div>");
+    mh.push('<div class="rij" title="0 is identiek, onder 10 is globaal hetzelfde beeld"><span>Vorm (pHash-afstand)</span><span>' + mm.phash_afstand + " / 63</span></div>");
+    mh.push('<div class="rij" title="1 is identiek, vanaf 0,7 structureel sterk gelijk"><span>Structuur (SSIM)</span><span>' + nl(mm.ssim, 2) + "</span></div>");
+    mh.push('<div class="rij" title="vanaf 0,6 lijken lijnen en vormen sterk"><span>Lijnen en randen</span><span>' + nl(mm.randen_correlatie, 2) + "</span></div>");
+    mh.push('<div class="rij" title="onder 10 vrijwel dezelfde kleuren"><span>Kleurverschil (ΔE)</span><span>' + nl(p.palet_deltaE) + "</span></div>");
+    mh.push("</div>");
+    var pal = function (k) { var pl = (Bm.paletten || {})[k] || []; if (!pl.length) return ""; return '<div class="klein" style="margin-top:10px">Hoofdkleuren ' + esc(k) + '</div><div class="palet">' + pl.map(function (c) { return '<div title="' + c.hex + " · " + Math.round(c.aandeel * 100) + '%" style="flex:' + c.aandeel + ";background:" + c.hex + '"></div>'; }).join("") + "</div>"; };
+    mh.push(pal(p.A) + pal(p.B));
+    var va = p.verhouding_a, vb = p.verhouding_b;
+    if (va && vb && Math.max(va, vb) / Math.max(0.01, Math.min(va, vb)) > 1.35) mh.push('<div class="waarschuwing">De beeldverhouding van ' + esc(p.A) + " en " + esc(p.B) + " wijkt sterk af. Mogelijk is het niet hetzelfde aanzicht of anders bijgesneden.</div>");
+    mh.push('<p class="klein" style="margin-top:10px">Cijfers meten pixels en vormen. Ze zeggen niets over auteursrecht: kijk zelf.</p>');
+    $("#meet", box).innerHTML = mh.join("");
+  }
+  teken();
+})();
+
+/* ---------- tekstvergelijker ---------- */
+if (heeftTekst) (function () {
+  var box = $("#tekstvergelijker"), T = M.tekst, st = T.stats || {};
+  var html = ['<div class="tegels" style="margin-top:0">'];
+  html.push('<div class="tegel"><div class="n">' + nl(st.dekking_A_pct || 0) + "% · " + nl(st.dekking_B_pct || 0) + '%</div><div class="t">deel van A · B in letterlijk gedeelde passages</div></div>');
+  html.push('<div class="tegel"><div class="n">' + (st.aantal_passages || 0) + '</div><div class="t">gedeelde passages van ten minste ' + (st.min_woorden || "?") + " woorden, langste " + (st.langste || 0) + "</div></div>");
+  html.push('<div class="tegel"><div class="n">' + (st.parafrase || 0) + '</div><div class="t">zinnen in B die een zin uit A lijken te parafraseren</div></div>');
+  if (st.volgorde != null) html.push('<div class="tegel"><div class="n">' + Math.round(st.volgorde * 100) + '%</div><div class="t">van de overeenkomende zinnen staat in dezelfde volgorde</div></div>');
+  html.push("</div>");
+  html.push('<div class="legenda"><span><i style="background:#F7EBD7;border-bottom:2px solid #DDA455"></i>letterlijk gedeeld</span><span><i style="border-bottom:3px dotted #217A7D"></i>parafrase</span><span class="klein">Klik op een markering om de tegenhanger te zien.</span></div>');
+  html.push('<div class="teksten"><div class="tekstkolom" id="kolA"><div class="kopje label">A · ' + esc(A.omschrijving || "origineel") + '</div><div class="tekstlijf" id="lijfA"></div></div><div class="tekstkolom" id="kolB"><div class="kopje label">B · ' + esc(B.omschrijving || "latere uiting") + '</div><div class="tekstlijf" id="lijfB"></div></div></div>');
+  html.push('<div class="kader petrol uitgelicht" id="uitgelicht"><span class="klein">Klik op een gemarkeerde passage of zin.</span></div>');
+  box.innerHTML = html.join("");
+  var lang = {}; (T.passages || []).forEach(function (p) { if (p.woorden >= 10) lang[p.id] = true; });
+  function vul(kant) {
+    var lijf = $("#lijf" + kant), segs = T[kant].segmenten || [];
+    segs.forEach(function (s) {
+      if (s.p == null && s.z == null) { lijf.appendChild(document.createTextNode(s.t)); return; }
+      var sp = document.createElement("span"); sp.textContent = s.t;
+      if (s.p != null) { sp.className = "pas" + (lang[s.p] ? " lang" : ""); sp.dataset.p = s.p; }
+      if (s.z != null) { sp.classList.add("para"); sp.dataset.z = s.z; }
+      lijf.appendChild(sp);
+    });
+  }
+  vul("A"); vul("B");
+  var pasInfo = {}; (T.passages || []).forEach(function (p) { pasInfo[p.id] = p; });
+  var paraInfo = {}; (T.parafrases || []).forEach(function (p) { paraInfo[p.id] = p; });
+  function wis() { $$(".licht", box).forEach(function (x) { x.classList.remove("licht"); }); }
+  box.addEventListener("click", function (ev) {
+    var t = ev.target.closest("[data-p],[data-z]"); if (!t) return;
+    wis();
+    var kant = t.closest("#lijfA") ? "A" : "B", ander = kant === "A" ? "B" : "A", u = $("#uitgelicht", box);
+    if (t.dataset.p != null) {
+      var id = t.dataset.p, info = pasInfo[id];
+      $$('[data-p="' + id + '"]', box).forEach(function (x) { x.classList.add("licht"); });
+      var doel = $('#lijf' + ander + ' [data-p="' + id + '"]', box); if (doel) doel.scrollIntoView({ block: "center", behavior: "smooth" });
+      u.innerHTML = '<div class="label">Letterlijk gedeelde passage</div><p><b>' + info.woorden + " woorden</b>, in A vanaf woord " + (info.pos_a + 1) + ", in B vanaf woord " + (info.pos_b + 1) + (info.verplaatst ? ' · <span class="badge b-oker">verplaatst</span>' : "") + "</p>";
+    } else {
+      var zid = t.dataset.z, pi = paraInfo[zid];
+      $$('[data-z="' + zid + '"]', box).forEach(function (x) { x.classList.add("licht"); });
+      var doel2 = $('#lijf' + ander + ' [data-z="' + zid + '"]', box); if (doel2) doel2.scrollIntoView({ block: "center", behavior: "smooth" });
+      u.innerHTML = '<div class="label">Parafrase</div><p>Zin ' + pi.zin_b + " van B lijkt voor <b>" + Math.round(pi.gelijkenis * 100) + "%</b> op zin " + pi.zin_a + " van A.</p>";
+    }
+  });
+})();
+
+/* ---------- actieve sectie in navigatie ---------- */
+if ("IntersectionObserver" in window) {
+  var links = $$("nav a");
+  var io = new IntersectionObserver(function (items) { items.forEach(function (it) { if (it.isIntersecting) { links.forEach(function (l) { l.classList.toggle("actief", l.getAttribute("href") === "#" + it.target.id); }); } }); }, { rootMargin: "-40% 0px -55% 0px" });
+  $$("section[id]").forEach(function (s) { io.observe(s); });
+}
+})();
+</script>
+</body>
+</html>

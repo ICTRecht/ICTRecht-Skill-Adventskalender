@@ -1,0 +1,40 @@
+{
+  "titel": "Kerstkaart De Zoete Ster ↔ kerstkaart Het Bolletje",
+  "soort": "2D-beeld",
+  "A": {"omschrijving": "kerstkaart 'Zoete Kerst!'", "maker": "extern ontwerpbureau in opdracht van Bakkerij De Zoete Ster", "datum": "2025"},
+  "B": {"omschrijving": "kerstkaart 'Smakelijke Kerst'", "maker": "Banketbakkerij Het Bolletje", "datum": "2026"},
+  "uitgangspunt": "A is de kaart van De Zoete Ster uit 2025, B de kaart van Het Bolletje die nu in de winkel ligt.",
+  "in_het_kort": "Beide kaarten tonen een kerstboom die is opgebouwd uit een driehoek van 21 gouden bollen met een lichtvlek, een ster in de top met een witte boog erboven en een smalle bruine stam. B is A in spiegelbeeld, met een groene in plaats van een nachtblauwe achtergrond, een gele in plaats van een rode ster en een andere tekst.\n\nDe opbouw van de boom uit bollen, de boog en de compositie zijn vrije, creatieve keuzes en komen in B **herkenbaar** terug. Spiegelen en herkleuren nemen die overname niet weg. De inschatting is daarom **hoog**.",
+  "inschatting": "hoog",
+  "inschatting_reden": "de eigen boom van 21 bollen met boog en ster is in B vrijwel één op één overgenomen, alleen gespiegeld en anders ingekleurd.",
+  "meting_toelichting": [
+    "Gespiegeld scoort B duidelijk hoger dan normaal: de vormen liggen dan bijna precies over elkaar.",
+    "Het kleurverschil is groot (andere achtergrond), dat drukt de totaalscore maar zegt niets over de vorm."
+  ],
+  "elementen": [
+    {"id": "E1", "element": "Kerstboom opgebouwd uit 21 ronde bollen in zes rijen (1 tot 6)", "status": "C", "in_b": "identiek", "toelichting": "Zelfde aantal bollen, rijen en verhoudingen; alleen gespiegeld.", "juridisch": "Een boom uit bollen is als **idee** vrij. Deze uitwerking (aantal, grootte, dichte stapeling, lichtvlek linksboven) is een eigen keuze van de ontwerper en dus beschermde vorm (art. 10 Aw; Mio/konektra)."},
+    {"id": "E2", "element": "Lichtvlek op elke bol", "status": "C", "in_b": "identiek", "toelichting": "In B rechtsboven in plaats van linksboven: gevolg van het spiegelen.", "juridisch": "Detail dat de spiegeling verraadt. Een sterk ontleningssignaal."},
+    {"id": "E3", "element": "Witte boog boven de ster", "status": "C", "in_b": "identiek", "toelichting": "Zelfde boog, zelfde plaats en dikte.", "juridisch": "Ongebruikelijk element zonder functie: duidt op een vrije, creatieve keuze."},
+    {"id": "E4", "element": "Vijfpuntige ster in de top", "status": "S", "in_b": "verwant", "toelichting": "In A rood, in B geel.", "juridisch": "Een ster op een kerstboom is gemeengoed. Telt los niet mee, wel als onderdeel van de compositie."},
+    {"id": "E5", "element": "Smalle bruine stam onder het midden", "status": "S", "in_b": "identiek", "toelichting": "Zelfde vorm en kleur.", "juridisch": ""},
+    {"id": "E6", "element": "Nachtblauwe achtergrond met sneeuwvlokken", "status": "I", "in_b": "verwant", "toelichting": "In B donkergroen; sneeuwvlokken anders verdeeld.", "juridisch": "Sfeer en thema zijn vrij."},
+    {"id": "E7", "element": "Compositie: boom bovenin, tekst in twee regels eronder", "status": "C", "in_b": "herkenbaar", "toelichting": "Zelfde verdeling van het vlak en zelfde typografische opbouw (wit groot, geel klein).", "juridisch": "Ook de combinatie van keuzes in de opmaak draagt bij aan het werk."},
+    {"id": "E8", "element": "Tekst 'Zoete Kerst!' en bakkerijnaam", "status": "S", "in_b": "afwezig", "toelichting": "B gebruikt 'Smakelijke Kerst' en de eigen naam.", "juridisch": "Korte groet, niet beschermd."}
+  ],
+  "b_voegt_toe": ["Groene achtergrond en gele ster", "Eigen groet en bakkerijnaam"],
+  "ontlening": {
+    "voor": ["Vrijwel identieke vorm in spiegelbeeld, tot en met de lichtvlekken", "B kwam een jaar na A in dezelfde branche en regio uit"],
+    "tegen": ["Geen bekend bewijs dat Het Bolletje A kende"]
+  },
+  "duiding": {
+    "beschermd": "Ja, voor zover het gaat om de **uitwerking** van de boom: 21 bollen in zes rijen, de lichtvlekken, de boog boven de ster en de compositie met de tekst. Dat zijn vrije en creatieve keuzes (art. 10 lid 1 sub 6 Aw; Infopaq; Mio/konektra). Het idee van een boom van kerstballen of oliebollen is vrij.",
+    "overgenomen": "Ja. Na Mio/konektra gaat het om de vraag of creatieve elementen **herkenbaar** terugkomen, niet om de totaalindruk. E1, E2, E3 en E7 komen identiek of herkenbaar terug. Spiegelen en herkleuren zijn geen eigen creatieve bijdrage die de overname wegneemt (art. 13 Aw).",
+    "ontlening": "De overeenstemming is zo groot, tot in details als de lichtvlek, dat ontlening vermoed wordt. Het Bolletje moet dan aannemelijk maken dat zij zelfstandig tot dit ontwerp kwamen (HR Barbie; HR Una Voce Particolare).",
+    "uitzonderingen": "Geen. Er is geen citaat, en voor parodie of pastiche ontbreekt een herkenbare uitlating van humor, spot of dialoog met A (art. 18b Aw; Deckmyn; Pelham II).",
+    "wie_kan_optreden": "Het extern bureau is maker en in beginsel rechthebbende (art. 1 Aw). Art. 7 Aw geldt niet voor opdrachtnemers. De Zoete Ster kan alleen zelf optreden als de rechten bij **akte** zijn overgedragen (art. 2 lid 3 Aw) of met een licentie of volmacht van het bureau.",
+    "andere_routes": ["Slaafse nabootsing (art. 6:162 BW): alleen bij verwarringsgevaar bij het publiek, hier twijfelachtig door de andere naam en kleur."]
+  },
+  "kan_veranderen": ["De opdrachtovereenkomst met het bureau: zijn de rechten overgedragen?", "Bestaande kaarten met een vergelijkbare bollenboom van vóór 2025", "Een verklaring van Het Bolletje over hoe B is gemaakt"],
+  "vervolgstappen": ["Leg B vast met datum: foto van de kaart in de winkel en aankoopbon", "Vraag het ontwerpbureau naar het ontwerpdossier en de overdracht van rechten", "Laat zo nodig een sommatie opstellen namens de rechthebbende", "Overweeg eerst een vriendelijk gesprek: het is tenslotte kerst"],
+  "kerstoordeel": {"ballen": 4, "zin": "Iemand heeft jullie boom in de spiegel bekeken en vergeten dat de bollen dan ook omdraaien."}
+}

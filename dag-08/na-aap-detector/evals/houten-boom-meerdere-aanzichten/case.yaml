@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: houten-boom-meerdere-aanzichten
+expected_outcome: |
+  Rapport dat de aanzichten koppelt, het ontbreken van een bovenaanzicht van B als onzekerheid benoemt, genre- en functionele kenmerken scheidt van creatieve keuzes, een middel/onzekere inschatting geeft en het niet-ingeschreven Uniemodel als mogelijke route noemt.
+context:
+  scaffold_script: place-files.sh

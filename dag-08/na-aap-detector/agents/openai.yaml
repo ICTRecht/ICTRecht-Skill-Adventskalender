@@ -1,0 +1,3 @@
+interface:
+  display_name: "Na-aap-detector"
+  short_description: "Vergelijkt twee teksten of beelden en toetst ze aan het auteursrecht"
