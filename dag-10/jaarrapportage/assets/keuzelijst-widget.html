@@ -1,0 +1,98 @@
+<h2 class="sr-only">Keuzelijst voor het jaarverslag: vink de onderwerpen aan die in het verslag moeten komen en verstuur je keuze.</h2>
+<div id="jr" style="padding:0.5rem 0"></div>
+<script>
+const JAAR = 2026;
+const GROEPEN = [
+  { naam: "Klantopdrachten", items: [
+    { t: "Gemeente Lindenburg: Woo-proces opnieuw ingericht", p: "feb t/m jun" },
+    { t: "Zorggroep De Linde: selectie contractsysteem", p: "jan t/m aug", let: "Bevat klantgegevens" }
+  ] },
+  { naam: "Proposities en tooling", items: [
+    { t: "Uitbestedingsdienst: van idee naar eerste klant", p: "mrt t/m nov" }
+  ] },
+  { naam: "Twijfelgevallen", items: [
+    { t: "Nevenfunctie: bestuurswerk", p: "hele jaar", let: "Hoort dit erbij?" }
+  ] }
+];
+
+(function () {
+  const root = document.getElementById("jr");
+  const el = (tag, style, text) => { const e = document.createElement(tag); if (style) e.style.cssText = style; if (text != null) e.textContent = text; return e; };
+  const vakjes = [];
+  const totaal = GROEPEN.reduce((a, g) => a + g.items.length, 0);
+
+  const balk = el("div", "display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px");
+  const teller = el("span", "font-size:13px;color:var(--text-secondary)");
+  const allesKnop = el("button", "font-size:13px", "Alles selecteren");
+  allesKnop.type = "button";
+  balk.append(teller, allesKnop);
+  root.append(balk);
+
+  GROEPEN.forEach((g) => {
+    const kop = el("div", "display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:1.25rem 0 4px");
+    kop.append(el("h3", "margin:0;font-size:15px;font-weight:500", g.naam));
+    const groepKnop = el("button", "font-size:12px;padding:2px 10px", "Hele groep");
+    groepKnop.type = "button";
+    kop.append(groepKnop);
+    root.append(kop);
+    const eigen = [];
+    g.items.forEach((it) => {
+      const rij = el("label", "display:flex;align-items:flex-start;gap:12px;padding:10px 4px;border-bottom:0.5px solid var(--border);cursor:pointer");
+      const cb = el("input", "margin-top:3px;flex:none");
+      cb.type = "checkbox"; cb.checked = !!it.aan; cb.dataset.titel = it.t;
+      const tekst = el("span", "display:block;min-width:0;flex:1");
+      tekst.append(el("span", "display:block;font-size:14px;line-height:1.45;color:var(--text-primary)", it.t));
+      const sub = it.p || "";
+      if (sub) tekst.append(el("span", "display:block;font-size:12px;color:var(--text-muted)", sub));
+      rij.append(cb, tekst);
+      if (it.let) rij.append(el("span", "flex:none;font-size:11px;padding:2px 8px;border-radius:var(--radius);background:var(--bg-warning);color:var(--text-warning)", it.let));
+      root.append(rij);
+      vakjes.push(cb); eigen.push(cb);
+      cb.addEventListener("change", bijwerken);
+    });
+    groepKnop.addEventListener("click", () => { const aan = !eigen.every((c) => c.checked); eigen.forEach((c) => { c.checked = aan; }); bijwerken(); });
+  });
+
+  const extraLabel = el("label", "display:block;margin:1.5rem 0 6px;font-size:13px;color:var(--text-secondary)", "Mis je een onderwerp, of wil je iets meegeven?");
+  const extra = el("input", "width:100%;box-sizing:border-box");
+  extra.type = "text"; extra.placeholder = "Workshop voor het managementteam in mei";
+  extraLabel.htmlFor = extra.id = "jr-extra";
+  const fout = el("p", "margin:8px 0 0;font-size:13px;color:var(--text-danger);min-height:1.2em", "");
+  const voet = el("div", "display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:8px");
+  const status = el("span", "font-size:13px;color:var(--text-secondary)", "");
+  const verstuur = el("button", "font-weight:500", "Maak het verslag \u2197");
+  verstuur.type = "button";
+  voet.append(status, verstuur);
+  const kopie = el("textarea", "display:none;width:100%;box-sizing:border-box;margin-top:12px;font-size:13px");
+  kopie.rows = 6; kopie.readOnly = true;
+  root.append(extraLabel, extra, fout, voet, kopie);
+
+  function bijwerken() {
+    const n = vakjes.filter((c) => c.checked).length;
+    teller.textContent = n + " van " + totaal + " gekozen";
+    allesKnop.textContent = n === totaal ? "Niets selecteren" : "Alles selecteren";
+    if (n) fout.textContent = "";
+  }
+  allesKnop.addEventListener("click", () => { const aan = vakjes.some((c) => !c.checked); vakjes.forEach((c) => { c.checked = aan; }); bijwerken(); });
+  extra.addEventListener("input", () => { fout.textContent = ""; });
+
+  let verstuurd = false;
+  verstuur.addEventListener("click", () => {
+    if (verstuurd) return;
+    const gekozen = vakjes.filter((c) => c.checked).map((c) => c.dataset.titel);
+    const opm = extra.value.trim();
+    if (!gekozen.length && !opm) { fout.textContent = "Vink eerst minstens \u00e9\u00e9n onderwerp aan."; return; }
+    let bericht = "Maak het jaarverslag " + JAAR + (gekozen.length === 1 ? " met dit onderwerp:\n" : " met deze " + gekozen.length + " onderwerpen:\n") + gekozen.map((t) => "- " + t).join("\n");
+    if (opm) bericht += "\n\nExtra: " + opm;
+    if (typeof sendPrompt === "function") {
+      verstuurd = true;
+      sendPrompt(bericht);
+      status.textContent = "Verstuurd";
+    } else {
+      kopie.style.display = "block"; kopie.value = bericht; kopie.select();
+      status.textContent = "Kopieer deze tekst naar de chat";
+    }
+  });
+  bijwerken();
+})();
+</script>
