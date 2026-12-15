@@ -18,7 +18,7 @@ Van 1 tot en met 24 december verschijnt hier iedere dag een skill voor Claude en
 | 8 | [Na-aap-detector](dag-08/) | Legt twee teksten of beelden naast elkaar, meet wat overeenkomt en toetst dat aan het auteursrecht na het Mio-arrest, met een risico-inschatting en een kerstoordeel |
 | 9 | [Sneeuwbol](dag-09/) | Een geanimeerde sneeuwbol die bij elke schud een juridisch dilemma onthult over de AVG, AI Act, NIS2, auteursrecht of ICT-contracten, met antwoord en bron |
 | 10 | [Jaarrapportage](dag-10/) | Een kort, zakelijk jaarverslag (Word, maximaal vijf pagina's) van wat je dit jaar deed, voor wie en met welk resultaat, op basis van je eigen AI-gesprekken |
-| 11 | *nog dicht* | |
+| 11 | [Goede voornemens naar OKR](dag-11/) | Zet één goed voornemen voor je werk in een paar klikvragen om in een OKR met projectcanvas, als Word-document van één pagina |
 | 12 | *nog dicht* | |
 | 13 | *nog dicht* | |
 | 14 | *nog dicht* | |
