@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap AI-geletterdheid</title>
+<style>
+  /* Huisstijl van de organisatie: pas alleen deze variabelen aan. */
+  :root {
+    --ink: #1d2433; --muted: #667085; --line: #e4e7ec; --bg: #ffffff; --lane: #f8f9fb;
+    --verplicht: #c2410c; --ap: #1d4ed8; --commissie: #6d28d9; --advies: #047857;
+    --font: "Inter", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px; font-family: var(--font); color: var(--ink); background: var(--bg); }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 24px; flex-wrap: wrap; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 14px; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; background: var(--c); vertical-align: -1px; }
+  .grid { display: grid; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .cell { border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .head { font-size: 13px; font-weight: 600; color: var(--muted); padding: 10px 12px; background: var(--lane); }
+  .lane { font-size: 14px; font-weight: 600; padding: 14px 12px; background: var(--lane); border-left: 0; }
+  .lane small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .track { position: relative; padding: 10px 0; display: grid; grid-auto-flow: row dense; gap: 6px; align-content: start; }
+  .bar { border-radius: 8px; padding: 6px 10px; font-size: 13px; line-height: 1.3; color: #fff; background: var(--c); margin: 0 6px; }
+  .bar em { display: block; font-style: normal; font-size: 11px; opacity: .85; }
+  .ms { font-size: 12px; margin: 0 6px; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+  .ms::before { content: ""; width: 10px; height: 10px; background: var(--c); transform: rotate(45deg); flex: none; }
+  footer { margin-top: 16px; font-size: 12px; color: var(--muted); }
+  @media print { body { padding: 0; } .grid { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="titel"></h1>
+    <div class="sub" id="sub"></div>
+  </div>
+  <div class="legend">
+    <span style="--c:var(--verplicht)">Verplicht</span>
+    <span style="--c:var(--ap)">Aanbevolen (AP)</span>
+    <span style="--c:var(--commissie)">Aanbevolen (Commissie)</span>
+    <span style="--c:var(--advies)">Advies</span>
+  </div>
+</header>
+<div class="grid" id="grid"></div>
+<footer id="voet"></footer>
+
+<script>
+/* De skill vult alleen dit object. Periodes zijn indexen in "periodes" (0 = eerste kolom).
+   label: Verplicht | AP | Commissie | Advies.  Mijlpaal: { mijlpaal: "tekst", periode: n, label } */
+const ROADMAP = {
+  titel: "Roadmap AI-geletterdheid",
+  organisatie: "Voorbeeld BV",
+  peildatum: "december 2026",
+  periodes: ["Q1 2027", "Q2 2027", "Q3 2027", "Q4 2027", "2028"],
+  banen: [
+    { naam: "Governance", toelichting: "randvoorwaarden en beleid", items: [
+      { tekst: "Plan vastgesteld door directie", mijlpaal: true, periode: 0, label: "AP" },
+      { tekst: "Eigenaar, budget en rapportagelijn", start: 0, eind: 0, label: "AP" },
+      { tekst: "AI-beleid en werkinstructies", start: 0, eind: 1, label: "Advies" },
+      { tekst: "Kwartaalrapportage aan MT", start: 1, eind: 4, label: "AP" } ] },
+    { naam: "Identificeren", toelichting: "systemen, rollen, risico's", items: [
+      { tekst: "Overzicht AI-systemen en schaduw-AI", start: 0, eind: 0, label: "Commissie", sub: "rol en risico per systeem" },
+      { tekst: "Doelgroepen en nulinschatting", start: 0, eind: 0, label: "AP" },
+      { tekst: "Register bijhouden bij elk nieuw systeem", start: 1, eind: 4, label: "Advies" } ] },
+    { naam: "Training", toelichting: "curriculum per rol", items: [
+      { tekst: "Basis voor alle medewerkers (R2)", start: 0, eind: 1, label: "Verplicht", sub: "O1, O2, O3, O4 op niveau Bewust" },
+      { tekst: "Bestuurssessie (R1)", start: 1, eind: 1, label: "AP" },
+      { tekst: "Key users en leidinggevenden (R3, R8)", start: 1, eind: 2, label: "Advies" },
+      { tekst: "Toezicht hoog risico (R4)", start: 1, eind: 1, label: "Verplicht", sub: "artikel 26, vóór ingebruikname" },
+      { tekst: "Instroom nieuwe medewerkers", start: 1, eind: 4, label: "Advies" },
+      { tekst: "Jaarlijkse opfrisser", start: 4, eind: 4, label: "Advies" } ] },
+    { naam: "Ondersteuning", toelichting: "communicatie en vraagbaak", items: [
+      { tekst: "Vraagbaak en ambassadeurs", start: 0, eind: 4, label: "AP" },
+      { tekst: "Transparantie naar klanten", start: 2, eind: 2, label: "AP" } ] },
+    { naam: "Evalueren", toelichting: "vastleggen en bijstellen", items: [
+      { tekst: "Trainingsregistratie", start: 0, eind: 4, label: "Commissie" },
+      { tekst: "Eerste evaluatie", mijlpaal: true, periode: 2, label: "AP" },
+      { tekst: "Jaarevaluatie en nieuwe cyclus", mijlpaal: true, periode: 3, label: "AP" } ] }
+  ],
+  voetnoot: "Indicatief. Verplicht: artikel 4 en 26 AI-verordening. Overige labels zijn aanbevelingen van AP of Commissie of advies."
+};
+
+const kleur = { Verplicht: "var(--verplicht)", AP: "var(--ap)", Commissie: "var(--commissie)", Advies: "var(--advies)" };
+const n = ROADMAP.periodes.length;
+const g = document.getElementById("grid");
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.textContent = html; return e; };
+
+document.getElementById("titel").textContent = ROADMAP.titel;
+document.getElementById("sub").textContent = ROADMAP.organisatie + " · peildatum " + ROADMAP.peildatum;
+document.getElementById("voet").textContent = ROADMAP.voetnoot;
+g.style.gridTemplateColumns = `180px repeat(${n}, minmax(120px, 1fr))`;
+
+g.append(el("div", "cell head"));
+ROADMAP.periodes.forEach(p => g.append(el("div", "cell head", p)));
+
+ROADMAP.banen.forEach(baan => {
+  const lane = el("div", "cell lane", baan.naam);
+  if (baan.toelichting) lane.append(el("small", null, baan.toelichting));
+  g.append(lane);
+  const track = el("div", "cell track");
+  track.style.gridColumn = `2 / span ${n}`;
+  track.style.gridTemplateColumns = `repeat(${n}, 1fr)`;
+  baan.items.forEach(it => {
+    const isMs = it.mijlpaal;
+    const d = el("div", isMs ? "ms" : "bar", it.tekst);
+    d.style.setProperty("--c", kleur[it.label] || kleur.Advies);
+    const s = isMs ? it.periode : it.start, e = isMs ? it.periode : it.eind;
+    d.style.gridColumn = `${s + 1} / ${e + 2}`;
+    if (it.sub && !isMs) d.append(el("em", null, it.sub));
+    track.append(d);
+  });
+  g.append(track);
+});
+</script>
+</body>
+</html>
