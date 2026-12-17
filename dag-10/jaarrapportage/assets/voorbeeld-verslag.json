@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "jaar": 2026,
+    "naam": "Robin Voorbeeld",
+    "functie": "Legal consultant privacy en AI",
+    "organisatie": "Advieskantoor Voorbeeld",
+    "periode": "1 januari t/m 14 december 2026"
+  },
+  "inleiding": [
+    "In 2026 verschoof mijn werk van losse adviesvragen naar trajecten van meerdere maanden waarin ik zowel de inhoud als de uitvoering droeg. Het zwaartepunt lag in het voorjaar bij twee opdrachten in de publieke sector en in het najaar bij de opbouw van een nieuwe dienst.",
+    "Daarnaast heb ik meer gebouwd dan in eerdere jaren: twee interne hulpmiddelen zijn in gebruik genomen. Vanaf september kwam het geven van trainingen erbij, eerst intern en daarna voor klanten."
+  ],
+  "hoogtepunten": [
+    {
+      "titel": "Woo-proces gemeente Lindenburg opnieuw ingericht",
+      "tekst": "Van inventarisatie tot werkinstructies in vijf maanden, met een team van vier juristen, en in juni overgedragen aan de lijn."
+    },
+    {
+      "titel": "Uitbestedingsdienst van idee naar eerste klant",
+      "tekst": "Businesscase, aanbod en pilot voor een nieuwe dienst, met een eerste betalende klant in september."
+    },
+    {
+      "titel": "Training AI-geletterdheid ontwikkeld en gegeven",
+      "tekst": "Een dagprogramma voor juristen en beleidsmedewerkers, drie keer gegeven aan in totaal ruim veertig deelnemers."
+    }
+  ],
+  "themas": [
+    {
+      "naam": "Klantopdrachten",
+      "inleiding": "Zes opdrachten, waarvan vier in de publieke sector. In de grotere trajecten combineerde ik de juridische inhoud met de projectleiding.",
+      "onderwerpen": [
+        {
+          "titel": "Gemeente Lindenburg: Woo-proces opnieuw ingericht",
+          "periode": "februari t/m juni",
+          "rol": "projectleider en adviseur",
+          "voor": "Gemeente Lindenburg",
+          "tekst": "De gemeente kampte met oplopende termijnen bij Woo-verzoeken en wilde het proces van intake tot besluit opnieuw inrichten. Ik bracht met de behandelaars het bestaande proces in kaart, ontwierp een nieuwe werkwijze met een heldere rolverdeling en schreef de werkinstructies en sjablonen. Die hebben we getest op lopende verzoeken en in twee kennissessies met het team doorgenomen.",
+          "resultaat": "Nieuwe werkwijze, werkinstructies en sjablonen opgeleverd en in juni overgedragen. [CHECK: werkt het team er sinds de zomer volledig mee?]"
+        },
+        {
+          "titel": "Zorggroep De Linde: selectie contractsysteem",
+          "periode": "januari t/m maart, afronding in augustus",
+          "rol": "adviseur",
+          "voor": "Zorggroep De Linde",
+          "tekst": "De zorggroep zocht een systeem voor contractbeheer en vroeg om begeleiding bij de keuze. Ik stelde met juridische zaken, IT en de privacy officer het programma van eisen op, vergeleek drie leveranciers op functionaliteit, beveiliging en kosten, en schreef het selectieadvies voor de directie.",
+          "resultaat": "Advies overgenomen door de directie; het contract met de gekozen leverancier is in augustus getekend."
+        },
+        {
+          "titel": "Hogeschool Westerkwartier: DPIA leerplatform",
+          "periode": "juni t/m september",
+          "rol": "adviseur",
+          "voor": "Hogeschool Westerkwartier",
+          "tekst": "Voor de invoering van een nieuw leerplatform voerde ik de DPIA uit. Ik beschreef de verwerkingen, beoordeelde de risico's voor studenten en docenten en voerde de gesprekken met de leverancier over bewaartermijnen en de inzet van subverwerkers.",
+          "resultaat": "DPIA vastgesteld door het college van bestuur, met zes maatregelen die de leverancier voor de livegang heeft doorgevoerd."
+        },
+        {
+          "titel": "Woningcorporatie Stadsrand: bewaartermijnen en opschoning",
+          "periode": "oktober t/m december",
+          "rol": "adviseur",
+          "voor": "Woningcorporatie Stadsrand",
+          "tekst": "De corporatie bewaarde huurdersdossiers zonder vaste termijnen. Ik stelde met de afdelingen wonen en financiën een bewaartermijnenoverzicht op, toetste dat aan de wettelijke termijnen en schreef het plan voor de opschoning van het archief en de systemen.",
+          "resultaat": "Bewaartermijnenoverzicht vastgesteld; de opschoning start in het eerste kwartaal van 2027."
+        }
+      ],
+      "verder": [
+        {
+          "titel": "Waterschap Rijnoever",
+          "periode": "oktober en november",
+          "tekst": "Toetsing van de verwerkersovereenkomst en de beveiligingsbijlage bij een nieuw zaaksysteem."
+        },
+        {
+          "titel": "Veiligheidsregio Kennemerwaard",
+          "periode": "april",
+          "tekst": "Second opinion op een DPIA voor de inzet van bodycams bij toezichthouders."
+        },
+        {
+          "titel": "Losse adviesvragen",
+          "periode": "hele jaar",
+          "tekst": "Korte vragen van twee bestaande klanten over grondslagen, bewaartermijnen en het delen van gegevens met ketenpartners."
+        }
+      ]
+    },
+    {
+      "naam": "Nieuwe diensten en hulpmiddelen",
+      "onderwerpen": [
+        {
+          "titel": "Uitbestedingsdienst: van idee naar eerste klant",
+          "periode": "maart t/m november",
+          "rol": "trekker",
+          "voor": "intern",
+          "tekst": "Steeds meer klanten vragen of ze terugkerend juridisch werk, zoals het afhandelen van inzageverzoeken, kunnen uitbesteden. Ik verkende de markt, schreef de businesscase en bouwde het aanbod op: werkwijze, prijsmodel en de afspraken over kwaliteit en doorlooptijd. Met marketing maakte ik de landingspagina en met sales de presentatie. De pilot bij de eerste klant heb ik zelf begeleid.",
+          "resultaat": "Dienst gelanceerd in september; de eerste klant is na de pilot een contract voor een jaar aangegaan."
+        },
+        {
+          "titel": "Anonimiseerhulp voor documenten",
+          "periode": "augustus t/m november",
+          "rol": "bouwer",
+          "voor": "intern",
+          "tekst": "Het weglakken van persoonsgegevens in dossiers kostte collega's veel tijd. Ik bouwde een hulpmiddel dat namen, adressen en nummers in documenten herkent en voorstelt om te lakken, waarna een jurist de voorstellen beoordeelt. Ik testte het op geanonimiseerde oefendossiers en schreef de gebruiksinstructie.",
+          "resultaat": "In oktober in gebruik genomen door het team dat inzageverzoeken afhandelt."
+        },
+        {
+          "titel": "Planningsoverzicht voor projecten",
+          "periode": "april t/m juni",
+          "rol": "bouwer, samen met IT",
+          "voor": "intern",
+          "tekst": "Voor de bezetting van projecten bestond geen gedeeld overzicht. Met een collega van IT bouwde ik een overzicht waarin per project te zien is wie waaraan werkt en waar ruimte zit.",
+          "resultaat": "In gebruik bij de wekelijkse planning sinds juli."
+        }
+      ],
+      "verder": [
+        {
+          "titel": "Sjablonen verwerkersovereenkomst",
+          "periode": "mei",
+          "tekst": "De standaardsjablonen herzien na een wijziging in het kantoorbeleid over aansprakelijkheid."
+        },
+        {
+          "titel": "Checklist AI-inkoop",
+          "periode": "november",
+          "tekst": "Een korte checklist voor klanten die een AI-toepassing inkopen, als bijlage bij het standaardadvies."
+        }
+      ]
+    },
+    {
+      "naam": "Opleiding en kennisdeling",
+      "onderwerpen": [
+        {
+          "titel": "Training AI-geletterdheid",
+          "periode": "september t/m november",
+          "rol": "ontwikkelaar en trainer",
+          "voor": "intern en klanten",
+          "tekst": "Organisaties moeten hun medewerkers aantoonbaar toerusten voor het werken met AI. Ik ontwikkelde een dagprogramma met praktijkcasussen over wat wel en niet mag, hoe je uitkomsten controleert en hoe je omgaat met vertrouwelijke gegevens. Na een eerste interne editie heb ik de training aangepast en twee keer bij klanten gegeven.",
+          "resultaat": "Drie edities met ruim veertig deelnemers; de training is opgenomen in het vaste aanbod."
+        },
+        {
+          "titel": "Kennissessies Woo en AI",
+          "periode": "mei en oktober",
+          "rol": "spreker",
+          "voor": "klanten in de publieke sector",
+          "tekst": "Twee sessies voor Woo-behandelaars over de vraag wanneer invoer en uitvoer van AI-hulpmiddelen onder de Woo vallen, met voorbeelden uit de praktijk van gemeenten.",
+          "resultaat": "Beide sessies gegeven; de handreiking die ik erbij schreef is gedeeld met de deelnemers."
+        },
+        {
+          "titel": "Gastcolleges privacyrecht",
+          "periode": "maart en november",
+          "rol": "gastdocent",
+          "voor": "Hogeschool Westerkwartier",
+          "tekst": "Voor de opleiding HBO-Rechten verzorgde ik twee gastcolleges over de praktijk van de privacyjurist, aan de hand van een uitgewerkte casus over een datalek bij een zorginstelling. Studenten stelden zelf de melding en de brief aan betrokkenen op.",
+          "resultaat": "Twee colleges gegeven; de casus is opgenomen in het lesmateriaal van de opleiding."
+        }
+      ],
+      "verder": [
+        {
+          "titel": "Blogs",
+          "periode": "hele jaar",
+          "tekst": "Vier artikelen voor de kantoorsite, over de Woo, DPIA's in het onderwijs en uitbesteding van juridisch werk."
+        },
+        {
+          "titel": "Begeleiding van een junior",
+          "periode": "september t/m december",
+          "tekst": "Een nieuwe collega ingewerkt op de afhandeling van inzageverzoeken."
+        }
+      ]
+    },
+    {
+      "naam": "Organisatie",
+      "onderwerpen": [
+        {
+          "titel": "Werkgroep projectmatig werken",
+          "periode": "hele jaar",
+          "rol": "voorzitter",
+          "voor": "intern",
+          "tekst": "Met vier collega's werkte ik aan een gedeelde manier van projecten opzetten en bewaken. We stelden een beknopte projectaanpak op, met een startnotitie, een vaste rolverdeling en een maandelijkse voortgangscheck, en gaven twee workshops over het begroten van projectleiding in offertes.",
+          "resultaat": "Projectaanpak vastgesteld in het managementoverleg en toegepast in alle nieuwe trajecten vanaf het derde kwartaal."
+        },
+        {
+          "titel": "Inwerkprogramma voor nieuwe collega's",
+          "periode": "juni t/m september",
+          "rol": "opsteller",
+          "voor": "intern",
+          "tekst": "Nieuwe collega's werden per team verschillend ingewerkt. Ik maakte een programma van zes weken met vaste onderdelen: de werkwijze van het kantoor, de belangrijkste dossiersoorten en een eerste opdracht onder begeleiding.",
+          "resultaat": "Programma gebruikt voor de drie collega's die in september zijn gestart."
+        }
+      ],
+      "verder": [
+        {
+          "titel": "Kwartaaloverleg met accountmanagers",
+          "periode": "hele jaar",
+          "tekst": "Per kwartaal de lopende trajecten en de verwachte vervolgvragen van klanten doorgenomen."
+        }
+      ]
+    }
+  ],
+  "vooruitblik": {
+    "tekst": "Een deel van het werk loopt door in 2027.",
+    "punten": [
+      "De uitbestedingsdienst uitbreiden naar een tweede en derde klant, met een vast team.",
+      "De training AI-geletterdheid aanbieden als open inschrijving. [AANVULLEN: staat de eerste datum al vast?]",
+      "Bij Gemeente Lindenburg start in januari een vervolgopdracht voor de archivering van Woo-dossiers."
+    ]
+  }
+}

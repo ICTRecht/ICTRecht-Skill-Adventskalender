@@ -17,9 +17,9 @@ Van 1 tot en met 24 december verschijnt hier iedere dag een skill voor Claude en
 | 7 | [Grinch Code](dag-07/) | Een chagrijnige, sarcastische programmeermaat die moppert, sneert en je code roast, maar het werk gewoon goed doet |
 | 8 | [Na-aap-detector](dag-08/) | Legt twee teksten of beelden naast elkaar, meet wat overeenkomt en toetst dat aan het auteursrecht na het Mio-arrest, met een risico-inschatting en een kerstoordeel |
 | 9 | [Sneeuwbol](dag-09/) | Een geanimeerde sneeuwbol die bij elke schud een juridisch dilemma onthult over de AVG, AI Act, NIS2, auteursrecht of ICT-contracten, met antwoord en bron |
-| 10 | *nog dicht* | |
-| 11 | *nog dicht* | |
-| 12 | *nog dicht* | |
+| 10 | [Jaarrapportage](dag-10/) | Een kort, zakelijk jaarverslag (Word, maximaal vijf pagina's) van wat je dit jaar deed, voor wie en met welk resultaat, op basis van je eigen AI-gesprekken |
+| 11 | [Goede voornemens naar OKR](dag-11/) | Zet één goed voornemen voor je werk in een paar klikvragen om in een OKR met projectcanvas, als Word-document van één pagina |
+| 12 | [AI-geletterdheid](dag-12/) | Helpt je organisatie artikel 4 van de AI-verordening in te richten: een AI-geletterdheidsplan, een curriculum per rol en niveau en een visuele roadmap |
 | 13 | *nog dicht* | |
 | 14 | *nog dicht* | |
 | 15 | *nog dicht* | |
