@@ -20,7 +20,7 @@ Van 1 tot en met 24 december verschijnt hier iedere dag een skill voor Claude en
 | 10 | [Jaarrapportage](dag-10/) | Een kort, zakelijk jaarverslag (Word, maximaal vijf pagina's) van wat je dit jaar deed, voor wie en met welk resultaat, op basis van je eigen AI-gesprekken |
 | 11 | [Goede voornemens naar OKR](dag-11/) | Zet één goed voornemen voor je werk in een paar klikvragen om in een OKR met projectcanvas, als Word-document van één pagina |
 | 12 | [AI-geletterdheid](dag-12/) | Helpt je organisatie artikel 4 van de AI-verordening in te richten: een AI-geletterdheidsplan, een curriculum per rol en niveau en een visuele roadmap |
-| 13 | *nog dicht* | |
+| 13 | [Silent Right](dag-13/) | Is dit kerstlied al vrij? Rekent per componist, tekstschrijver, vertaler en opname exact uit wanneer het auteursrecht verloopt, met een kerstboom vol cadeautjes en een aftelklok |
 | 14 | *nog dicht* | |
 | 15 | *nog dicht* | |
 | 16 | *nog dicht* | |

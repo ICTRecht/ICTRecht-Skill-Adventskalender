@@ -1,0 +1,4 @@
+interface:
+  display_name: "Silent Right"
+  short_description: "Checkt of een kerstlied al auteursrechtvrij is"
+  default_prompt: "Gebruik $silent-right: is Stille Nacht al vrij? We willen de Nederlandse tekst op onze kerstkaart zetten."

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silent Right · __TITEL__</title>
+<style>
+  :root {
+    --nacht: #0d1b2e; --nacht2: #16304d; --sneeuw: #f7fbff; --goud: #f5c84c; --rood: #c8323c;
+    --groen: #1f7a4d; --dennen: #145c3a; --ijs: #bfe3ff; --tekst: #f1f5fb; --zacht: #a9bdd6;
+    --kaart: #fffaf0; --inkt: #22303f;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    color: var(--tekst); min-height: 100vh;
+    background: radial-gradient(ellipse at 50% -10%, #2b4f7a 0%, var(--nacht2) 35%, var(--nacht) 75%);
+    overflow-x: hidden;
+  }
+  #sneeuw { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  main { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 24px 18px 60px; }
+  header { text-align: center; }
+  .boventitel { letter-spacing: .25em; text-transform: uppercase; font-size: 12px; color: var(--ijs); opacity: .85; }
+  h1 { margin: 6px 0 2px; font-size: clamp(26px, 4.4vw, 44px); font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+  .sub { color: var(--zacht); font-size: 14px; }
+  .knoppen { position: absolute; top: 16px; right: 18px; display: flex; gap: 8px; }
+  .knop { background: rgba(255,255,255,.08); color: var(--tekst); border: 1px solid rgba(255,255,255,.2);
+          border-radius: 999px; padding: 7px 14px; font-size: 14px; cursor: pointer; }
+  .knop:hover, .knop:focus-visible { background: rgba(255,255,255,.18); outline: none; }
+  .knop.goud { background: var(--goud); color: #3b2a00; border-color: var(--goud); font-weight: 600; }
+
+  nav.liedjes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0 4px; }
+  nav.liedjes button { border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06);
+                       color: var(--tekst); padding: 6px 12px; cursor: pointer; font-size: 14px; }
+  nav.liedjes button[aria-pressed="true"] { background: var(--sneeuw); color: var(--inkt); font-weight: 600; }
+
+  .oordeel { margin: 20px auto 6px; max-width: 760px; text-align: center; background: rgba(255,255,255,.07);
+             border: 1px solid rgba(255,255,255,.16); border-radius: 18px; padding: 16px 20px; backdrop-filter: blur(3px); }
+  .oordeel .groot { font-size: clamp(20px, 3vw, 28px); font-weight: 700; font-family: Georgia, serif; }
+  .oordeel .emoji { font-size: 40px; display: block; line-height: 1.1; }
+  .aftellen { display: flex; justify-content: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .aftellen div { background: rgba(0,0,0,.25); border-radius: 10px; padding: 6px 10px; min-width: 70px; }
+  .aftellen b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; color: var(--goud); }
+  .aftellen span { font-size: 11px; color: var(--zacht); text-transform: uppercase; letter-spacing: .08em; }
+  .bonus { margin-top: 10px; font-size: 14px; color: var(--ijs); }
+  .thermo { display: flex; align-items: center; gap: 10px; justify-content: center; margin: 12px auto 0; font-size: 14px; max-width: 560px; }
+  .thermo .buis { position: relative; flex: 0 0 160px; height: 14px; border-radius: 7px; background: rgba(255,255,255,.18); border: 2px solid #fff; overflow: hidden; }
+  .thermo .kwik { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #7fd1ff, #f5c84c, #c8323c); transition: width 1s; }
+  .thermo .bol { width: 20px; height: 20px; border-radius: 50%; background: #c8323c; border: 2px solid #fff; margin-right: -14px; z-index: 1; flex: none; }
+  .thermo b { font-variant-numeric: tabular-nums; }
+  .stapelsectie { max-width: 760px; margin: 26px auto 0; }
+  .stapelsectie h2 { font-family: Georgia, serif; font-size: 22px; margin: 0 0 4px; }
+  .stapelsectie p.sub { margin: 0 0 12px; font-size: 14px; color: var(--ijs); }
+  .stapel { display: flex; flex-direction: column-reverse; gap: 6px; }
+  .laag { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 10px;
+    background: rgba(255,255,255,.08); border-left: 8px solid #8899aa; transition: background .5s, border-color .5s; }
+  .laag.dicht { border-color: #c8323c; background: rgba(200,50,60,.16); }
+  .laag.open { border-color: #39d98a; background: rgba(57,217,138,.14); }
+  .laag.twijfel { border-color: #ffae3b; background: rgba(255,174,59,.15); }
+  .laag.leeg { opacity: .55; border-left-style: dashed; background: transparent; outline: 1px dashed rgba(255,255,255,.25); }
+  .laag .ico { font-size: 22px; text-align: center; }
+  .laag b { display: block; font-size: 15px; } .laag small { font-size: 12.5px; color: var(--ijs); }
+  .laag .eind { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 14px; text-align: right; white-space: nowrap; }
+  .juridisch td .stip { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  .slinger { fill: none; stroke-width: 3; stroke-linecap: round; }
+
+  /* ---------- scène ---------- */
+  .scene { position: relative; margin: 10px auto 0; max-width: 900px; }
+  .boom { display: block; margin: 0 auto; width: min(300px, 60vw); height: auto; }
+  .ster { transition: filter .6s, fill .6s; fill: #6b6b55; }
+  .ster.aan { fill: var(--goud); filter: drop-shadow(0 0 12px #ffe28a) drop-shadow(0 0 28px #ffd04a); }
+  .lampje { transition: fill .4s; }
+  .cadeaus { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-top: -26px; padding: 0 6px; }
+
+  .cadeau { position: relative; width: 132px; height: 150px; border: 0; background: none; padding: 0; cursor: pointer;
+            color: inherit; font: inherit; }
+  .cadeau:focus-visible { outline: 3px dashed var(--goud); outline-offset: 6px; border-radius: 8px; }
+  .doos, .deksel { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 4px; }
+  .doos { bottom: 0; width: 112px; height: 84px; background: var(--kleur); box-shadow: inset 0 -10px 0 rgba(0,0,0,.18), 0 10px 18px rgba(0,0,0,.35); }
+  .doos::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 16px; transform: translateX(-50%); background: var(--lint); }
+  .deksel { bottom: 80px; width: 124px; height: 26px; background: var(--kleur); filter: brightness(1.12);
+            box-shadow: 0 3px 0 rgba(0,0,0,.2); transition: transform .7s cubic-bezier(.2,1.6,.4,1), opacity .7s; z-index: 2; }
+  .deksel::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 18px; transform: translateX(-50%); background: var(--lint); }
+  .strik { position: absolute; bottom: 102px; left: 50%; transform: translateX(-50%); width: 64px; height: 30px; z-index: 3;
+           transition: transform .7s cubic-bezier(.2,1.6,.4,1), opacity .7s; }
+  .strik::before, .strik::after { content: ""; position: absolute; top: 2px; width: 28px; height: 24px; border: 6px solid var(--lint); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; }
+  .strik::before { left: 0; transform: rotate(-18deg); }
+  .strik::after { right: 0; transform: rotate(18deg); }
+  .dubbel .strik { filter: drop-shadow(0 0 0 var(--lint)); transform: translateX(-50%) scale(1.25); }
+  .slot { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); font-size: 24px; z-index: 4; opacity: 0; transition: opacity .3s; }
+  .kaartje { position: absolute; bottom: -54px; left: 50%; transform: translateX(-50%) rotate(-2deg); width: 150px;
+             background: var(--kaart); color: var(--inkt); border-radius: 6px; padding: 6px 8px; font-size: 12px; line-height: 1.3;
+             box-shadow: 0 4px 10px rgba(0,0,0,.35); text-align: center; }
+  .kaartje b { display: block; font-size: 13px; }
+  .kaartje .tijd { color: #5b6b7b; }
+  .inhoud { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%) scale(.2); font-size: 46px; opacity: 0;
+            transition: transform .6s cubic-bezier(.2,1.8,.4,1) .15s, opacity .4s .15s; z-index: 1; }
+  .cadeau.open .deksel { transform: translateX(-120%) translateY(-50px) rotate(-28deg); opacity: .0; }
+  .cadeau.open .strik { transform: translateX(10%) translateY(-60px) rotate(30deg); opacity: 0; }
+  .cadeau.open .inhoud { transform: translateX(-50%) translateY(-58px) scale(1); opacity: 1; }
+  .cadeau.dicht.geprobeerd .slot { opacity: 1; }
+  .cadeau.schud { animation: schud .6s; }
+  @keyframes schud { 0%,100% { transform: rotate(0) } 20% { transform: rotate(-7deg) } 40% { transform: rotate(6deg) } 60% { transform: rotate(-4deg) } 80% { transform: rotate(3deg) } }
+  .cadeau.gekozen .kaartje { outline: 3px solid var(--goud); }
+  .cadeaus-ruimte { height: 70px; }
+
+  /* ---------- detailkaart ---------- */
+  .detail { max-width: 720px; margin: 8px auto 0; background: var(--kaart); color: var(--inkt); border-radius: 16px; padding: 16px 20px;
+            box-shadow: 0 12px 30px rgba(0,0,0,.35); position: relative; }
+  .detail h3 { margin: 0 0 4px; font-family: Georgia, serif; font-size: 20px; }
+  .detail .label { font-weight: 700; margin: 4px 0 8px; }
+  .detail .uitleg { font-size: 14px; color: #3a4857; }
+  .detail .artikel { display: inline-block; font-size: 12px; background: #eef3f8; border-radius: 999px; padding: 2px 10px; margin-top: 8px; }
+  .detail .aftellen div { background: #f1f4f8; }
+  .detail .aftellen b { color: var(--rood); }
+  .detail .aftellen span { color: #607080; }
+  .detail a.ics { display: inline-block; margin-top: 10px; font-size: 14px; color: var(--groen); font-weight: 600; }
+  .hint { text-align: center; color: var(--zacht); font-size: 14px; margin-top: 6px; }
+
+  /* ---------- tijdmachine ---------- */
+  .tijdmachine { max-width: 760px; margin: 28px auto 0; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16);
+                 border-radius: 18px; padding: 14px 20px; }
+  .tijdmachine h2 { margin: 0 0 4px; font-size: 18px; font-family: Georgia, serif; }
+  .tijdmachine .rij { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .tijdmachine input[type=range] { flex: 1; min-width: 200px; accent-color: var(--goud); }
+  .jaar { font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--goud); min-width: 96px; text-align: center; }
+  .sleebaan { position: relative; height: 30px; margin-right: 260px; }
+  .slee { position: absolute; left: 0; bottom: 0; font-size: 26px; transform: translateX(-50%) scaleX(-1); transition: left .15s linear; }
+  @media (max-width: 640px) { .sleebaan { margin-right: 0; } }
+  .tijdstatus { color: var(--ijs); font-size: 14px; margin-top: 4px; min-height: 20px; }
+
+  /* ---------- kerstdorp (MS-DOS-stijl) ---------- */
+  .dorpsectie { max-width: 980px; margin: 28px auto 0; }
+  .dorpkop { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .dorpkop h2 { margin: 0; font-size: 20px; font-family: Georgia, serif; }
+  .dorpsub { color: var(--zacht); font-size: 14px; margin: 4px 0 8px; }
+  .legenda { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--tekst); margin-bottom: 8px; }
+  .legenda i { display: inline-block; width: 11px; height: 11px; margin-right: 5px; vertical-align: -1px; }
+  .dorp { position: relative; height: 500px; background: #000; border: 4px double #fff; outline: none; overflow: hidden; touch-action: none; }
+  .dorp:focus { border-color: var(--goud); }
+  .dorpcanvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; cursor: grab; }
+  .dorp::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+                 background: repeating-linear-gradient(rgba(0,0,0,.14) 0 1px, transparent 1px 3px); }
+  .dos { font-family: "Courier New", Courier, monospace; font-weight: 700; }
+  .minikaart { position: absolute; right: 10px; top: 10px; width: 132px; height: 132px; image-rendering: pixelated; cursor: pointer; z-index: 2; border: 2px solid #fff; }
+  .hud { position: absolute; left: 10px; top: 10px; max-width: calc(100% - 170px); z-index: 2; font-size: 11px; line-height: 1.5;
+         background: #0000a8; color: #fff; padding: 3px 8px; border: 2px solid #fff; pointer-events: none; }
+  .hud b { color: #ffff55; }
+  .stuur { position: absolute; right: 12px; bottom: 12px; display: grid; grid-template-columns: repeat(3, 46px); gap: 6px; z-index: 2; }
+  .stuur button { width: 46px; height: 46px; border: 2px solid #fff; background: #0000a8; color: #fff; font: 700 18px "Courier New", monospace; cursor: pointer; touch-action: none; }
+  .stuur button:active { background: #00aaaa; }
+  .huisinfo { margin-top: 10px; background: #0000a8; color: #fff; border: 4px double #fff; padding: 10px 14px; min-height: 70px; font-size: 14px; line-height: 1.5; }
+  .huisinfo h3 { margin: 0 0 6px; font-size: 15px; color: #ffff55; text-transform: uppercase; letter-spacing: .04em; }
+  .huisinfo .chip { display: inline-block; padding: 0 8px; color: #000; background: var(--licht, #aaa); margin-left: 8px; }
+  .huisinfo .art { display: inline-block; margin-top: 6px; color: #55ffff; }
+  .plattegrond { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .plattegrond button { text-align: left; background: #0000a8; color: #fff; border: 2px solid #fff; border-left: 10px solid var(--licht);
+                        padding: 10px 12px; cursor: pointer; font: 700 14px "Courier New", monospace; }
+  .plattegrond button span { font-size: 22px; margin-right: 6px; }
+  .plattegrond button small { display: block; color: #55ffff; margin-top: 3px; }
+  @media (max-width: 600px) { .dorp { height: 420px; } .hud { display: none; } .minikaart { width: 96px; height: 96px; } }
+
+  /* ---------- juridisch ---------- */
+  details.juridisch { max-width: 860px; margin: 24px auto 0; background: #fbfcfe; color: var(--inkt); border-radius: 14px; padding: 4px 18px; }
+  details.juridisch summary { cursor: pointer; padding: 12px 0; font-weight: 700; font-size: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 12px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 6px; border-bottom: 1px solid #e3e9ef; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #5b6b7b; }
+  .juridisch p, .juridisch li { font-size: 14px; line-height: 1.5; }
+  .juridisch h4 { margin: 14px 0 4px; }
+  footer { text-align: center; color: var(--zacht); font-size: 12px; margin-top: 26px; line-height: 1.6; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    body { background: #fff; color: #000; } #sneeuw, .knoppen, .tijdmachine, .scene, nav.liedjes, .dorpsectie { display: none; }
+    details.juridisch { display: block; } .oordeel { color: #000; border-color: #ccc; }
+  }
+</style>
+</head>
+<body>
+<canvas id="sneeuw" aria-hidden="true"></canvas>
+<main>
+  <div class="knoppen">
+    <button class="knop" id="geluid" aria-pressed="true" title="Geluid aan/uit">🔔 Geluid</button>
+  </div>
+  <header>
+    <div class="boventitel">Silent Right · Is dit kerstlied al vrij?</div>
+    <h1 id="titel"></h1>
+    <div class="sub" id="sub"></div>
+  </header>
+  <nav class="liedjes" id="liedjes" aria-label="Kies een lied"></nav>
+
+  <section class="oordeel" id="oordeel" aria-live="polite"></section>
+
+  <section class="scene" aria-label="Cadeautjes onder de boom">
+    <svg class="boom" viewBox="0 0 300 300" role="img" aria-label="Kerstboom">
+      <polygon id="ster" class="ster" points="150,8 158,30 182,30 163,44 170,67 150,53 130,67 137,44 118,30 142,30"/>
+      <polygon points="150,48 205,120 180,120 232,190 200,190 258,262 42,262 100,190 68,190 120,120 95,120" fill="#1b6e45"/>
+      <polygon points="150,48 205,120 180,120 232,190 200,190 258,262 150,262" fill="#145c3a"/>
+      <rect x="135" y="262" width="30" height="32" fill="#6b4226"/>
+      <g id="lampjes"></g>
+    </svg>
+    <div class="cadeaus" id="cadeaus"></div>
+    <div class="cadeaus-ruimte"></div>
+    <p class="hint" id="hint">Klik op een cadeautje om het uit te pakken.</p>
+    <div style="text-align:center;margin-top:6px"><button class="knop goud" id="allesUitpakken">🎁 Alles uitpakken</button></div>
+    <div class="detail" id="detail" hidden></div>
+  </section>
+
+  <section class="tijdmachine" aria-label="Tijdmachine">
+    <h2>🕰️ Tijdmachine</h2>
+    <div class="sleebaan" aria-hidden="true"><span class="slee" id="slee">🛷</span></div>
+    <div class="rij">
+      <input type="range" id="schuif" aria-label="Kies een jaar">
+      <div class="jaar" id="jaar"></div>
+      <button class="knop" id="speel">▶ Spoel vooruit</button>
+    </div>
+    <div class="tijdstatus" id="tijdstatus"></div>
+  </section>
+
+  <section class="stapelsectie" aria-label="Rechtenstapel">
+    <h2>🎁 Rechtenstapel</h2>
+    <p class="sub" id="stapelsub">Op één lied stapelen zich meerdere rechten, elk met een eigen einddatum. Pas als alles open is, is jouw versie helemaal vrij.</p>
+    <div class="stapel" id="stapel"></div>
+  </section>
+
+  <section class="dorpsectie" aria-label="Kerstdorp">
+    <div class="dorpkop">
+      <h2>🏘️ Kerstdorp: waar mag je het zomaar draaien?</h2>
+      <button class="knop" id="weergave" aria-pressed="false">📋 Lijstweergave</button>
+    </div>
+    <p class="dorpsub" id="dorpsub"></p>
+    <div class="legenda"><span><i style="background:#39d98a"></i>mag zomaar</span><span><i style="background:#ffae3b"></i>mag met licentie of vergoeding</span><span><i style="background:#ff4d5a"></i>alleen met toestemming van de rechthebbenden</span></div>
+    <div class="dorp" id="dorp" tabindex="0" aria-label="Kerstdorp in 3D. Klik erin en loop met de pijltjestoetsen of WASD.">
+      <canvas class="minikaart" id="minikaart" width="92" height="92" title="Klik op een gebouw om erheen te gaan"></canvas>
+      <div class="hud dos"><b>KERSTDORP.EXE</b> · klik hier en loop met <b>PIJLTJES</b>/<b>WASD</b> · <b>Q/E</b> opzij · <b>SHIFT</b> rennen · <b>SLEEP</b> om te kijken · klik op de <b>KAART</b> om te reizen</div>
+      <div class="stuur" aria-label="Lopen">
+        <span></span><button data-k="vooruit" aria-label="Vooruit">▲</button><span></span>
+        <button data-k="links" aria-label="Draai links">◀</button><button data-k="achteruit" aria-label="Achteruit">▼</button><button data-k="rechts" aria-label="Draai rechts">▶</button>
+      </div>
+    </div>
+    <div class="plattegrond" id="plattegrond" hidden></div>
+    <div class="huisinfo dos" id="huisinfo" aria-live="polite"><h3>C:\KERSTDORP&gt; welkom</h3>Loop het dorp door. Elk gebouw is een plek waar je het lied zou willen gebruiken: het licht in de ramen en de lantaarn bij de deur laten zien of dat zomaar mag. Loop ook het rode huis in en kijk op de laptop, en snuffel in de platenzaak voor de opname. Schuif met de tijdmachine en zie de lichtjes veranderen.</div>
+  </section>
+
+  <details class="juridisch" id="juridisch">
+    <summary>⚖️ Juridisch bekeken</summary>
+    <div id="juridischInhoud"></div>
+  </details>
+
+  <footer>
+    Gemaakt met de skill <i>Silent Right</i> · Nederlands recht (Auteurswet, Wet op de naburige rechten) ·
+    peildatum <span id="peil"></span><br>
+    Een hulpmiddel, geen advies: makers en sterfjaren komen uit openbare bronnen. Check bij twijfel de credits en de rechthebbende.
+  </footer>
+</main>
+
+<script>/*__THREE__*/</script>
+<script>/*__KERSTDORP__*/</script>
+<script>
+const LIEDEREN = __DATA__;
+const KLEUREN = [["#c8323c","#f5c84c"],["#1f7a4d","#f7fbff"],["#2c5aa0","#f5c84c"],["#7a3fa0","#ffd6e8"],["#d98b1f","#8a1c24"],["#0f6f7a","#ffeaa7"]];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let huidig = 0, geluidAan = true, ctx = null, afteltimer = null, speelTimer = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = n => n.toLocaleString("nl-NL");
+
+/* ---------------- geluid: belletjes (eigen synth, geen samples) ---------------- */
+function audio() { if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } return ctx; }
+function bel(freq, t0, duur = 1.2, vol = .18) {
+  const a = audio(); if (!a || !geluidAan) return;
+  const o = a.createOscillator(), o2 = a.createOscillator(), g = a.createGain();
+  o.type = "sine"; o2.type = "sine"; o.frequency.value = freq; o2.frequency.value = freq * 2.76;
+  const g2 = a.createGain(); g2.gain.value = .25;
+  o.connect(g); o2.connect(g2).connect(g); g.connect(a.destination);
+  const t = a.currentTime + t0;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + duur);
+  o.start(t); o2.start(t); o.stop(t + duur); o2.stop(t + duur);
+}
+function vrijGeluid() { [784, 988, 1175, 1568].forEach((f, i) => bel(f, i * .09)); }
+function dichtGeluid() { bel(220, 0, .35, .2); bel(196, .14, .45, .2); }
+
+/* ---------------- sneeuw ---------------- */
+(function sneeuw() {
+  const c = $("sneeuw"), x = c.getContext("2d"); let vlokken = [];
+  function maat() { c.width = innerWidth; c.height = innerHeight;
+    vlokken = Array.from({length: reduce ? 40 : 140}, () => ({x: Math.random()*c.width, y: Math.random()*c.height, r: Math.random()*2.6+.6, s: Math.random()*.7+.25, w: Math.random()*6.28})); }
+  maat(); addEventListener("resize", maat);
+  function teken() { x.clearRect(0,0,c.width,c.height); x.fillStyle = "rgba(255,255,255,.85)";
+    for (const v of vlokken) { x.beginPath(); x.arc(v.x, v.y, v.r, 0, 6.283); x.fill();
+      if (!reduce) { v.y += v.s; v.w += .01; v.x += Math.sin(v.w) * .35; if (v.y > c.height + 4) { v.y = -4; v.x = Math.random()*c.width; } } }
+    if (!reduce) requestAnimationFrame(teken); }
+  teken();
+})();
+function sneeuwvlokBurst(el) {
+  if (reduce) return;
+  const r = el.getBoundingClientRect();
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement("span"); s.textContent = ["❄","❅","✦","❆"][i%4];
+    Object.assign(s.style, {position:"fixed", left:(r.left + r.width/2)+"px", top:(r.top + 40)+"px", color:"#fff", fontSize:(12+Math.random()*16)+"px",
+      pointerEvents:"none", zIndex:9, transition:"transform 1.1s ease-out, opacity 1.1s"});
+    document.body.appendChild(s);
+    const hoek = Math.random()*6.283, afst = 60 + Math.random()*90;
+    requestAnimationFrame(() => { s.style.transform = `translate(${Math.cos(hoek)*afst}px, ${Math.sin(hoek)*afst - 40}px) rotate(${Math.random()*360}deg)`; s.style.opacity = 0; });
+    setTimeout(() => s.remove(), 1200);
+  }
+}
+
+/* ---------------- helpers ---------------- */
+function aftelBlok(jaar) {
+  const doel = new Date(jaar, 0, 1).getTime(), nu = Date.now(); let ms = Math.max(0, doel - nu);
+  const d = Math.floor(ms / 864e5); ms -= d * 864e5; const u = Math.floor(ms / 36e5); ms -= u * 36e5;
+  const m = Math.floor(ms / 6e4); const s = Math.floor((ms - m * 6e4) / 1000);
+  return `<div><b>${fmt(d)}</b><span>dagen</span></div><div><b>${u}</b><span>uur</span></div><div><b>${m}</b><span>min</span></div><div><b>${s}</b><span>sec</span></div>`;
+}
+function startAftellen() {
+  clearInterval(afteltimer);
+  afteltimer = setInterval(() => document.querySelectorAll("[data-aftel]").forEach(el => el.innerHTML = aftelBlok(+el.dataset.aftel)), 1000);
+}
+function makersTekst(o) {
+  if (o.soort === "opname") return o.jaar ? `uitgebracht in ${o.jaar}` : "jaar onbekend";
+  if (!o.makers || !o.makers.length) return o.status === "vrij" ? "traditioneel" : "maker onbekend";
+  return o.makers.map(m => esc(m.naam) + (m.overleden ? ` †${m.overleden}` : m.overleden_tussen ? ` †${m.overleden_tussen[0]}–${m.overleden_tussen[1]}?` : m.onbekend ? " (?)" : " (leeft)")).join(", ");
+}
+function icsLink(o, lied) {
+  const j = o.vrij_vanaf, nu = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//silent-right//NL","BEGIN:VEVENT",
+    `UID:${j}-${Math.random().toString(36).slice(2)}@silent-right`, `DTSTAMP:${nu}`,
+    `DTSTART;VALUE=DATE:${j}0101`, `DTEND;VALUE=DATE:${j}0102`,
+    `SUMMARY:🎁 ${lied} – ${o.soort_naam.toLowerCase()} vrij`, `DESCRIPTION:${(o.uitleg || "").replace(/[,;]/g, " ")}`,
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  return "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+}
+
+/* ---------------- tekenen ---------------- */
+function lampjes(score) {
+  const g = $("lampjes"); g.innerHTML = "";
+  score = score == null ? 100 : score;
+  // slingers: hoe hoger het kerstgehalte, hoe meer slingers in de boom
+  const slingers = [["M112,112 Q150,132 190,108", "#f5c84c"], ["M88,182 Q150,208 214,178", "#c8323c"], ["M62,250 Q150,276 240,246", "#bfe3ff"]];
+  const aantal = score >= 75 ? 3 : score >= 30 ? 2 : score >= 15 ? 1 : 0;
+  slingers.slice(0, aantal).forEach(([d, kl]) => { const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", d); p.setAttribute("class", "slinger"); p.setAttribute("stroke", kl); g.appendChild(p); });
+  const alle = [[120,105],[175,100],[150,135],[105,165],[200,160],[150,180],[90,225],[130,215],[175,230],[215,220],[150,245],[70,250],[235,250]];
+  const pos = alle.filter((_, i) => i < Math.max(3, Math.round(alle.length * score / 100)));
+  pos.forEach(([x, y], i) => { const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 5); c.setAttribute("class", "lampje");
+    c.setAttribute("fill", ["#f5c84c","#c8323c","#bfe3ff","#ff9ad5"][i % 4]); g.appendChild(c); });
+  if (!reduce) { let t = 0; clearInterval(lampjes.timer);
+    lampjes.timer = setInterval(() => { t++; g.querySelectorAll("circle").forEach((c, i) => c.style.opacity = ((i + t) % 3 === 0) ? .35 : 1); }, 600); }
+}
+
+function toon(index) {
+  huidig = index; const L = LIEDEREN[index];
+  document.querySelectorAll("#liedjes button").forEach((b, i) => b.setAttribute("aria-pressed", i === index));
+  $("titel").textContent = L.lied;
+  $("sub").textContent = (L.jaar ? `uit ${L.jaar} · ` : "") + `${L.onderdelen.length} cadeautje${L.onderdelen.length === 1 ? "" : "s"} onder de boom`;
+  $("peil").textContent = new Date(L.peildatum).toLocaleDateString("nl-NL", {day: "numeric", month: "long", year: "numeric"});
+  $("detail").hidden = true;
+
+  // oordeel
+  const o = L.oordeel; let h = `<span class="emoji">${o.emoji}</span><div class="groot">${esc(o.label)}</div>`;
+  if (o.status === "ingepakt" || o.status === "levend") h += `<div class="aftellen" data-aftel="${o.vrij_vanaf}">${aftelBlok(o.vrij_vanaf)}</div>`;
+  if (o.status === "vrij" && o.vrij_vanaf) h += L.oud_recht
+    ? `<div class="bonus">Al tientallen jaren vrij: naar huidig recht uiterlijk sinds 1 januari ${o.vrij_vanaf}, onder de oude termijn van 50 jaar zelfs al uiterlijk sinds 1 januari ${L.oud_recht.vrij_vanaf}. Zingen, opnemen en bewerken mag, zonder toestemming van de makers.</div>`
+    : `<div class="bonus">Vrij sinds 1 januari ${o.vrij_vanaf}. Zingen, opnemen en bewerken mag, zonder toestemming van de makers.</div>`;
+  if (L.art42 && L.art42.eerder_dan_eu) h += `<div class="bonus">🎅 Bonuscadeautje: via art. 42 Aw misschien al eerder vrij, op 1 januari ${L.art42.vrij_vanaf} (indicatie, zie Juridisch bekeken).</div>`;
+  if (L.marge) h += `<div class="bonus">❓ Sterfjaar niet zeker: vrij ergens tussen 1 januari ${L.marge[0]} en 1 januari ${L.marge[1]}. Reken met ${L.marge[1]} tot je het zeker weet.</div>`;
+  const k = L.kerstgehalte;
+  if (k) h += `<div class="thermo" title="Kerstgehalte: ${esc(k.uitleg)}. Telt niet mee voor het juridische oordeel."><span class="bol"></span><span class="buis"><span class="kwik" style="width:${k.score}%"></span></span><span>${k.emoji} Kerstgehalte <b>${k.score}%</b>: ${esc(k.grap)}</span></div>`;
+  $("oordeel").innerHTML = h;
+  lampjes(k ? k.score : 100);
+
+  // cadeautjes
+  const c = $("cadeaus"); c.innerHTML = "";
+  L.onderdelen.forEach((d, i) => {
+    const [kleur, lint] = KLEUREN[i % KLEUREN.length];
+    const b = document.createElement("button");
+    b.className = "cadeau dicht" + (d.status === "levend" ? " dubbel" : "");
+    b.style.setProperty("--kleur", kleur); b.style.setProperty("--lint", lint);
+    b.setAttribute("aria-label", `${d.soort_naam}${d.titel ? " " + d.titel : ""}: klik om uit te pakken`);
+    b.innerHTML = `<div class="inhoud">${d.status === "vrij" ? "❄️" : ""}</div><div class="doos"></div><div class="deksel"></div><div class="strik"></div>
+      <div class="slot">${d.status === "levend" ? "🔒" : d.status === "onzeker" ? "❓" : "🔐"}</div>
+      <div class="kaartje"><b>${esc(d.soort_naam)}${d.titel ? " · " + esc(d.titel) : ""}</b>${makersTekst(d)}<br><span class="tijd">${d.status === "vrij" ? "❄️ vrij" : d.vrij_vanaf ? (d.status === "levend" ? "op z'n vroegst " : "tot ") + d.vrij_vanaf : "?"}</span></div>`;
+    b.addEventListener("click", () => pakUit(i, true));
+    c.appendChild(b);
+  });
+
+  // tijdmachine
+  const peil = new Date(L.peildatum).getFullYear();
+  const jaren = L.onderdelen.map(d => d.vrij_vanaf).filter(Boolean).concat(L.oordeel.vrij_vanaf || []);
+  const max = Math.max(peil + 10, ...jaren.map(j => j + 3));
+  const s = $("schuif"); s.min = peil; s.max = Math.min(max, peil + 120); s.value = peil; s.step = 1;
+  tijdreis(peil, false);
+
+  // juridisch
+  juridisch(L);
+  zetSter(L.oordeel.status === "vrij");
+  startAftellen();
+}
+
+function zetSter(aan) { $("ster").classList.toggle("aan", aan); }
+
+function pakUit(i, metDetail) {
+  const L = LIEDEREN[huidig], d = L.onderdelen[i], b = $("cadeaus").children[i];
+  document.querySelectorAll(".cadeau").forEach(x => x.classList.remove("gekozen")); b.classList.add("gekozen");
+  if (d.status === "vrij") {
+    if (!b.classList.contains("open")) { b.classList.add("open"); b.classList.remove("dicht"); sneeuwvlokBurst(b); vrijGeluid(); }
+  } else {
+    b.classList.add("geprobeerd"); b.classList.remove("schud"); void b.offsetWidth; b.classList.add("schud"); dichtGeluid();
+  }
+  if (metDetail) detail(d, L);
+  const allesOpen = L.onderdelen.every((x, j) => !x.telt_mee || $("cadeaus").children[j].classList.contains("open"));
+  if (L.oordeel.status === "vrij" && allesOpen) zetSter(true);
+}
+
+function detail(d, L) {
+  const el = $("detail"); el.hidden = false;
+  let h = `<h3>${d.emoji} ${esc(d.soort_naam)}${d.titel ? " · " + esc(d.titel) : ""}</h3>
+    <div>${makersTekst(d)}</div><div class="label">${esc(d.label)}</div><div class="uitleg">${esc(d.uitleg)}</div>`;
+  if ((d.status === "ingepakt" || d.status === "levend") && d.vrij_vanaf)
+    h += `<div class="aftellen" data-aftel="${d.vrij_vanaf}">${aftelBlok(d.vrij_vanaf)}</div>`;
+  if (d.status === "ingepakt" && d.vrij_vanaf)
+    h += `<a class="ics" download="vrijdag-${d.vrij_vanaf}.ics" href="${icsLink(d, L.lied)}">📅 Zet de uitpakdag in je agenda</a><br>`;
+  if (d.notitie) h += `<div class="uitleg" style="margin-top:6px">📝 ${esc(d.notitie)}</div>`;
+  h += `<span class="artikel">${esc(d.artikel || "")}</span>`;
+  el.innerHTML = h;
+}
+
+function tijdreis(jaar, geluid = true) {
+  const L = LIEDEREN[huidig]; $("jaar").textContent = jaar;
+  const peil = new Date(L.peildatum).getFullYear();
+  let nieuwOpen = false;
+  L.onderdelen.forEach((d, i) => {
+    const b = $("cadeaus").children[i]; if (!b) return;
+    const vrijDan = d.status === "vrij" || ((d.status === "ingepakt" || d.status === "onzeker") && d.vrij_vanaf && jaar >= d.vrij_vanaf);
+    if (jaar === peil && d.status !== "vrij") { b.classList.remove("open"); b.classList.add("dicht"); return; }
+    if (vrijDan && jaar > peil && !b.classList.contains("open")) { b.classList.add("open"); b.classList.remove("dicht"); b.querySelector(".inhoud").textContent = "❄️"; sneeuwvlokBurst(b); nieuwOpen = true; }
+    if (!vrijDan && b.classList.contains("open") && d.status !== "vrij") { b.classList.remove("open"); b.classList.add("dicht"); }
+  });
+  if (nieuwOpen && geluid) vrijGeluid();
+  const o = L.oordeel;
+  const liedVrij = o.status === "vrij" || ((o.status === "ingepakt" || o.status === "onzeker") && o.vrij_vanaf && jaar >= o.vrij_vanaf);
+  zetSter(liedVrij);
+  if (typeof kleurDorp === "function") kleurDorp(L, jaar);
+  tekenStapel(L, jaar);
+  let t;
+  if (jaar === peil) t = o.status === "vrij" ? "Vandaag: het lied is vrij. ❄️" : "Vandaag. Schuif of spoel vooruit om te zien wanneer de cadeautjes opengaan.";
+  else if (o.status === "levend") t = `In ${jaar}: hangt af van wanneer de makers overlijden. Vroegst denkbaar: 1 januari ${o.vrij_vanaf}.`;
+  else if (liedVrij) t = `Op 1 januari ${jaar} is het lied vrij. ⭐ De ster brandt!`;
+  else if (o.status === "onzeker" && !o.vrij_vanaf) t = `In ${jaar}: maker of sterfjaar onbekend, dus ook de tijdmachine weet het niet.`;
+  else if (L.marge && jaar >= L.marge[0]) t = `In ${jaar}: misschien al vrij, maar dat staat pas vast op 1 januari ${o.vrij_vanaf}.`;
+  else t = `Op 1 januari ${jaar} nog ingepakt. Nog ${o.vrij_vanaf - jaar} jaar te gaan.`;
+  if (!liedVrij && L.art42 && L.art42.eerder_dan_eu && jaar >= L.art42.vrij_vanaf) t += ` 🎅 Maar via art. 42 Aw mogelijk al vrij sinds ${L.art42.vrij_vanaf} (indicatie).`;
+  $("tijdstatus").textContent = t;
+  const sch = $("schuif"); $("slee").style.left = (100 * (jaar - sch.min) / Math.max(1, sch.max - sch.min)) + "%";
+}
+
+function juridisch(L) {
+  let h = `<table><thead><tr><th>Onderdeel</th><th>Makers</th><th>Vrij vanaf</th><th>Grondslag</th><th>Toelichting</th></tr></thead><tbody>`;
+  for (const d of L.onderdelen) h += `<tr><td>${esc(d.soort_naam)}${d.titel ? "<br><small>" + esc(d.titel) + "</small>" : ""}</td><td>${makersTekst(d)}</td>
+    <td>${d.vrij_vanaf ? (d.status === "levend" ? "≥ " : "") + "1-1-" + d.vrij_vanaf : "–"}</td><td>${esc(d.artikel)}</td><td>${esc(d.uitleg)}</td></tr>`;
+  h += `</tbody></table>`;
+  if (L.wat_mag_wel) {
+    h += `<h4>Wat mag wél? (stand op de peildatum)</h4><table><thead><tr><th>Handeling</th><th>Mag het?</th><th>Welk recht speelt</th><th>Licentie of toestemming</th><th>Grondslag</th></tr></thead><tbody>`;
+    for (const w of L.wat_mag_wel) h += `<tr><td>${esc(w.handeling)}</td><td><span class="stip" style="background:${KLEUR[w.kleur]}"></span>${esc(w.kort)}</td><td>${esc(w.recht)}</td><td>${esc(w.licentie)}</td><td>${esc(w.art)}</td></tr>`;
+    h += `</tbody></table>`;
+  }
+  if (L.lastige_gevallen && L.lastige_gevallen.length) h += `<h4>Lastige gevallen</h4><ul>${L.lastige_gevallen.map(p => `<li>${esc(p)}</li>`).join("")}</ul>`;
+  if (L.oud_recht) h += `<h4>Al eerder vrij (oude termijn, art. 51 Aw)</h4><p>${esc(L.oud_recht.uitleg)}</p>`;
+  if (L.art40a) h += `<h4>Muziek met woorden (art. 40a Aw)</h4><p>${esc(L.art40a.uitleg)}</p>`;
+  if (L.art42) h += `<h4>Land van oorsprong (art. 42 Aw)</h4><p>${esc(L.art42.uitleg)}</p>`;
+  if (L.waarschuwingen && L.waarschuwingen.length) h += `<h4>Let op</h4><ul>${L.waarschuwingen.map(w => `<li>${esc(w)}</li>`).join("")}</ul>`;
+  h += `<h4>De rekenregel</h4><p>Auteursrecht vervalt 70 jaar na de dood van de maker, gerekend vanaf 1 januari van het jaar na het sterfjaar
+    (art. 37 lid 1 Aw). Bij meerdere makers telt de langstlevende (art. 37 lid 2 en art. 40a Aw). Vertalingen en arrangementen zijn
+    zelfstandige werken met een eigen termijn (art. 10 lid 2 Aw). Opnames hebben eigen naburige rechten, 70 jaar na eerste uitbreng
+    (art. 12 WNR). Zingen in familie- of vriendenkring zonder entreegeld is geen openbaarmaking (art. 12 lid 4 Aw); een bedrijfsborrel valt daar
+    meestal niet onder.</p>`;
+  if (L.bronnen && L.bronnen.length) h += `<h4>Bronnen voor makers en sterfjaren</h4><ul>${L.bronnen.map(b => /^https?:\/\//.test(b) ? `<li><a href="${esc(b)}" target="_blank" rel="noopener">${esc(b)}</a></li>` : `<li>${esc(b)}</li>`).join("")}</ul>`;
+  $("juridischInhoud").innerHTML = h;
+}
+
+/* ---------------- bediening ---------------- */
+$("schuif").addEventListener("input", e => { stopSpelen(); tijdreis(+e.target.value); });
+$("allesUitpakken").addEventListener("click", () => {
+  const n = LIEDEREN[huidig].onderdelen.length;
+  for (let i = 0; i < n; i++) setTimeout(() => pakUit(i, i === n - 1), reduce ? 0 : i * 420);
+});
+function stopSpelen() { clearInterval(speelTimer); speelTimer = null; $("speel").textContent = "▶ Spoel vooruit"; }
+$("speel").addEventListener("click", () => {
+  if (speelTimer) return stopSpelen();
+  const s = $("schuif"); if (+s.value >= +s.max) s.value = s.min;
+  $("speel").textContent = "⏸ Pauze";
+  speelTimer = setInterval(() => { if (+s.value >= +s.max) return stopSpelen(); s.value = +s.value + 1; tijdreis(+s.value); }, reduce ? 60 : 140);
+});
+$("geluid").addEventListener("click", e => { geluidAan = !geluidAan; e.currentTarget.setAttribute("aria-pressed", geluidAan);
+  e.currentTarget.textContent = geluidAan ? "🔔 Geluid" : "🔕 Stil"; });
+
+const nav = $("liedjes");
+if (LIEDEREN.length > 1) LIEDEREN.forEach((L, i) => { const b = document.createElement("button");
+  b.textContent = `${L.oordeel.emoji} ${L.lied}`; b.addEventListener("click", () => toon(i)); nav.appendChild(b); });
+
+/* ---------------- rechtenstapel ---------------- */
+const LAAGICO = {compositie: "🎼", tekst: "✍️", vertaling: "🌍", arrangement: "🎚️", artiest: "🎤", producent: "💿"};
+function tekenStapel(L, jaar) {
+  if (!L.rechtenstapel) return;
+  let dicht = 0;
+  $("stapel").innerHTML = L.rechtenstapel.map(l => {
+    if (!l.aanwezig) return `<div class="laag leeg"><span class="ico">${LAAGICO[l.laag]}</span><div><b>${esc(l.naam)}</b><small>${esc(l.uitleg)}</small></div><span class="eind">–</span></div>`;
+    const open = l.status === "vrij" || (l.vrij_vanaf && jaar >= l.vrij_vanaf && l.status !== "levend");
+    const twijfel = !open && l.marge && jaar >= l.marge[0];
+    if (!open) dicht++;
+    const eind = l.marge ? `${l.marge[0]}–${l.marge[1]}` : l.vrij_vanaf ? (l.status === "levend" ? "≥ " : "") + l.vrij_vanaf : (l.status === "vrij" ? "vrij" : "?");
+    return `<div class="laag ${open ? "open" : twijfel ? "twijfel" : "dicht"}"><span class="ico">${open ? "❄️" : twijfel ? "❓" : LAAGICO[l.laag]}</span>
+      <div><b>${esc(l.naam)}${l.titel ? " · " + esc(l.titel) : ""}</b><small>${esc(l.wie)} · ${esc(l.wat)} · ${esc(l.artikel)}</small></div>
+      <span class="eind">${open ? "open" : l.marge ? `❓ vrij tussen ${l.marge[0]} en ${l.marge[1]}` : "🔒 tot 1-1-" + eind}</span></div>`;
+  }).join("");
+  $("stapelsub").textContent = dicht
+    ? `In ${jaar} zitten er nog ${dicht} ${dicht === 1 ? "laag" : "lagen"} op slot. Pas als alles open is, is deze versie helemaal vrij.`
+    : `In ${jaar} is de hele stapel open: deze versie is helemaal vrij. ❄️`;
+}
+
+/* ---------------- kerstdorp ---------------- */
+const KLEUR = {groen: "#39d98a", oranje: "#ffae3b", rood: "#ff4d5a"};
+const DORPPLEK = {thuis: ["🏠", "Thuis"], laptop: ["💻", "Laptop"], kerk: ["⛪", "Kerk"], school: ["🏫", "School"],
+  kantoor: ["🏢", "Kerstborrel"], winkel: ["🛍️", "Winkel+markt"], concert: ["🎻", "Concert"], video: ["🎬", "Bedrijfsvideo"],
+  kaart: ["💌", "Drukkerij"], platen: ["💿", "Platenzaak"]};
+// dezelfde lijst als de tabel "Wat mag wél" (komt uit het script), zodat dorp en rapport hetzelfde zeggen
+function situaties(L, s) {
+  return (L.matrix_varianten[s.sleutel] || L.wat_mag_wel).map(w => ({...w, emoji: DORPPLEK[w.id][0], label: DORPPLEK[w.id][1], naam: w.handeling}));
+}
+function dorpStand(L, jaar) {
+  const o = L.oordeel;
+  const vrijIn = d => d.status === "vrij" || ((d.status === "ingepakt" || d.status === "onzeker") && d.vrij_vanaf && jaar >= d.vrij_vanaf);
+  const opn = L.onderdelen.filter(d => d.soort === "opname");
+  const liedVrij = vrijIn(o), opname = !opn.length ? "geen" : opn.every(vrijIn) ? "vrij" : "beschermd";
+  return {liedVrij, opname, sleutel: `${liedVrij ? "vrij" : "beschermd"}|${opname}`};
+}
+
+let dorp = null, dorpSit = [], gekozenHuis = null;
+function blip(kleur) {
+  const a = audio(); if (!a || !geluidAan) return;
+  const o = a.createOscillator(), g = a.createGain(); o.type = "square";
+  o.frequency.value = kleur === "groen" ? 880 : kleur === "oranje" ? 523 : 262;
+  o.connect(g).connect(a.destination); const t = a.currentTime;
+  g.gain.setValueAtTime(.06, t); g.gain.setValueAtTime(0, t + .09);
+  if (kleur === "groen") o.frequency.setValueAtTime(1175, t + .05);
+  o.start(t); o.stop(t + .1);
+}
+function kleurDorp(L, jaar) {
+  const s = dorpStand(L, jaar); dorpSit = situaties(L, s);
+  const stand = s.liedVrij ? "vrij" : (L.marge && jaar >= L.marge[0]) ? "misschien al vrij, maar dat staat niet vast" : L.oordeel.status === "onzeker" ? "onzeker (maker of sterfjaar onbekend)" : "nog beschermd";
+  $("dorpsub").textContent = `${L.lied} is in ${jaar} ${stand}. Zo staat het ervoor op elke plek in het dorp${!s.liedVrij && L.oordeel.status === "onzeker" ? " (bij twijfel: alsof het nog beschermd is)" : ""}:`;
+  const map = {}; dorpSit.forEach(p => map[p.id] = p);
+  if (dorp) { dorp.zetStatus(map); dorp.zetSter(s.liedVrij); }
+  $("plattegrond").innerHTML = dorpSit.map(p => `<button data-id="${p.id}" style="--licht:${KLEUR[p.kleur]}"><span>${p.emoji}</span>${esc(p.naam)}<small>${esc(p.kort)}</small></button>`).join("");
+  $("plattegrond").querySelectorAll("button").forEach(b => b.addEventListener("click", () => kiesHuis(b.dataset.id)));
+  if (gekozenHuis) kiesHuis(gekozenHuis, true);
+}
+function kiesHuis(id, stil) {
+  const p = dorpSit.find(x => x.id === id); if (!p) return; gekozenHuis = id;
+  const box = $("huisinfo"); box.style.setProperty("--licht", KLEUR[p.kleur]);
+  box.innerHTML = `<h3>${p.emoji} ${esc(p.naam)}<span class="chip">${esc(p.kort)}</span></h3>${esc(p.uitleg)}<br><span class="art">» ${esc(p.art)}</span>`;
+  if (!stil) blip(p.kleur);
+}
+function zetWeergave(lijst) {
+  $("dorp").hidden = lijst; $("plattegrond").hidden = !lijst;
+  $("weergave").setAttribute("aria-pressed", lijst); $("weergave").textContent = lijst ? "🎮 3D-dorp" : "📋 Lijstweergave";
+}
+$("weergave").addEventListener("click", () => zetWeergave($("plattegrond").hidden));
+try { if (window.Kerstdorp) dorp = Kerstdorp.start($("dorp"), {onHotspot: id => kiesHuis(id), minikaart: $("minikaart")}); } catch (e) { dorp = null; }
+if (!dorp) { zetWeergave(true); $("weergave").hidden = true; }
+
+toon(0);
+</script>
+</body>
+</html>
