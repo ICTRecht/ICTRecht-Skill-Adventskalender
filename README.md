@@ -1,8 +1,8 @@
 # ICTRecht Skill-adventskalender 2026
 
-Elke dag een deurtje open, elke dag een nieuwe ICTRecht-skill.
+Elke werkdag een deurtje open, elke werkdag een nieuwe ICTRecht-skill.
 
-Van 1 tot en met 24 december verschijnt hier iedere dag een skill voor Claude en ChatGPT: een klein pakketje instructies dat je AI-assistent leert hoe hij een specifieke taak op de ICTRecht-manier doet. Download het `.skill`-bestand van de dag, voeg het toe aan Claude of ChatGPT en je kunt meteen aan de slag.
+Van 1 tot en met 24 december verschijnt hier iedere werkdag een skill voor Claude en ChatGPT, 18 deurtjes in totaal: een klein pakketje instructies dat je AI-assistent leert hoe hij een specifieke taak op de ICTRecht-manier doet. Download het `.skill`-bestand van de dag, voeg het toe aan Claude of ChatGPT en je kunt meteen aan de slag.
 
 ## De kalender
 
@@ -26,12 +26,6 @@ Van 1 tot en met 24 december verschijnt hier iedere dag een skill voor Claude en
 | 16 | *nog dicht* | |
 | 17 | *nog dicht* | |
 | 18 | *nog dicht* | |
-| 19 | *nog dicht* | |
-| 20 | *nog dicht* | |
-| 21 | *nog dicht* | |
-| 22 | *nog dicht* | |
-| 23 | *nog dicht* | |
-| 24 | *nog dicht* | |
 
 ## Een skill installeren
 
@@ -80,4 +74,4 @@ scripts/
   package-skill.sh               maakt van een skill-map een .skill-bestand
 ```
 
-Iedere dag krijgt zijn eigen map `dag-XX`. Daarin staat altijd de uitgepakte skill (zodat je kunt lezen en aanpassen wat hij doet) én het `.skill`-bestand om direct te uploaden.
+Ieder deurtje krijgt zijn eigen map `dag-XX`. Daarin staat altijd de uitgepakte skill (zodat je kunt lezen en aanpassen wat hij doet) én het `.skill`-bestand om direct te uploaden.
