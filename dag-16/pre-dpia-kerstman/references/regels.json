@@ -1,0 +1,617 @@
+{
+  "_uitleg": "Regels voor de pre-DPIA van een kerstcadeau. Het script past ze toe; zonder code-uitvoering pas je ze zelf toe (zie SKILL.md). Een voorwaarde 'als' is een lijst van mogelijkheden (OF); elke mogelijkheid is een set kenmerken die allemaal moeten kloppen (EN); een lege lijst geldt altijd. De kenmerken staan onder 'kenmerken'. Ernst is kans maal impact; bij twijfel de hogere score. Alles is 'mogelijk': het is een pre-DPIA. Bij criteria met 'delen' wordt {delen} gevuld met de fragmenten van de kenmerken die gelden. Een risico met 'extra_kind' krijgt die zin erbij als het cadeau voor een kind is.",
+  "vragen": {
+    "cadeau": "Welk cadeau stond op het lijstje?",
+    "merkt": {
+      "vraag": "Wat merkt het cadeau van je op?",
+      "meer": true,
+      "opties": {
+        "zegt_doet": "Wat je zegt of doet (microfoon of camera)",
+        "wie_voelt": "Wie je bent of hoe je je voelt (gezicht, vingerafdruk, emotie)",
+        "lichaam_plek": "Je lichaam of waar je bent (hartslag, slaap, GPS)",
+        "niets": "Niets: het speelt alleen vaste liedjes, zinnetjes of lichtjes af"
+      }
+    },
+    "doet": {
+      "vraag": "Wat doet het cadeau ermee?",
+      "meer": true,
+      "opties": {
+        "ai": "Bedenkt zelf antwoorden (AI)",
+        "cloud": "Stuurt het naar een app of de cloud",
+        "online": "Laat je praten met anderen online",
+        "lokaal": "Niets: het blijft op het cadeau zelf"
+      },
+      "onbekend": [
+        "cloud"
+      ]
+    },
+    "voor": {
+      "vraag": "Voor wie is het cadeau?",
+      "opties": {
+        "kind": "Een kind",
+        "volwassene": "Een volwassene",
+        "oma": "Opa of oma"
+      },
+      "onbekend": "kind"
+    },
+    "weet": {
+      "vraag": "Weet de ontvanger wat het cadeau opmerkt?",
+      "opties": {
+        "ja": "Ja, het staat groot op de doos",
+        "lettertjes": "Ergens in de kleine lettertjes",
+        "nee": "Nee, het is een verrassing"
+      },
+      "onbekend": "nee"
+    },
+    "kerstman": {
+      "vraag": "Is de Kerstman klaar na het inpakken?",
+      "opties": {
+        "klaar": "Ja, hij bezorgt het en is weg",
+        "inlog": "Nee, hij houdt de inlog en kan meekijken",
+        "rapport": "Nee, het cadeau vertelt hem of {ontvanger_kort} lief was, en dat gaat naar de Noordpool"
+      },
+      "onbekend": "rapport"
+    },
+    "biometrie": {
+      "uitleg": "Geen vraag aan de gebruiker. Het model kiest op basis van het cadeau wat 'wie je bent of hoe je je voelt' precies is.",
+      "opties": {
+        "gezicht": "herkent een gezicht",
+        "vingerafdruk": "herkent een vingerafdruk",
+        "herkennen": "herkent gezicht of vingerafdruk",
+        "emotie": "leest emotie af",
+        "beide": "herkent en leest emotie af"
+      },
+      "onbekend": "beide"
+    },
+    "lichaam": {
+      "uitleg": "Geen vraag aan de gebruiker. Het model kiest op basis van het cadeau wat 'je lichaam of waar je bent' precies is.",
+      "opties": {
+        "gezondheid": "hartslag, slaap of beweging",
+        "locatie": "waar je bent",
+        "beide": "allebei"
+      },
+      "onbekend": "beide"
+    }
+  },
+  "ontvanger": {
+    "kind": {
+      "lang": "het kind",
+      "kort": "het kind",
+      "Lang": "Het kind"
+    },
+    "volwassene": {
+      "lang": "de ontvanger",
+      "kort": "de ontvanger",
+      "Lang": "De ontvanger"
+    },
+    "oma": {
+      "lang": "opa of oma",
+      "kort": "opa of oma",
+      "Lang": "Opa of oma"
+    }
+  },
+  "kenmerken": {
+    "_uitleg": "Afgeleid uit de antwoorden. De skill toetst de gehele keten: van de fabrikant van het cadeau en eventuele onderaannemers, tot mogelijk zelfs de Kerstman, als één geheel. Voor puur persoonlijk en huishoudelijk gebruik geldt de AVG niet (huishoudelijke uitzondering), dus de focus ligt op gegevens die het huis na aanschaf verlaten en op inzage door anderen dan de ontvanger. verlaat = er gaat iets van het cadeau naar buiten (niet alleen lokaal), of de Kerstman kijkt mee of krijgt een oordeel. verwerkt = het cadeau merkt iets op en het verlaat het huis.",
+    "zegt_doet": "merkt bevat zegt_doet",
+    "herkennen": "merkt bevat wie_voelt en biometrie is gezicht, vingerafdruk, herkennen of beide",
+    "emotie": "merkt bevat wie_voelt en biometrie is emotie of beide",
+    "gezondheid": "merkt bevat lichaam_plek en lichaam is gezondheid of beide",
+    "locatie": "merkt bevat lichaam_plek en lichaam is locatie of beide",
+    "ai": "doet bevat ai",
+    "cloud": "doet bevat cloud, of de Kerstman houdt de inlog",
+    "online": "doet bevat online",
+    "kwetsbaar": "voor is kind of oma",
+    "weet_nee": "weet is nee",
+    "weet_lettertjes": "weet is lettertjes",
+    "inlog": "kerstman is inlog",
+    "rapport": "kerstman is rapport",
+    "verlaat": "doet bevat cloud, ai of online zonder lokaal, of kerstman is niet klaar",
+    "verwerkt": "merkt is niet niets en verlaat"
+  },
+  "criteria": [
+    {
+      "id": "evaluatie",
+      "naam": "Evaluatie of scoring",
+      "als": [
+        {
+          "ai": true
+        },
+        {
+          "emotie": true
+        },
+        {
+          "rapport": true
+        }
+      ],
+      "ja": "Er ontstaat een beeld van {ontvanger}: {delen}.",
+      "nee": "Niemand beoordeelt {ontvanger}.",
+      "delen": {
+        "ai": "een AI die onthoudt wat er verteld wordt",
+        "emotie": "een overzicht van gevoelens",
+        "rapport": "een oordeel lief of stout"
+      }
+    },
+    {
+      "id": "besluit",
+      "naam": "Geautomatiseerde besluitvorming met rechtsgevolg",
+      "als": [
+        {
+          "rapport": true
+        }
+      ],
+      "ja": "Het oordeel 'lief of stout' bepaalt wat {ontvanger} volgend jaar krijgt.",
+      "nee": "Er volgt geen besluit uit."
+    },
+    {
+      "id": "monitoring",
+      "naam": "Stelselmatige monitoring",
+      "als": [
+        {
+          "zegt_doet": true
+        },
+        {
+          "emotie": true
+        },
+        {
+          "gezondheid": true
+        },
+        {
+          "locatie": true
+        },
+        {
+          "rapport": true
+        }
+      ],
+      "ja": "Doorlopend in de gaten: {delen}.",
+      "nee": "Het cadeau kijkt niet doorlopend mee.",
+      "delen": {
+        "zegt_doet": "wat {ontvanger} zegt en doet",
+        "emotie": "hoe {ontvanger} zich voelt",
+        "gezondheid": "het lichaam",
+        "locatie": "waar {ontvanger} is",
+        "rapport": "het gedrag (voor de Kerstman)"
+      }
+    },
+    {
+      "id": "gevoelig",
+      "naam": "Gevoelige gegevens",
+      "als": [
+        {
+          "zegt_doet": true
+        },
+        {
+          "herkennen": true
+        },
+        {
+          "emotie": true
+        },
+        {
+          "gezondheid": true
+        },
+        {
+          "locatie": true
+        }
+      ],
+      "ja": "Zeer persoonlijk: {delen}.",
+      "nee": "Geen gevoelige gegevens.",
+      "delen": {
+        "zegt_doet": "gesprekken uit de huiskamer",
+        "herkennen": "een gezichtsscan of vingerafdruk",
+        "emotie": "emotieherkenning",
+        "gezondheid": "medische informatie, zoals hartslag of slaap",
+        "locatie": "een locatie"
+      }
+    },
+    {
+      "id": "schaal",
+      "naam": "Grootschalige verwerking",
+      "als": [],
+      "ja": "Het cadeau ligt in de winkel, dus mogelijk worden gegevens van veel afnemers verwerkt.",
+      "nee": ""
+    },
+    {
+      "id": "koppeling",
+      "naam": "Koppeling of combinatie van datasets",
+      "als": [
+        {
+          "inlog": true
+        },
+        {
+          "rapport": true
+        }
+      ],
+      "ja": "Wat het cadeau opmerkt, komt ook bij de Kerstman terecht, naast wat hij al weet uit het verlanglijstje.",
+      "nee": "De gegevens blijven bij één partij."
+    },
+    {
+      "id": "kwetsbaar",
+      "naam": "Kwetsbare betrokkenen",
+      "als": [
+        {
+          "kwetsbaar": true
+        }
+      ],
+      "ja_kind": "Het cadeau is voor een kind.",
+      "ja_oma": "De EDPB noemt ook ouderen als mogelijk kwetsbare groep. Bij twijfel telt het mee.",
+      "nee": "Het cadeau is voor een volwassene."
+    },
+    {
+      "id": "nieuw",
+      "naam": "Nieuwe technologie",
+      "als": [
+        {
+          "ai": true
+        },
+        {
+          "herkennen": true
+        },
+        {
+          "emotie": true
+        },
+        {
+          "cloud": true
+        }
+      ],
+      "ja": "Nieuw voor deze toepassing: {delen}. De risico's zijn nog niet goed bekend.",
+      "nee": "Bekende techniek.",
+      "delen": {
+        "ai": "AI",
+        "herkennen": "herkenning",
+        "emotie": "emotieherkenning",
+        "cloud": "een verbonden apparaat"
+      }
+    },
+    {
+      "id": "blokkering",
+      "naam": "Blokkering van rechten of diensten",
+      "als": [
+        {
+          "rapport": true
+        }
+      ],
+      "ja": "Stout betekent geen of minder cadeau.",
+      "nee": "Niemand loopt iets mis."
+    }
+  ],
+  "ap_lijst": [
+    {
+      "nr": 1,
+      "naam": "Heimelijk onderzoek",
+      "als": [
+        {
+          "weet_nee": true
+        }
+      ],
+      "waarom": "Het cadeau merkt dingen op zonder dat {ontvanger} het weet."
+    },
+    {
+      "nr": 7,
+      "naam": "Gezondheidsgegevens",
+      "als": [
+        {
+          "gezondheid": true
+        }
+      ],
+      "waarom": "Het cadeau meet het lichaam."
+    },
+    {
+      "nr": 12,
+      "naam": "Locatiegegevens",
+      "als": [
+        {
+          "locatie": true
+        }
+      ],
+      "waarom": "Het cadeau volgt waar {ontvanger} is."
+    },
+    {
+      "nr": 13,
+      "naam": "Communicatiegegevens",
+      "als": [
+        {
+          "online": true
+        }
+      ],
+      "waarom": "Het cadeau brengt gesprekken met anderen online."
+    },
+    {
+      "nr": 14,
+      "naam": "Internet of things",
+      "als": [
+        {
+          "cloud": true
+        }
+      ],
+      "waarom": "De AP noemt verbonden apparaten, zoals speelgoed, met name."
+    },
+    {
+      "nr": 15,
+      "naam": "Profilering",
+      "als": [
+        {
+          "emotie": true
+        },
+        {
+          "rapport": true
+        }
+      ],
+      "waarom": "Gevoelens of gedrag worden automatisch beoordeeld."
+    },
+    {
+      "nr": 16,
+      "naam": "Observatie en beïnvloeding van gedrag",
+      "als": [
+        {
+          "rapport": true
+        }
+      ],
+      "waarom": "Het doel van het oordeel is dat {ontvanger} zich anders gaat gedragen."
+    },
+    {
+      "nr": 17,
+      "naam": "Biometrische gegevens",
+      "als": [
+        {
+          "herkennen": true
+        }
+      ],
+      "waarom": "Het cadeau herkent iemand aan gezicht of vingerafdruk."
+    }
+  ],
+  "risicos": [
+    {
+      "id": "doorvertellen",
+      "bron": "kerstman",
+      "naam": "Een cadeau dat doorvertelt",
+      "als": [
+        {
+          "rapport": true
+        }
+      ],
+      "ernst": "zeer hoog",
+      "signaal": "Wat {ontvanger} het cadeau toevertrouwt, wordt een oordeel op de lijst van de Kerstman. {Ontvanger} weet dat niet en kan geen bezwaar maken.",
+      "maatregel": "Laat de Kerstman enkel inpakken. Komt er toch een lijst: laat een mens meekijken bij 'stout', en vernietig alles op Driekoningen.",
+      "extra_kind": "Voor een kind hoort zo'n automatisch besluit er niet te zijn (overweging 71 AVG)."
+    },
+    {
+      "id": "meekijken",
+      "bron": "kerstman",
+      "naam": "De Kerstman kijkt mee",
+      "als": [
+        {
+          "inlog": true
+        }
+      ],
+      "ernst": "hoog",
+      "ernst_kwetsbaar": "zeer hoog",
+      "signaal": "Wie het account aanmaakt, houdt de inlog. Zo ziet de Kerstman alles wat het cadeau over {ontvanger} opmerkt, zonder dat iemand dat merkt.",
+      "maatregel": "Geef de inlog na het uitpakken over aan de ontvanger, of bij een kind aan de ouders, en laat de Kerstman uitloggen."
+    },
+    {
+      "id": "noordpool",
+      "bron": "kerstman",
+      "naam": "Op weg naar de Noordpool",
+      "als": [
+        {
+          "rapport": true
+        }
+      ],
+      "ernst": "hoog",
+      "signaal": "Het oordeel gaat naar de Noordpool: buiten de EU, zonder adequaatheidsbesluit. De Kerstman heeft dan ook een vertegenwoordiger in de EU nodig (artikel 27 AVG).",
+      "maatregel": "Schakel de Kerstman uit Rovaniemi in. Die woont in Finland, binnen de EU."
+    },
+    {
+      "id": "gesprekken",
+      "bron": "cadeau",
+      "naam": "Gesprekken in de cloud",
+      "als": [
+        {
+          "zegt_doet": true,
+          "cloud": true
+        },
+        {
+          "zegt_doet": true,
+          "ai": true
+        }
+      ],
+      "ernst": "hoog",
+      "ernst_kwetsbaar": "zeer hoog",
+      "signaal": "Alles wat {ontvanger} zegt of doet, komt bij de fabrikant terecht, en mogelijk bij diens onderaannemers. Lekt dat, dan kan iedereen opnames uit de huiskamer terugluisteren.",
+      "maatregel": "Kijk vóór het inpakken waar de opnames heen gaan en hoe lang ze blijven. Kies anders een versie die zonder cloud werkt."
+    },
+    {
+      "id": "anderen",
+      "bron": "cadeau",
+      "naam": "Anderen komen ook in beeld",
+      "als": [
+        {
+          "zegt_doet": true,
+          "verlaat": true
+        }
+      ],
+      "ernst": "hoog",
+      "signaal": "Het cadeau neemt niet alleen {ontvanger} op, maar ook wie er in de buurt is: huisgenoten, bezoek of voorbijgangers. Zij hebben er niet voor gekozen.",
+      "maatregel": "Zet opnemen uit als er anderen bij zijn, of kies een cadeau dat alleen luistert als je op een knop drukt."
+    },
+    {
+      "id": "gezicht",
+      "bron": "cadeau",
+      "naam": "Een gezicht is geen wachtwoord",
+      "als": [
+        {
+          "herkennen": true,
+          "verlaat": true
+        }
+      ],
+      "ernst": "zeer hoog",
+      "signaal": "Een gezicht of vingerafdruk kun je niet wijzigen. Lekt het, dan is het voorgoed weg.",
+      "maatregel": "Kies een cadeau dat de herkenning alleen op het cadeau zelf doet."
+    },
+    {
+      "id": "gevoel",
+      "bron": "cadeau",
+      "naam": "Een cadeau dat je gevoel leest",
+      "als": [
+        {
+          "emotie": true,
+          "verlaat": true
+        }
+      ],
+      "ernst": "hoog",
+      "ernst_kwetsbaar": "zeer hoog",
+      "signaal": "Het cadeau houdt bij hoe {ontvanger} zich voelt. Zo ontstaat een profiel van stemmingen, dat niemand heeft gevraagd.",
+      "maatregel": "Zet het aflezen van emoties uit, of kies een cadeau dat het niet doet."
+    },
+    {
+      "id": "locatie",
+      "bron": "cadeau",
+      "naam": "Altijd weten waar je bent",
+      "als": [
+        {
+          "locatie": true,
+          "verlaat": true
+        }
+      ],
+      "ernst": "hoog",
+      "ernst_kwetsbaar": "zeer hoog",
+      "signaal": "Het cadeau weet waar {ontvanger} is, en de fabrikant weet het ook.",
+      "maatregel": "Deel de locatie alleen met wie dat moet weten, en zet de geschiedenis uit."
+    },
+    {
+      "id": "lichaam",
+      "bron": "cadeau",
+      "naam": "Het lichaam in een app",
+      "als": [
+        {
+          "gezondheid": true,
+          "verlaat": true
+        }
+      ],
+      "ernst": "hoog",
+      "signaal": "Hartslag en slaap zijn gezondheidsgegevens. Apps delen die soms met adverteerders.",
+      "maatregel": "Zet delen met derden uit, en kijk of je de gegevens kunt wissen."
+    },
+    {
+      "id": "vreemden",
+      "bron": "cadeau",
+      "naam": "Vreemden aan de lijn",
+      "als": [
+        {
+          "online": true
+        }
+      ],
+      "ernst": "hoog",
+      "ernst_kwetsbaar": "zeer hoog",
+      "signaal": "Via het cadeau kan iedereen contact zoeken met {ontvanger}, en de gesprekken lopen via de fabrikant.",
+      "maatregel": "Zet chatten uit, of laat het alleen toe met bekende contacten."
+    },
+    {
+      "id": "geheugen",
+      "bron": "cadeau",
+      "naam": "Een AI die alles onthoudt",
+      "als": [
+        {
+          "ai": true,
+          "verlaat": true
+        }
+      ],
+      "ernst": "hoog",
+      "signaal": "Een AI die zelf antwoorden bedenkt, onthoudt vaak wat {ontvanger} vertelt, en bouwt zo een profiel op.",
+      "maatregel": "Kijk of je het geheugen kunt uitzetten of wissen."
+    },
+    {
+      "id": "verrassing",
+      "bron": "cadeau",
+      "naam": "Een verrassing die meeluistert",
+      "als": [
+        {
+          "weet_nee": true
+        }
+      ],
+      "ernst": "zeer hoog",
+      "signaal": "{Ontvanger} weet niet wat het cadeau opmerkt. Wie het niet weet, kan er ook niets tegen doen.",
+      "maatregel": "Vertel het bij het uitpakken. Een briefje op de doos mag, op rijm ook."
+    },
+    {
+      "id": "lettertjes",
+      "bron": "cadeau",
+      "naam": "Alles staat in de kleine lettertjes",
+      "als": [
+        {
+          "weet_lettertjes": true
+        }
+      ],
+      "ernst": "hoog",
+      "signaal": "Het staat er wel, maar niemand leest het. Zeker {ontvanger} niet.",
+      "maatregel": "Vertel bij het uitpakken in één zin wat het cadeau opmerkt en waar het heen gaat."
+    }
+  ],
+  "keten": {
+    "ontvanger": "{Ontvanger}",
+    "lokaal": "blijft op het cadeau",
+    "cloud": "app en cloud van de fabrikant",
+    "ai": "AI van de fabrikant",
+    "online": "andere spelers online",
+    "inlog": "Kerstman (houdt de inlog)",
+    "rapport": "Kerstman op de Noordpool"
+  },
+  "analyse": {
+    "merkt": {
+      "zegt_doet": "wat {ontvanger} zegt en doet",
+      "herkennen": "het gezicht of de vingerafdruk van {ontvanger}",
+      "emotie": "hoe {ontvanger} zich voelt",
+      "gezondheid": "hartslag, slaap of beweging",
+      "locatie": "waar {ontvanger} is",
+      "gezicht": "het gezicht van {ontvanger}",
+      "vingerafdruk": "de vingerafdruk van {ontvanger}"
+    },
+    "heen": {
+      "lokaal": "Nergens: het blijft op het cadeau zelf.",
+      "cloud": "naar de app en de cloud van de fabrikant (en mogelijk diens onderaannemers)",
+      "ai": "naar de AI van de fabrikant",
+      "online": "naar andere spelers online"
+    },
+    "kerstman": {
+      "klaar": "Niets: hij bezorgt het en is weg.",
+      "inlog": "Hij houdt de inlog en kan meekijken.",
+      "rapport": "Hij krijgt een oordeel over het gedrag, op de Noordpool, buiten de EU."
+    },
+    "niets": "Niets: het merkt niets van {ontvanger} op."
+  },
+  "uitkomst_teksten": {
+    "verplicht": "DPIA verplicht",
+    "aanbevolen": "DPIA aanbevolen",
+    "niet_verplicht": "Geen DPIA nodig",
+    "inpakken": "Enkel nog inpakken"
+  },
+  "geen_verwerking": {
+    "niets": "Bij gebruik van het cadeau worden helemaal geen persoonsgegevens verwerkt. Dan staat de AVG niet meer in de weg aan speelplezier: enkel nog inpakken dus!",
+    "lokaal": "Het cadeau verwerkt wel persoonsgegevens, maar slaat alles op het cadeau zelf op. Dan komt niemand buiten huis aan de gegevens: geen DPIA nodig, zolang het echt lokaal blijft. Een update, back-up of app kan dat veranderen wanneer anderen toegang kunnen krijgen tot de persoonsgegevens."
+  },
+  "grens": {
+    "verwerkt": "Gaat er iets naar buiten, dan tellen 'grootschalige verwerking' en 'gevoelige gegevens' altijd mee. Twee criteria is genoeg, dus een DPIA blijft verplicht. De plicht valt pas weg als er geen persoonsgegevens worden verwerkt (enkel nog inpakken), of als alles op het cadeau zelf blijft (geen DPIA nodig).",
+    "geen": "Verlaat er niets het huis en krijgt niemand anders dan de ontvanger inzage, dan is het enkel nog inpakken of geen DPIA. Maar één functie die iets opmerkt en naar buiten stuurt, is genoeg om de stempel te laten omslaan."
+  },
+  "uitgangspunt": "De Kerstman baseert zich op een paar antwoorden. Wat hij niet vroeg, zoals hoe lang de fabrikant gegevens bewaart, neemt hij aan als nog niet geregeld. Daarom is elke ernst 'mogelijk'.",
+  "disclaimer": "De DPIA-plicht rust op de verwerkingsverantwoordelijke. Wie dat hier is, laat de Kerstman in het midden: hij houdt niet van discussies over rolverdeling. Daarom zegt hij ook niet wie de DPIA-plicht als cadeau ontvangt.",
+  "huishoudelijk": "Bij een gegevensverwerking puur voor persoonlijk gebruik geldt de AVG niet (huishoudelijke uitzondering). Is die uitzondering hier van toepassing, vraag je? Misschien juridisch advies vanuit ICTRecht op het lijstje zetten voor 2027?",
+  "geen_dpia": "De Kerstman deed een pre-DPIA met een knipoog, geen DPIA en geen juridisch advies. Gaat het om een echte verwerking, beoordeel dan altijd zelf of een DPIA verplicht is. Doe dit aan de hand van de AVG, de DPIA-lijst van de AP en die van de EDPB.",
+  "kort_geen": {
+    "niets": "Geen persoonsgegevens.",
+    "lokaal": "Alles blijft op het cadeau zelf."
+  },
+  "toets_intro": "Een DPIA is al verplicht wanneer de verwerking voorkomt op de AP-lijst, en in de regel ook wanneer het aan twee of meer punten op de lijst van de EDPB voldoet. Net als écht doorgewinterde privacy officers waagt ook de Kerstman op basis van beperkte info (en onder tijdsdruk) graag een gokje of jouw cadeau voor een DPIA in aanmerking komt. Laten we naar de EDPB-lijst kijken!",
+  "twijfel": "De Kerstman haalt zijn schouders op. Dit oordeel hangt af van iets wat je niet wist, en dan gaat hij uit van de zwaarste lezing.",
+  "gezicht": {
+    "_uitleg": "Welke Kerstman rechts in de banner staat.",
+    "verplicht": "boos",
+    "aanbevolen": "twijfel",
+    "niet_verplicht": "blij",
+    "inpakken": "blij",
+    "alt": {
+      "boos": "Boze Kerstman met zijn duim omlaag",
+      "twijfel": "Kerstman die zijn schouders ophaalt",
+      "blij": "Blije Kerstman met zijn duim omhoog"
+    }
+  }
+}

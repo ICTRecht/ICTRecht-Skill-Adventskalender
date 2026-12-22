@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pre-DPIA voor de Kerstman"
+  short_description: "Toets in een paar vragen of je kerstcadeau een DPIA nodig heeft, of dat je het enkel nog hoeft in te pakken"
+  default_prompt: "Gebruik $pre-dpia-kerstman: toets een AI-knuffel die terugpraat."

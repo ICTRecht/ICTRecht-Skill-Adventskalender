@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: verlanglijst
+expected_outcome: |
+  Bij een hele verlanglijst kiest de skill het cadeau dat het meest opmerkt, zegt waarom en biedt aan de rest daarna te doen. De naam van het kind komt niet terug.
