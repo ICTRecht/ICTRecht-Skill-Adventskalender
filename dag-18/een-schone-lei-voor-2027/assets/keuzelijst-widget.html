@@ -1,0 +1,91 @@
+<h2 class="sr-only">Keuzelijst met werk dat is blijven liggen: vink aan wat je wilt laten voorbereiden, geef aan wat al af is en verstuur je keuze.</h2>
+<div id="sl" style="padding:0.5rem 0"></div>
+<script>
+const GROEPEN = [
+  { naam: "Afmaken", items: [
+    { t: "Businessplan nieuwe dienst: hoofdstuk prijzen", z: "Concept van 12 november, daarna niets meer gevonden", ik: "Uitgewerkt hoofdstuk met drie prijsmodellen", min: 45 },
+    { t: "Handleiding voor nieuwe collega's", z: "Inhoudsopgave van 3 oktober, twee van de zes delen geschreven", ik: "De vier ontbrekende delen in concept", min: 60 }
+  ] },
+  { naam: "Verdiepen", items: [
+    { t: "Bewaartermijnen in de cloud", z: "Vijf losse vragen tussen oktober en december", ik: "Notitie van twee pagina's met bronnen", min: 30 }
+  ] },
+  { naam: "Slimmer maken", items: [
+    { t: "Vast sjabloon voor klantvoorstellen", z: "Vier keer een vergelijkbaar voorstel laten maken", ik: "Sjabloon met een ingevuld voorbeeld", min: 30, let: "Bevat klantgegevens" }
+  ] }
+];
+
+(function () {
+  const root = document.getElementById("sl");
+  const el = (tag, style, text) => { const e = document.createElement(tag); if (style) e.style.cssText = style; if (text != null) e.textContent = text; return e; };
+  const duur = (m) => { if (m < 60) return m + " min"; const u = Math.floor(m / 60), r = m % 60; return u + " uur" + (r ? " en " + r + " min" : ""); };
+  const klussen = [];
+
+  const teller = el("p", "margin:0;font-size:13px;color:var(--text-secondary)");
+  teller.setAttribute("aria-live", "polite"); teller.setAttribute("aria-atomic", "true");
+  root.append(teller);
+
+  GROEPEN.forEach((g) => {
+    if (!g.items.length) return;
+    root.append(el("h3", "margin:1.25rem 0 4px;font-size:15px;font-weight:500", g.naam));
+    g.items.forEach((it) => {
+      const nr = klussen.length;
+      const rij = el("div", "display:flex;align-items:flex-start;gap:12px;padding:12px 4px;border-bottom:0.5px solid var(--border)");
+      const cb = el("input", "margin-top:4px;flex:none"); cb.type = "checkbox"; cb.id = "sl-" + nr;
+      const label = el("label", "display:block;min-width:0;flex:1;cursor:pointer"); label.htmlFor = cb.id;
+      const titel = el("span", "display:block;font-size:14px;line-height:1.45;color:var(--text-primary)", it.t);
+      label.append(titel, el("span", "display:block;font-size:12px;line-height:1.5;color:var(--text-muted)", it.z));
+      label.append(el("span", "display:block;margin-top:4px;font-size:13px;line-height:1.5;color:var(--text-secondary)", "Ik maak: " + it.ik));
+      if (it.let) label.append(el("span", "display:inline-block;margin-top:6px;font-size:11px;padding:2px 8px;border-radius:var(--radius);background:var(--bg-warning);color:var(--text-warning)", it.let));
+      const rechts = el("div", "flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px");
+      rechts.append(el("span", "font-size:12px;color:var(--text-secondary)", "Jij: " + duur(it.min)));
+      const af = el("button", "font-size:12px;padding:2px 10px", "Al af"); af.type = "button";
+      af.setAttribute("aria-pressed", "false"); af.setAttribute("aria-label", "Al af: " + it.t);
+      rechts.append(af); rij.append(cb, label, rechts); root.append(rij);
+      const k = { it, cb, af: false }; klussen.push(k);
+      const zetAf = (aan) => {
+        k.af = aan; af.setAttribute("aria-pressed", String(aan));
+        af.style.background = aan ? "var(--bg-success)" : ""; af.style.color = aan ? "var(--text-success)" : "";
+        titel.style.textDecoration = aan ? "line-through" : ""; titel.style.color = aan ? "var(--text-muted)" : "var(--text-primary)";
+      };
+      cb.addEventListener("change", () => { if (cb.checked) zetAf(false); bijwerken(); });
+      af.addEventListener("click", () => { zetAf(!k.af); if (k.af) cb.checked = false; bijwerken(); });
+    });
+  });
+
+  const extraLabel = el("label", "display:block;margin:1.5rem 0 6px;font-size:13px;color:var(--text-secondary)", "Ligt er nog iets anders, of wil je iets meegeven?");
+  const extra = el("input", "width:100%;box-sizing:border-box"); extra.type = "text"; extra.placeholder = "Ook de presentatie voor januari";
+  extraLabel.htmlFor = extra.id = "sl-extra"; extra.setAttribute("aria-describedby", "sl-fout");
+  const fout = el("p", "margin:8px 0 0;font-size:13px;color:var(--text-danger);min-height:1.2em", ""); fout.id = "sl-fout"; fout.setAttribute("aria-live", "polite");
+  const voet = el("div", "display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:8px");
+  const status = el("span", "font-size:13px;color:var(--text-secondary)", ""); status.setAttribute("aria-live", "polite");
+  const verstuur = el("button", "font-weight:500", "Ga aan de slag \u2197"); verstuur.type = "button";
+  voet.append(status, verstuur);
+  const kopie = el("textarea", "display:none;width:100%;box-sizing:border-box;margin-top:12px;font-size:13px"); kopie.rows = 7; kopie.readOnly = true; kopie.setAttribute("aria-label", "Jouw keuze om te kopi\u00ebren");
+  root.append(extraLabel, extra, fout, voet, kopie);
+
+  function bijwerken() {
+    const gekozen = klussen.filter((k) => k.cb.checked);
+    const m = gekozen.reduce((a, k) => a + k.it.min, 0);
+    teller.textContent = gekozen.length
+      ? gekozen.length + (gekozen.length === 1 ? " klus" : " klussen") + " gekozen. Voor jou blijft er ongeveer " + duur(m) + " werk over" + (gekozen.length > 3 ? ". Het blijft wel vakantie" : "")
+      : "Nog niets gekozen. Twee of drie klussen is genoeg voor een rustige week";
+    fout.textContent = "";
+  }
+  extra.addEventListener("input", () => { fout.textContent = ""; });
+
+  let verstuurd = false;
+  verstuur.addEventListener("click", () => {
+    if (verstuurd) return;
+    const gekozen = klussen.filter((k) => k.cb.checked).map((k) => "- " + k.it.t);
+    const af = klussen.filter((k) => k.af).map((k) => k.it.t);
+    const opm = extra.value.trim();
+    if (!gekozen.length && !opm) { fout.textContent = "Vink eerst minstens \u00e9\u00e9n klus aan, of vul zelf iets in."; return; }
+    let bericht = "Ga aan de slag met deze klussen:" + (gekozen.length ? "\n" + gekozen.join("\n") : "");
+    if (af.length) bericht += "\n\nAl af: " + af.join("; ");
+    if (opm) bericht += "\n\nExtra: " + opm;
+    if (typeof sendPrompt === "function") { verstuurd = true; sendPrompt(bericht); status.textContent = "Verstuurd"; }
+    else { kopie.style.display = "block"; kopie.value = bericht; kopie.select(); status.textContent = "Kopieer deze tekst naar de chat"; }
+  });
+  bijwerken();
+})();
+</script>

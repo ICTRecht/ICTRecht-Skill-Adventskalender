@@ -1,0 +1,4 @@
+interface:
+  display_name: "Een schone lei voor 2027"
+  short_description: "Vindt werk dat is blijven liggen en doet alvast het voorwerk, voor de rustige dagen tussen kerst en oud en nieuw"
+  default_prompt: "Gebruik $een-schone-lei-voor-2027: wat heb ik laten liggen en wat kan ik daarvan doen tussen kerst en oud en nieuw?"

@@ -25,7 +25,7 @@ Van 1 tot en met 24 december verschijnt hier iedere werkdag een skill voor Claud
 | 15 | [De Kerstrechtbank](dag-15/) | Beslecht je feestdagenruzie, van de laatste oliebol tot de afwas, met een plechtig-absurd vonnis van mr. R. Rendier, kantonrechter bij de Rechtbank Noordpool |
 | 16 | [Pre-DPIA voor de Kerstman](dag-16/) | Toetst in een paar vragen of je kerstcadeau, van AI-knuffel tot smartwatch, een DPIA nodig heeft, met de grootste risico's, klikbare 'wat als'-knoppen en een boze, blije of twijfelende Kerstman |
 | 17 | [Volgend boek advies](dag-17/) | Helpt je kiezen welk boek je nu gaat lezen, uit je eigen stapel of als nieuwe tip op basis van je stemming en recente favorieten: één duidelijke keuze met twee alternatieven |
-| 18 | *nog dicht* | |
+| 18 | [Een schone lei voor 2027](dag-18/) | Zoekt in je gesprekken van de afgelopen maanden naar werk dat is blijven liggen, maakt er een aanvinklijst van voor de rustige dagen tussen kerst en oud en nieuw en doet voor de klussen die je kiest alvast het voorwerk |
 
 ## Een skill installeren
 
