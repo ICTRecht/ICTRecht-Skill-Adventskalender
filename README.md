@@ -24,7 +24,7 @@ Van 1 tot en met 24 december verschijnt hier iedere werkdag een skill voor Claud
 | 14 | [Kerstvakantie-leeslijst](dag-14/) | Een persoonlijke leeslijst voor de kerstvakantie als feestelijke boekenkast: de uitspraken, besluiten en artikelen van dit jaar die passen bij je eigen AI-gesprekken, met een leesplan van 27 december tot en met 1 januari |
 | 15 | [De Kerstrechtbank](dag-15/) | Beslecht je feestdagenruzie, van de laatste oliebol tot de afwas, met een plechtig-absurd vonnis van mr. R. Rendier, kantonrechter bij de Rechtbank Noordpool |
 | 16 | [Pre-DPIA voor de Kerstman](dag-16/) | Toetst in een paar vragen of je kerstcadeau, van AI-knuffel tot smartwatch, een DPIA nodig heeft, met de grootste risico's, klikbare 'wat als'-knoppen en een boze, blije of twijfelende Kerstman |
-| 17 | *nog dicht* | |
+| 17 | [Volgend boek advies](dag-17/) | Helpt je kiezen welk boek je nu gaat lezen, uit je eigen stapel of als nieuwe tip op basis van je stemming en recente favorieten: één duidelijke keuze met twee alternatieven |
 | 18 | *nog dicht* | |
 
 ## Een skill installeren
